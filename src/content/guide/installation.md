@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Installation: Linux, macOS, and Windows"
 description: "Install the QuickZTNA ztna client on Linux, macOS, and Windows: one-line installer, headless auth-key onboarding, and checksum-verified downloads."
 section: "install"
@@ -107,7 +107,35 @@ On Windows, uninstall from **Apps & features** (or run `ztna uninstall`).
 
 ## Restricted networks
 
-QuickZTNA needs only outbound HTTPS to `login.quickztna.com`. Peer-to-peer connections use UDP NAT traversal where possible; when UDP is blocked, traffic falls back to an encrypted relay (DERP) in one of our two regions (Frankfurt and Paris) — no operator action and no inbound ports required. For an explicit HTTP proxy, set the standard `HTTPS_PROXY` environment variable.
+QuickZTNA needs only outbound HTTPS to `login.quickztna.com`. Peer-to-peer connections use UDP NAT traversal where possible; when UDP is blocked, traffic falls back to an encrypted relay (DERP) in one of our two regions (Frankfurt and Paris) — no operator action and no inbound ports required.
+### Installing behind a proxy
+
+Set the proxy before downloading the installer. In Linux or macOS shells, run `export HTTPS_PROXY=http://proxy.example.com:3128` and start the installer in that shell. On Windows PowerShell 5.1, pass the proxy explicitly when downloading the script:
+
+```powershell
+$env:HTTPS_PROXY = 'http://proxy.example.com:3128'
+Invoke-WebRequest -UseBasicParsing -Proxy $env:HTTPS_PROXY -Uri 'https://login.quickztna.com/install.ps1' -OutFile install.ps1
+```
+
+Use a proxy URL without embedded credentials. A background service has its own environment. The proxy-aware installer stores the setting in `/etc/default/ztna-proxy` on Linux, the QuickZTNA launch daemon plist on macOS, and the QuickZTNA service's `Environment` registry value on Windows. If you have an older installer, have your administrator configure the proxy for the service and restart it.
+
+### Verifying a signed release on Linux or macOS
+
+For a release that includes `SHA256SUMS.sig`, obtain the Ed25519 public key in DER format through your administrator's authenticated channel. With OpenSSL 3 installed, download the manifest, detached signature and versioned installer into an empty directory and verify them before running the installer:
+
+```sh
+set -eu
+: "${VERSION:?Set VERSION to the signed release number}"
+: "${RELEASE_KEY_DER:?Set RELEASE_KEY_DER to the trusted public key file}"
+base="https://login.quickztna.com/api/releases/v$VERSION"
+file="install-$VERSION.sh"
+for asset in SHA256SUMS SHA256SUMS.sig "$file"; do curl -fsSLo "$asset" "$base/$asset"; done
+openssl pkeyutl -verify -rawin -pubin -keyform DER -inkey "$RELEASE_KEY_DER" -sigfile SHA256SUMS.sig -in SHA256SUMS
+expected=$(awk -v file="$file" '$2 == file {n++; h=$1} END {if(n==1) print h}' SHA256SUMS)
+test -n "$expected" && test "$expected" = "$(shasum -a 256 "$file" | awk '{print $1}')" || exit 1
+ZTNA_VERSION="$VERSION" ZTNA_VERIFIED_SUMS="$(cat SHA256SUMS)" sh "$file"
+```
+
 
 ## What's next
 
