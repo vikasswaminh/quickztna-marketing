@@ -107,7 +107,7 @@ On Windows, uninstall from **Apps & features** (or run `ztna uninstall`).
 
 ## Restricted networks
 
-QuickZTNA needs only outbound HTTPS to `login.quickztna.com`. Peer-to-peer connections use UDP NAT traversal where possible; when UDP is blocked, traffic falls back to an encrypted relay (DERP) in one of our two regions (Frankfurt and Paris) — no operator action and no inbound ports required.
+QuickZTNA needs only outbound HTTPS to `login.quickztna.com`. Peer-to-peer connections use UDP NAT traversal where possible; when UDP is blocked, traffic falls back to an encrypted relay (DERP) in one of our three regions (Frankfurt, Paris and Bengaluru) — no operator action and no inbound ports required.
 ### Installing behind a proxy
 
 Set the proxy before downloading the installer. In Linux or macOS shells, run `export HTTPS_PROXY=http://proxy.example.com:3128` and start the installer in that shell. On Windows PowerShell 5.1, pass the proxy explicitly when downloading the script:
