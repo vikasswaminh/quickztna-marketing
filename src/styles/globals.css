@@ -234,6 +234,9 @@
   font-weight: inherit;
 }
 
+/* Code inside a link: the grey pill would leave link blue below 4.5:1 */
+.prose a code { background-color: transparent; padding-inline: 0; }
+
 /* Phones and tablets: wide article tables scroll sideways in place */
 @media (max-width: 1023px) {
   .prose table { display: block; overflow-x: auto; }

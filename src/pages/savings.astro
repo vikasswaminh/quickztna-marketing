@@ -81,7 +81,7 @@ const breadcrumbSchema = {
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-border text-left">
-                <th class="w-8 py-2.5"></th>
+                <th class="w-8 py-2.5"><span class="sr-only">Include</span></th>
                 <th class="py-2.5 font-semibold text-foreground">Tool</th>
                 <th class="w-28 py-2.5 text-right font-semibold text-foreground">$/seat/mo</th>
               </tr>
@@ -90,17 +90,17 @@ const breadcrumbSchema = {
               {tools.map((t) => (
                 <tr class="tool-row border-b border-border" data-name={t.name} data-cat={t.cat}>
                   <td class="py-3">
-                    <input type="checkbox" class="h-4 w-4 cursor-pointer rounded border-border" style="accent-color: var(--primary)" checked={t.on} />
+                    <input type="checkbox" aria-label={`Include ${t.name}`} class="h-4 w-4 cursor-pointer rounded border-border" style="accent-color: var(--primary)" checked={t.on} />
                   </td>
                   <td class="py-3">
-                    <span class="font-medium text-foreground">{t.name}</span>
+                    <span class="font-medium text-foreground [.off_&]:text-muted-foreground">{t.name}</span>
                     <span class="block text-xs text-muted-foreground">{t.cat}</span>
                   </td>
                   <td class="py-3 text-right">
                     <span class="text-muted-foreground">$</span>
                     <input
-                      type="number" min="0" step="1" value={t.price} data-price
-                      class="w-20 rounded-md border border-input bg-background px-2 py-1.5 text-right text-sm text-foreground tabular-nums"
+                      type="number" min="0" step="1" value={t.price} data-price aria-label={`${t.name}: dollars per seat per month`}
+                      class="w-20 rounded-md border border-input bg-background px-2 py-1.5 text-right text-sm text-foreground tabular-nums [.off_&]:text-muted-foreground"
                     />
                   </td>
                 </tr>
@@ -183,7 +183,7 @@ const breadcrumbSchema = {
       </div>
 
       <div class="mt-14">
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Jobs and tools replaced table">
           <table class="w-full min-w-[40rem] text-base">
             <thead>
               <tr class="border-b border-border text-left">
@@ -261,7 +261,7 @@ const breadcrumbSchema = {
           perSeat += price;
           cancel.push({ name: row.dataset.name, cat: row.dataset.cat });
         }
-        row.classList.toggle("opacity-40", !cb.checked);
+        row.classList.toggle("off", !cb.checked);
       });
 
       const curMo = perSeat * seats;
@@ -290,7 +290,7 @@ const breadcrumbSchema = {
         li.innerHTML =
           '<span class="text-destructive font-bold">✕</span>' +
           c.name +
-          ' <span class="text-xs opacity-70">— ' + c.cat + "</span>";
+          ' <span class="text-xs">— ' + c.cat + "</span>";
         list.appendChild(li);
       });
 

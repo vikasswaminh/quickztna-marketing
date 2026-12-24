@@ -14,9 +14,16 @@ function lastmod(url) {
   return date ? new Date(date[1]).toISOString() : undefined;
 }
 
+// Checklist boxes in posts are decoration; without this, screen readers announce unlabelled form fields.
+const hideTaskBoxes = () => function walk(node) {
+  if (node.tagName === 'input' && node.properties.disabled) node.properties.ariaHidden = 'true';
+  node.children?.forEach(walk);
+};
+
 export default defineConfig({
   site: 'https://www.quickztna.com',
   trailingSlash: 'always',
+  markdown: { rehypePlugins: [hideTaskBoxes] },
   integrations: [
     tailwind({ applyBaseStyles: false }),
     sitemap({

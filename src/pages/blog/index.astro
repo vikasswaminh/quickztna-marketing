@@ -96,12 +96,13 @@ const blogBreadcrumbSchema = {
         <!-- Category filter tabs -->
         <div
           class="mb-8 flex flex-wrap gap-2"
-          role="tablist"
+          role="group"
           aria-label="Filter by category"
           id="cat-filters"
         >
           <button
             data-cat="all"
+            aria-pressed="true"
             class="cat-btn active rounded-full border border-primary bg-primary px-3.5 py-1.5 font-mono text-xs font-semibold text-primary-foreground transition-colors"
           >
             All <span>({allPosts.length})</span>
@@ -109,6 +110,7 @@ const blogBreadcrumbSchema = {
           {categories.map((c) => counts[c] > 0 && (
             <button
               data-cat={c}
+              aria-pressed="false"
               class="cat-btn rounded-full border border-border px-3.5 py-1.5 font-mono text-xs font-medium text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
             >
               {categoryLabel[c]} <span>({counts[c]})</span>
@@ -239,6 +241,7 @@ const blogBreadcrumbSchema = {
               <li>
                 <button
                   data-cat="all"
+                  aria-pressed="true"
                   class="cat-btn flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm hover:bg-muted transition-colors text-left"
                 >
                   <span class="font-medium">All posts</span>
@@ -249,6 +252,7 @@ const blogBreadcrumbSchema = {
                 <li>
                   <button
                     data-cat={c}
+                    aria-pressed="false"
                     class="cat-btn flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm hover:bg-muted transition-colors text-left"
                   >
                     <span>{categoryLabel[c]}</span>
@@ -299,6 +303,7 @@ const blogBreadcrumbSchema = {
     // Update button styles
     buttons.forEach((btn) => {
       const isActive = btn.dataset.cat === activeCat;
+      btn.setAttribute("aria-pressed", String(isActive));
       btn.classList.toggle("bg-primary", isActive);
       btn.classList.toggle("text-primary-foreground", isActive);
       btn.classList.toggle("border-primary", isActive);
