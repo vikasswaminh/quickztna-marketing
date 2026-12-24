@@ -1,11 +1,10 @@
 ﻿---
 title: "Cloudflare Access Alternatives for Teams That Want a Real Agent"
-description: "Cloudflare Access is an edge-native identity proxy, not a device-agent mesh. If you need a real agent, data-plane control, or self-host — these alternatives."
+seoTitle: "Cloudflare Access Alternatives With a Real Agent"
+description: "Cloudflare Access is an edge identity proxy, not a device mesh. If you need a real agent, data-plane control or self-hosting, compare these alternatives."
 publishedAt: 2026-04-30
 author:
-  name: QuickZTNA Engineering
-  role: Product team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: comparison
 tags:
   - cloudflare-access-alternative
@@ -60,7 +59,7 @@ If your access pattern is dominantly user-to-web-app and Cloudflare's data flow 
 
 ### 3.1 Data sovereignty
 
-Cloudflare Access proxies traffic through Cloudflare's edge. For teams with strict data-residency requirements — certain EU financial entities under [DORA](/blog/dora-compliance-network-resilience), some German KRITIS operators, public-sector deployments with [ANSSI sovereign requirements](/blog/anssi-pqc-transition-plan) — traffic through a third-party global network is a compliance issue rather than an engineering detail. These teams need a product where the coordination plane, the data plane, or both are within their control.
+Cloudflare Access proxies traffic through Cloudflare's edge. For teams with strict data-residency requirements — certain EU financial entities under [DORA](/blog/dora-compliance-network-resilience/), some German KRITIS operators, public-sector deployments with [ANSSI sovereign requirements](/blog/anssi-pqc-transition-plan/) — traffic through a third-party global network is a compliance issue rather than an engineering detail. These teams need a product where the coordination plane, the data plane, or both are within their control.
 
 ### 3.2 Device-to-device mesh
 
@@ -81,7 +80,7 @@ Cloudflare has shipped post-quantum TLS 1.3 hybrid on its edge. For a team that 
 **Fit against Cloudflare Access motivations.**
 - **Device-to-device mesh:** yes — this is Tailscale's core model.
 - **Open data-plane protocol:** yes — WireGuard.
-- **Self-host coordination:** no — but [Headscale](/blog/headscale-vs-managed-coordination) provides an independent self-host option.
+- **Self-host coordination:** no — but [Headscale](/blog/headscale-vs-managed-coordination/) provides an independent self-host option.
 - **Tunnel-level post-quantum:** verify current status.
 - **Data sovereignty:** Tailscale coordination traffic is on Tailscale's managed infrastructure; DERP relay regions are documented.
 
@@ -108,7 +107,7 @@ Cloudflare has shipped post-quantum TLS 1.3 hybrid on its edge. For a team that 
 - **Device-to-device mesh:** yes.
 - **Open data-plane protocol:** yes — WireGuard.
 - **Self-host coordination:** no — managed cloud service today.
-- **Tunnel-level post-quantum:** not offered. Tunnels are classical WireGuard and post-quantum key exchange is not planned. See [our ML-KEM-768 post](/blog/ml-kem-768-explained) for background on the algorithm itself.
+- **Tunnel-level post-quantum:** not offered. Tunnels are classical WireGuard and post-quantum key exchange is not planned. See [our ML-KEM-768 post](/blog/ml-kem-768-explained/) for background on the algorithm itself.
 - **Data sovereignty:** EU-resident control plane and database (Frankfurt, Germany); a single region today, with an encrypted disaster-recovery replica in India.
 
 **Where it fits.** Teams whose Cloudflare-Access exit is driven by wanting a full ZTNA feature set on a mesh backbone, or by data-sovereignty constraints that Cloudflare's edge cannot meet.
@@ -185,14 +184,14 @@ Snapshot as of April 2026. Always verify against each vendor's current documenta
 
 ## Related reading on this blog
 
-- [The Best Tailscale Alternatives in 2026](/blog/tailscale-alternatives-2026)
-- [Twingate Alternative: 5 Options That Don't Lock You In](/blog/twingate-alternative)
-- [NetBird vs Tailscale vs QuickZTNA](/blog/netbird-vs-tailscale-vs-quickztna)
-- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions)
+- [The Best Tailscale Alternatives in 2026](/blog/tailscale-alternatives-2026/)
+- [Twingate Alternative: 5 Options That Don't Lock You In](/blog/twingate-alternative/)
+- [NetBird vs Tailscale vs QuickZTNA](/blog/netbird-vs-tailscale-vs-quickztna/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/)
 
 ## Try QuickZTNA
 
-If your Cloudflare Access exit motivation is a device-to-device WireGuard mesh with a full ZTNA + workforce-security feature set, QuickZTNA is worth 10 minutes. [Start on Free](https://login.quickztna.com/auth) — no credit card, 100 devices free forever.
+If your Cloudflare Access exit motivation is a device-to-device WireGuard mesh with a full ZTNA + workforce-security feature set, QuickZTNA is worth 10 minutes. [Start on Free](https://login.quickztna.com/auth) — no credit card, 100 devices free forever. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

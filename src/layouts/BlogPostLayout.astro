@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "./SiteLayout.astro";
 import type { CollectionEntry } from "astro:content";
 import ReadingProgress from "@/components/blog/ReadingProgress.astro";
@@ -16,9 +17,7 @@ const { data } = post;
 const siteUrl = "https://www.quickztna.com";
 const slug = post.id.replace(/\.md$/, "");
 const canonical = `${siteUrl}/blog/${slug}/`;
-const ogImage = data.heroImage
-  ? `${siteUrl}${data.heroImage}`
-  : `${siteUrl}/og/${slug}.svg`;
+const ogImage = `${siteUrl}/og/${slug}.png`;
 
 const published = data.publishedAt.toISOString();
 const updated = (data.updatedAt ?? data.publishedAt).toISOString();
@@ -32,7 +31,7 @@ const blogPostingSchema = {
   description: data.description,
   image: ogImage,
   author: {
-    "@type": "Person",
+    "@type": "Organization",
     name: data.author.name,
     ...(data.author.url ? { url: data.author.url } : {}),
   },
@@ -87,7 +86,7 @@ const breadcrumbSchema = {
 };
 
 const categoryLabel: Record<string, string> = {
-  "post-quantum": "Post-quantum",
+  "post-quantum": "Architecture",
   compliance: "Compliance",
   comparison: "Comparison",
   fundamentals: "Fundamentals",
@@ -96,10 +95,12 @@ const categoryLabel: Record<string, string> = {
 };
 ---
 <SiteLayout
-  title={data.title + " | QuickZTNA Blog"}
+  title={data.seoTitle ?? `${data.title} | QuickZTNA`}
   description={data.description}
   canonical={canonical}
   ogImage={ogImage}
+  ogImageAlt={`Title card: ${data.title}`}
+  article={{ published, modified: updated }}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} is:inline />
@@ -110,11 +111,6 @@ const categoryLabel: Record<string, string> = {
 
   <!-- Reading progress bar (CSS-only, fixed top) -->
   <ReadingProgress />
-
-  <!-- Skip to content -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-1 focus:text-sm focus:text-primary-foreground">
-    Skip to content
-  </a>
 
   <!-- Breadcrumb -->
   <div class="border-b border-border/50 bg-muted/20">
@@ -138,7 +134,7 @@ const categoryLabel: Record<string, string> = {
     <div class="lg:grid lg:grid-cols-[1fr_17rem] lg:gap-12 xl:gap-16">
 
       <!-- ── MAIN ARTICLE ─────────────────────────────────────────── -->
-      <article id="main-content" class="min-w-0">
+      <article class="min-w-0">
 
         <!-- Article header -->
         <header class="mb-8">
@@ -198,13 +194,13 @@ const categoryLabel: Record<string, string> = {
           <!-- Hero image -->
           {data.heroImage && (
             <div class="mt-8 overflow-hidden rounded-2xl border border-border">
-              <img
+              <Image
                 src={data.heroImage}
-                alt={data.heroAlt ?? data.title}
-                width={1200}
-                height={630}
+                alt={data.heroAlt!}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 1280px) 880px, (min-width: 1024px) 65vw, 94vw"
                 loading="eager"
-                decoding="async"
+                fetchpriority="high"
                 class="w-full object-cover"
               />
             </div>
@@ -215,7 +211,7 @@ const categoryLabel: Record<string, string> = {
         <div
           id="article-body"
           class="prose prose-slate max-w-none
-            prose-headings:scroll-mt-28 prose-headings:font-bold
+            prose-headings:font-bold
             prose-h2:mt-12 prose-h2:text-2xl prose-h2:border-b prose-h2:border-border/50 prose-h2:pb-2
             prose-h3:mt-8 prose-h3:text-xl
             prose-p:leading-relaxed prose-p:text-foreground/80
@@ -273,7 +269,7 @@ const categoryLabel: Record<string, string> = {
             Zero Trust mesh — free for up to 5 users, forever
           </h3>
           <p class="mt-2 text-sm text-muted-foreground">
-            WireGuard-encrypted mesh, ABAC policies, and device posture.
+            Encrypted connections, access rules, and device checks.
             No credit card, no trial expiry on the free plan.
           </p>
           <div class="mt-4 flex flex-wrap gap-3">

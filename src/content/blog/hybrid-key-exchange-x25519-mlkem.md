@@ -1,11 +1,10 @@
 ﻿---
 title: "Hybrid Key Exchange X25519 + ML-KEM-768: The Complete Guide"
+seoTitle: "Hybrid Key Exchange: X25519 + ML-KEM-768 Guide"
 description: "Hybrid post-quantum key exchange combines X25519 with ML-KEM-768 so a session stays secret if either primitive holds. Construction, code, failure modes."
 publishedAt: 2026-04-25
 author:
-  name: QuickZTNA Engineering
-  role: Cryptography team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: post-quantum
 tags:
   - hybrid-key-exchange
@@ -36,7 +35,7 @@ A hybrid post-quantum key exchange combines two key-agreement primitives — one
 
 ## Who this is for
 
-Protocol designers, library authors, and platform engineers who have to implement post-quantum key exchange correctly. Also security architects who want enough technical detail to review a vendor's design. This post assumes familiarity with Diffie-Hellman and with the concept of a key encapsulation mechanism. If you want the concept without the implementation, start with [ML-KEM-768 Explained](/blog/ml-kem-768-explained) first.
+Protocol designers, library authors, and platform engineers who have to implement post-quantum key exchange correctly. Also security architects who want enough technical detail to review a vendor's design. This post assumes familiarity with Diffie-Hellman and with the concept of a key encapsulation mechanism. If you want the concept without the implementation, start with [ML-KEM-768 Explained](/blog/ml-kem-768-explained/) first.
 
 ## 1. Why hybrid at all
 
@@ -110,7 +109,7 @@ salt     = SHA256(transcript)                # handshake messages so far
 key_material = HKDF(
     IKM  = combined,
     salt = salt,
-    info = "quickztna-pqc-wg-psk-v1",
+    info = "example-pqc-wg-psk-v1",
     len  = 32
 )
 ```
@@ -159,7 +158,7 @@ import (
     "golang.org/x/crypto/curve25519"
 )
 
-const info = "quickztna-pqc-wg-psk-v1"
+const info = "example-pqc-wg-psk-v1"
 
 type InitiatorState struct {
     X25519Priv [32]byte
@@ -334,7 +333,7 @@ A few consequences worth planning for if you build it:
 - **Handshake cost is amortised.** First establishment pays for ephemeral key generation on both sides plus a relay round-trip. Rerun the FULL hybrid derivation on each rekey — both legs, not just ML-KEM — or the X25519 half stops contributing fresh entropy and forward secrecy degrades. Curve25519 is cheap enough that this is not the bottleneck.
 - **Log the mode.** Record something like `kex=hybrid-x25519-mlkem768` or `kex=classical-only` per session alongside peer identity and timestamp, so you can later prove what protected which session.
 
-For the algorithm itself, see the [ML-KEM-768 explained post](/blog/ml-kem-768-explained); for what QuickZTNA actually ships, see the [security model](/docs/security/).
+For the algorithm itself, see the [ML-KEM-768 explained post](/blog/ml-kem-768-explained/); for what QuickZTNA actually ships, see the [security model](/docs/security/).
 
 ## 9. Testing and interoperability
 
@@ -374,13 +373,13 @@ All verified on publication date.
 
 ## Related reading on this blog
 
-- [ML-KEM-768 Explained: How the Standard Works (and why we have not shipped it)](/blog/ml-kem-768-explained)
-- [Harvest Now, Decrypt Later: Why Your VPN Traffic Is Already Compromised](/blog/harvest-now-decrypt-later)
-- [Post-Quantum VPN: 6 Questions to Ask Your Current Vendor](/blog/post-quantum-vpn-vendor-questions)
+- [ML-KEM-768 Explained: How the Standard Works (and why we have not shipped it)](/blog/ml-kem-768-explained/)
+- [Harvest Now, Decrypt Later: Why Your VPN Traffic Is Already Compromised](/blog/harvest-now-decrypt-later/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Current Vendor](/blog/post-quantum-vpn-vendor-questions/)
 
 ## Try QuickZTNA
 
-The hybrid X25519 + ML-KEM-768 construction described above is not implemented by QuickZTNA, which uses classical WireGuard; the shipped client uses classical WireGuard today. To follow along, [sign up free](https://login.quickztna.com/auth) and connect two devices to try the mesh now.
+The hybrid X25519 + ML-KEM-768 construction described above is not implemented by QuickZTNA, which uses classical WireGuard; the shipped client uses classical WireGuard today. To follow along, [sign up free](https://login.quickztna.com/auth) and connect two devices to try the mesh now. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

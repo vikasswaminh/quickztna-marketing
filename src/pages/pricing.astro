@@ -1,7 +1,11 @@
 ﻿---
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import Button from "@/components/ui/Button.astro";
-import { ArrowRight, Check, Zap } from "lucide-astro";
+import Faq from "@/components/site/Faq.astro";
+import CtaSlab from "@/components/site/CtaSlab.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import ArrowRight from "lucide-astro/ArrowRight";
+import Check from "lucide-astro/Check";
 
 const AUTH_URL = "https://login.quickztna.com/auth";
 const SALES_URL = "mailto:sales@quickztna.com?subject=QuickZTNA%20inquiry";
@@ -36,28 +40,28 @@ const plans = [
 // Only shipped capabilities are advertised here.
 const included = [
   {
-    title: "Connectivity",
-    items: ["WireGuard-encrypted ZTNA mesh", "MagicDNS", "Subnet routes + exit nodes", "DERP relays (Frankfurt + Paris + Bengaluru)"],
+    title: "Private network",
+    items: ["Encrypted connections (WireGuard)", "Easy device names (MagicDNS)", "Connect whole networks (subnet routes, exit nodes)", "Multiple relay regions"],
   },
   {
-    title: "Zero-trust access",
-    items: ["ABAC / ACL policies", "Device posture + auto-quarantine", "JIT access workflow", "Policy versioning + rollback"],
+    title: "Access control",
+    items: ["Access rules (ABAC / ACL)", "Device safety checks, with automatic blocking", "Temporary access with approval (JIT)", "Rule history, with one-click undo"],
   },
   {
-    title: "Identity",
-    items: ["OIDC SSO", "GitHub / Google OAuth", "TOTP MFA + backup codes", "SCIM 2.0 provisioning", "Org groups"],
+    title: "Sign-in",
+    items: ["Work account sign-in (OIDC SSO)", "GitHub and Google sign-in", "Authenticator app codes, with backup codes (TOTP MFA)", "Add and remove people automatically (SCIM 2.0)", "Groups for departments"],
   },
   {
-    title: "Admin insights",
-    items: ["Security digest", "Policy-drift detection", "Access heatmap", "Optional written summary (opt-in)"],
+    title: "Reports",
+    items: ["24-hour security summary", "Warnings about rules that are too open", "Who uses what, and how often", "Optional written summary (off by default)"],
   },
   {
     title: "Security & data",
-    items: ["Malware detection (file-hash)", "Database + Kubernetes access brokers"],
+    items: ["Known-malware detection (by file hash)", "Temporary database and Kubernetes access"],
   },
   {
-    title: "Remote support & ops",
-    items: ["Remote shell", "Access-review campaigns", "Compliance reports (SOC 2, ISO, HIPAA)", "Audit logs (90-day)"],
+    title: "Support & audits",
+    items: ["Remote command line (shell)", "Regular access reviews", "Audit reports (SOC 2, ISO, HIPAA)", "90 days of audit logs"],
   },
 ];
 
@@ -106,7 +110,7 @@ const productSchema = {
   brand: { "@type": "Brand", name: "QuickZTNA" },
   category: "Zero Trust Network Access",
   url: "https://www.quickztna.com/pricing/",
-  image: "https://www.quickztna.com/favicon.svg",
+  image: "https://www.quickztna.com/logo.png",
   offers: [
     {
       "@type": "Offer",
@@ -158,8 +162,8 @@ const pricingBreadcrumbSchema = {
 };
 ---
 <SiteLayout
-  title="Pricing — QuickZTNA: free forever for 5 users, Business at $10 per user"
-  description="Two plans, identical features. Free forever for up to 5 users and 100 devices. Business at $10 per user / month to scale. Every feature on every plan — you pay for scale, not unlocks."
+  title="Pricing: Free for 5 Users, $10 per User After | QuickZTNA"
+  description="Two plans, the same features. Free forever for up to 5 users and 100 devices. Business is $10 per user per month when you need more seats or devices."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(productSchema)} is:inline />
@@ -167,92 +171,68 @@ const pricingBreadcrumbSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(pricingBreadcrumbSchema)} is:inline />
   </Fragment>
 
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-hero border-b border-border">
-    <div class="absolute inset-0 bg-grid opacity-50" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8 lg:py-24">
-      <p class="font-mono text-xs uppercase tracking-wider text-primary">Pricing</p>
-      <h1 class="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-        Every feature, <span class="text-gradient">free to start</span>.
-        <br class="hidden sm:block" /> Pay only to scale.
-      </h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        Two plans, identical features. Free forever for up to 5 users — every capability included.
-        Upgrade to Business at $10/user only when you need more seats and machines. No trial clock.
-      </p>
-    </div>
-  </section>
+  <PageHero>
+    <h1 class="text-5xl font-semibold leading-[0.98] !tracking-[-0.038em] sm:text-6xl lg:text-[5.25rem]">
+      Every feature, <span class="text-gradient">free to start</span>.
+      <br class="hidden sm:block" /> Pay only to scale.
+    </h1>
+    <p class="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-foreground/90">
+      <span class="sr-only">Pricing. </span>Two plans, identical features. Free forever for up to 5 users — every capability included.
+      Upgrade to Business at $10/user only when you need more seats and machines. No trial clock.
+    </p>
+  </PageHero>
 
-  <!-- PLAN CARDS -->
-  <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-    <div class="grid gap-5 sm:grid-cols-2">
+  <!-- PLANS: two halves of one slab, because it is one product -->
+  <section class="lift-stage mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:px-8" data-scrub>
+    <div class="slab lift grid grid-cols-1 md:grid-cols-2">
       {plans.map((p) => (
-        <div class={`group relative flex flex-col overflow-hidden rounded-2xl border p-8 shadow-soft transition-all ${
-          p.highlight
-            ? "border-primary bg-gradient-to-br from-primary/[0.04] via-surface-elevated to-surface-elevated ring-1 ring-primary/20"
-            : "border-border bg-surface-elevated"
-        }`}>
-          {p.highlight && (
-            <span class="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">
-              <Zap class="h-3 w-3" />For scaling teams
-            </span>
-          )}
-          <h3 class="text-2xl font-semibold tracking-tight">{p.name}</h3>
-          <p class="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
-
-          <div class="mt-6 flex items-baseline gap-1.5">
-            <span class="text-5xl font-semibold tracking-tight">{p.price}</span>
-            <span class="text-sm text-muted-foreground">{p.per}</span>
+        <div class={`flex flex-col p-7 max-[359px]:p-5 sm:p-11 ${p.highlight ? "border-t border-input md:border-l md:border-t-0" : ""}`}>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="text-2xl font-semibold">{p.name}</h2>
+            {p.highlight && <span class="text-sm font-medium text-primary">For scaling teams</span>}
           </div>
-
-          <p class="mt-4 text-sm font-medium text-foreground">{p.blurb}</p>
-
-          <ul class="mt-5 space-y-1.5 font-mono text-xs text-muted-foreground">
-            {p.limits.map((l) => (
-              <li class="flex items-center gap-2">
-                <span class="h-1 w-1 rounded-full bg-primary/60"></span>
-                {l}
-              </li>
-            ))}
-          </ul>
-
-          <div class="my-7 border-t border-border"></div>
-
-          <p class="flex items-start gap-2.5 text-sm text-muted-foreground">
-            <Check class="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} />
-            <span>Every feature below — SSO/SCIM, JIT access, remote shell, compliance reports, the lot.</span>
+          <p class="mt-1 text-muted-foreground">{p.tagline}</p>
+          <p class="mt-8 flex flex-wrap items-baseline gap-x-2.5">
+            <span class="text-7xl font-semibold tracking-tight tabular-nums">{p.price}</span>
+            <span class="text-muted-foreground">{p.per}</span>
           </p>
-
-          <Button
-            size="lg"
-            href={p.ctaHref}
-            variant={p.highlight ? "default" : "outline"}
-            class="mt-8 h-11 font-medium"
-          >
-            {p.cta}
-            <ArrowRight class="ml-1.5 h-4 w-4" />
-          </Button>
-          <p class="mt-3 text-center text-[11px] text-muted-foreground">No credit card required</p>
+          <p class="mt-6 font-medium">{p.blurb}</p>
+          <ul class="mt-5 space-y-2 text-muted-foreground">
+            {p.limits.map((l) => <li>{l}</li>)}
+          </ul>
+          <p class="mt-7 flex items-start gap-3 border-t border-input pt-7 text-muted-foreground">
+            <Check class="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} />
+            <span>Every feature below: work sign-in, temporary access, remote command line, audit reports and the rest.</span>
+          </p>
+          <div class="mt-auto pt-9">
+            <Button size="lg" href={p.ctaHref} variant={p.highlight ? "default" : "outline"} class="w-full">
+              {p.cta}
+              <ArrowRight class="h-4 w-4" />
+            </Button>
+            <p class="mt-3 text-center text-sm text-muted-foreground">No credit card required</p>
+          </div>
         </div>
       ))}
     </div>
+  </section>
 
-    <!-- What actually differs -->
-    <div class="mx-auto mt-12 max-w-2xl overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-soft">
-      <table class="w-full text-sm">
+  <!-- What actually differs -->
+  <section class="mx-auto max-w-4xl px-4 pb-28 sm:px-6 lg:px-8">
+    <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Plan comparison table">
+      <table class="w-full text-left sm:text-lg">
         <thead>
-          <tr class="border-b border-border text-left">
-            <th class="px-5 py-3.5 font-semibold text-foreground">The only differences</th>
-            <th class="w-32 px-3 py-3.5 text-center font-semibold text-foreground">Free</th>
-            <th class="w-32 px-3 py-3.5 text-center font-semibold text-primary">Business</th>
+          <tr class="border-b border-input">
+            <th scope="col" class="py-4 pr-3 font-semibold">The only differences</th>
+            <th scope="col" class="w-[28%] px-2 py-4 font-semibold">Free</th>
+            <th scope="col" class="w-[32%] py-4 pl-2 font-semibold text-primary">Business</th>
           </tr>
         </thead>
         <tbody>
           {differs.map((d) => (
-            <tr class="border-t border-border/60">
-              <td class="px-5 py-3 text-foreground">{d.label}</td>
-              <td class="px-3 py-3 text-center text-muted-foreground">{d.free}</td>
-              <td class="px-3 py-3 text-center font-medium text-foreground">{d.business}</td>
+            <tr class="border-b border-border">
+              <th scope="row" class="py-4 pr-3 font-normal text-muted-foreground">{d.label}</th>
+              <td class="px-2 py-4 text-muted-foreground">{d.free}</td>
+              <td class="py-4 pl-2 font-medium">{d.business}</td>
             </tr>
           ))}
         </tbody>
@@ -262,25 +242,21 @@ const pricingBreadcrumbSchema = {
 
   <!-- EVERYTHING INCLUDED (parity) -->
   <section class="border-t border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="font-mono text-xs uppercase tracking-wider text-primary">Included on every plan</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          The whole platform — on Free too.
-        </h2>
-        <p class="mt-3 text-muted-foreground">
-          No feature gates. Free and Business get exactly the same capabilities. If it's here, it ships.
+    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">The whole platform — on Free too.</h2>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <span class="sr-only">Included on every plan. </span>No feature gates. Free and Business get exactly the same capabilities. If it's here, it ships.
         </p>
       </div>
-
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-16 grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
         {included.map((g) => (
-          <div class="rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft">
-            <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{g.title}</h3>
-            <ul class="mt-4 space-y-2.5 text-sm">
+          <div>
+            <h3 class="border-b border-input pb-4 text-xl font-semibold">{g.title}</h3>
+            <ul class="mt-5 space-y-3">
               {g.items.map((it) => (
-                <li class="flex items-start gap-2.5 text-muted-foreground">
-                  <Check class="mt-0.5 h-4 w-4 shrink-0 text-success" strokeWidth={2.5} />
+                <li class="flex items-start gap-3 text-muted-foreground">
+                  <Check class="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} />
                   <span>{it}</span>
                 </li>
               ))}
@@ -291,60 +267,17 @@ const pricingBreadcrumbSchema = {
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
-    <div class="text-center">
-      <p class="font-mono text-xs uppercase tracking-wider text-primary">FAQ</p>
-      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Questions, answered honestly.</h2>
-    </div>
-    <div class="mt-10 grid gap-3">
-      {faqs.map((f) => (
-        <details class="group rounded-xl border border-border bg-surface-elevated shadow-soft transition-all open:shadow-elevated">
-          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-foreground list-none [&::-webkit-details-marker]:hidden">
-            <span>{f.q}</span>
-            <svg class="h-4 w-4 shrink-0 transition-transform group-open:rotate-45 text-muted-foreground" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="10" y1="4" x2="10" y2="16"></line>
-              <line x1="4" y1="10" x2="16" y2="10"></line>
-            </svg>
-          </summary>
-          <div class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
-            {f.a}
-          </div>
-        </details>
-      ))}
-    </div>
-  </section>
+  <Faq title="Questions, answered honestly." items={faqs} />
 
-  <!-- BOTTOM CTA -->
-  <section class="relative overflow-hidden border-t border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary to-chart-2 p-12 text-primary-foreground shadow-elevated lg:p-16">
-        <div class="absolute inset-0 bg-grid opacity-10"></div>
-        <div class="relative grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
-          <div>
-            <Zap class="h-8 w-8" />
-            <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Get your whole team on zero-trust today.
-            </h2>
-            <p class="mt-3 max-w-xl text-primary-foreground/85">
-              Free for up to 5 users, every feature included. Issue one auth key, run one install command,
-              and your team is on the mesh.
-            </p>
-          </div>
-          <div class="flex flex-col gap-3">
-            <Button size="lg" variant="secondary" href={AUTH_URL} class="h-11 font-medium">
-              Start free — no card
-              <ArrowRight class="ml-1.5 h-4 w-4" />
-            </Button>
-            <a
-              href={SALES_URL}
-              class="inline-flex h-11 items-center justify-center rounded-md border border-primary-foreground/30 px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10"
-            >
-              Talk to sales
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <CtaSlab
+    title="Get your whole team connected today."
+    body="Free for up to 5 users, every feature included. Create one setup key, run one install command, and your team is connected."
+  >
+    <Button size="lg" href={AUTH_URL}>
+      Start free — no card
+      <ArrowRight class="h-4 w-4" />
+    </Button>
+    <Button size="lg" variant="outline" href={SALES_URL}>Talk to sales</Button>
+  </CtaSlab>
 </SiteLayout>
+

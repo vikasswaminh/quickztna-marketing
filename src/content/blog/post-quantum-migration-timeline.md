@@ -1,11 +1,11 @@
 ﻿---
 title: "The 2026 Post-Quantum Migration Timeline: Every Major Deadline on One Page"
-description: "Post-quantum cryptography has a migration timeline set by regulators, standards bodies, and vendors. Every known deadline through 2035 with primary sources."
+seoTitle: "Post-Quantum Migration Timeline: Every 2026+ Deadline"
+description: "The post-quantum migration timeline is set by regulators, standards bodies and vendors. See every known deadline through 2035, each with a primary source."
 publishedAt: 2026-05-09
+updatedAt: 2026-12-24
 author:
-  name: QuickZTNA Engineering
-  role: Cryptography team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: post-quantum
 tags:
   - post-quantum-timeline
@@ -27,7 +27,7 @@ faq:
   - q: "Is there a specific date when classical RSA and ECDH become insecure?"
     a: "No. Classical algorithms become insecure when a cryptographically relevant quantum computer exists, not on a calendar date. Public quantum hardware roadmaps project large fault-tolerant systems in the 2030s. The defensive posture is to migrate before that happens — and to migrate earlier for data with long confidentiality requirements — not to wait for a specific classical-break date."
   - q: "How does this timeline interact with CBOM (Cryptographic Bill of Materials) requirements?"
-    a: "Some regulators are beginning to require CBOMs — an inventory of what cryptography is used where — as part of the migration planning. NIST IR 8413 and subsequent guidance discuss CBOMs. Producing a CBOM for your systems is a foundational step regardless of the specific regulator; you cannot migrate what you have not catalogued."
+    a: "Some regulators are beginning to require CBOMs — an inventory of what cryptography is used where — as part of the migration planning. NIST SP 1800-38B (preliminary draft) discusses CBOMs. Producing a CBOM for your systems is a foundational step regardless of the specific regulator; you cannot migrate what you have not catalogued."
 ---
 
 ## TL;DR
@@ -66,7 +66,7 @@ NIST standards are the foundation. Everything downstream (FIPS 140-3 module vali
 
 ## 3. US National Security Systems (NSA CNSA 2.0)
 
-From the [September 2022 NSA Cybersecurity Advisory](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF). See [our CNSA 2.0 deadlines post](/blog/cnsa-2-0-deadlines) for the detail.
+From the [September 2022 NSA Cybersecurity Advisory](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF). See [our CNSA 2.0 deadlines post](/blog/cnsa-2-0-deadlines/) for the detail.
 
 | Technology class | Begin using | Use exclusively |
 |---|---|---|
@@ -90,7 +90,7 @@ Key targets from the recommendation:
 - **By 2030**: critical systems across the EU operating on post-quantum cryptography.
 - **Beyond 2030**: transition extends across broader scope per member state implementations.
 
-The recommendation is guidance, not a regulation — member states set their own binding schedules. NIS2 transposition in each member state will typically reference or align with the roadmap. See [our NIS2 post](/blog/nis2-remote-access-requirements).
+The recommendation is guidance, not a regulation — member states set their own binding schedules. NIS2 transposition in each member state will typically reference or align with the roadmap. See [our NIS2 post](/blog/nis2-remote-access-requirements/).
 
 ## 5. Germany (BSI)
 
@@ -100,11 +100,11 @@ The BSI's position papers, particularly "Migration zu Post-Quanten-Kryptografie"
 - **2025-2028**: wider hybrid deployments become standard.
 - **Annual updates** to TR-02102-1 progressively formalise PQ expectations.
 
-See [our BSI TR-02102-1 post](/blog/bsi-post-quantum-transition-2026).
+See [our BSI TR-02102-1 post](/blog/bsi-post-quantum-transition-2026/).
 
 ## 6. France (ANSSI)
 
-ANSSI's three-phase plan (see [our ANSSI post](/blog/anssi-pqc-transition-plan)):
+ANSSI's three-phase plan (see [our ANSSI post](/blog/anssi-pqc-transition-plan/)):
 
 - **Phase 1 (2022-2024)**: hybrid deployments with early-PQ primitives.
 - **Phase 2 (2025-onwards)**: hybrid deployments with FIPS-standardised primitives.
@@ -199,7 +199,7 @@ Six actions independent of which regulator applies to you.
 
 ### 11.1 Build a cryptographic inventory (CBOM)
 
-You cannot migrate what you have not catalogued. Document every protocol, every library, every key exchange, every signature algorithm in use. Align with [NIST IR 8413](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8413.pdf) format or an internal schema.
+You cannot migrate what you have not catalogued. Document every protocol, every library, every key exchange, every signature algorithm in use. Align with [NIST SP 1800-38B](https://www.nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38b-preliminary-draft.pdf) (preliminary draft) or an internal schema.
 
 ### 11.2 Classify data by retention
 
@@ -211,7 +211,7 @@ Any greenfield system specifying TLS 1.3 should enable hybrid PQ. Any new VPN or
 
 ### 11.4 Audit third-party dependencies
 
-What PQ posture do your cloud providers, SaaS vendors, and CDN providers have? Update vendor questionnaires to include PQ questions (see [our vendor-questions post](/blog/post-quantum-vpn-vendor-questions)).
+What PQ posture do your cloud providers, SaaS vendors, and CDN providers have? Update vendor questionnaires to include PQ questions (see [our vendor-questions post](/blog/post-quantum-vpn-vendor-questions/)).
 
 ### 11.5 Plan the transition in your multi-year budget
 
@@ -227,18 +227,18 @@ Subscribe to NIST CSRC announcements, NSA Cybersecurity Advisories, your jurisdi
 - [NSA CNSA 2.0 Advisory (2022)](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF).
 - [EU PQC Implementation Roadmap](https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography).
 - [UK NCSC PQC Guidance](https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography).
-- [NIST IR 8413](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8413.pdf).
+- [NIST SP 1800-38B](https://www.nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38b-preliminary-draft.pdf) (preliminary draft).
 
 ## Related reading on this blog
 
-- [ML-KEM-768 Explained](/blog/ml-kem-768-explained)
-- [NSA CNSA 2.0 Deadlines](/blog/cnsa-2-0-deadlines)
-- [BSI TR-02102-1 and Post-Quantum](/blog/bsi-post-quantum-transition-2026)
-- [ANSSI PQC Transition Plan](/blog/anssi-pqc-transition-plan)
+- [ML-KEM-768 Explained](/blog/ml-kem-768-explained/)
+- [NSA CNSA 2.0 Deadlines](/blog/cnsa-2-0-deadlines/)
+- [BSI TR-02102-1 and Post-Quantum](/blog/bsi-post-quantum-transition-2026/)
+- [ANSSI PQC Transition Plan](/blog/anssi-pqc-transition-plan/)
 
 ## Try QuickZTNA
 
-QuickZTNA does not implement post-quantum cryptography, so it is not a PQ migration step — tunnels are classical WireGuard. It covers the access-control side of a zero-trust programme: ABAC policies, device posture, JIT access and audit evidence. [Start on Free](https://login.quickztna.com/auth).
+QuickZTNA does not implement post-quantum cryptography, so it is not a PQ migration step — tunnels are classical WireGuard. It covers the access-control side of a zero-trust programme: ABAC policies, device posture, JIT access and audit evidence. [Start on Free](https://login.quickztna.com/auth). See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -257,5 +257,5 @@ fact_check:
     - https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF
     - https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography
     - https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography
-    - https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8413.pdf
+    - https://www.nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38b-preliminary-draft.pdf
 -->

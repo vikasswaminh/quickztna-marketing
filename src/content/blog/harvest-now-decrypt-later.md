@@ -1,11 +1,10 @@
 ﻿---
 title: "Harvest Now, Decrypt Later: Why Your VPN Traffic Is Already Compromised"
+seoTitle: "Harvest Now, Decrypt Later: The Risk to VPN Traffic"
 description: "Harvest now, decrypt later is a real attack model. Nation-state actors record encrypted traffic today to decrypt with future quantum computers."
 publishedAt: 2026-04-24
 author:
-  name: QuickZTNA Engineering
-  role: Cryptography team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: post-quantum
 tags:
   - harvest-now-decrypt-later
@@ -32,7 +31,7 @@ faq:
 
 ## TL;DR
 
-"Harvest now, decrypt later" is a real threat model in which an adversary records encrypted traffic today with the intention of decrypting it once a sufficiently capable quantum computer is available. The practical implication is blunt: any session secured with classical elliptic-curve or RSA key exchange, with a confidentiality requirement extending into the 2030s or beyond, is already losing. Post-quantum key exchange at the transport layer closes the window, typically by layering a hybrid X25519 + [ML-KEM-768](/blog/ml-kem-768-explained) handshake into the tunnel. QuickZTNA has **not** implemented this — our data plane is classical WireGuard — so treat this post as a buyer's guide, not a product claim. This post explains who is capturing, what they are capturing, how decryption might work in practice, and what to measure in your own environment before your audit next year.
+"Harvest now, decrypt later" is a real threat model in which an adversary records encrypted traffic today with the intention of decrypting it once a sufficiently capable quantum computer is available. The practical implication is blunt: any session secured with classical elliptic-curve or RSA key exchange, with a confidentiality requirement extending into the 2030s or beyond, is already losing. Post-quantum key exchange at the transport layer closes the window, typically by layering a hybrid X25519 + [ML-KEM-768](/blog/ml-kem-768-explained/) handshake into the tunnel. QuickZTNA has **not** implemented this — our data plane is classical WireGuard — so treat this post as a buyer's guide, not a product claim. This post explains who is capturing, what they are capturing, how decryption might work in practice, and what to measure in your own environment before your audit next year.
 
 ## Who this is for
 
@@ -157,7 +156,7 @@ Every major CDN and load balancer vendor supports a hybrid post-quantum TLS 1.3 
 
 ### 8.2 Add post-quantum to WireGuard-based tunnels
 
-Vanilla WireGuard does not include a post-quantum key exchange but reserves a pre-shared key slot that can be populated from one. Some third-party ZTNA and mesh products run a hybrid X25519 + ML-KEM-768 exchange and push the derived secret into that PSK slot; QuickZTNA does not — our tunnels are classical WireGuard. For a detailed walkthrough of the construction, see our [hybrid key exchange post](/blog/hybrid-key-exchange-x25519-mlkem).
+Vanilla WireGuard does not include a post-quantum key exchange but reserves a pre-shared key slot that can be populated from one. Some third-party ZTNA and mesh products run a hybrid X25519 + ML-KEM-768 exchange and push the derived secret into that PSK slot; QuickZTNA does not — our tunnels are classical WireGuard. For a detailed walkthrough of the construction, see our [hybrid key exchange post](/blog/hybrid-key-exchange-x25519-mlkem/).
 
 ### 8.3 Rotate symmetric keys aggressively
 
@@ -173,7 +172,7 @@ Every key exchange you still use should be ephemeral. Static Diffie-Hellman and 
 
 ## 9. Where QuickZTNA stands
 
-QuickZTNA's tunnels use classical WireGuard (Curve25519 + ChaCha20-Poly1305) — secure against today's adversaries, but not against a future cryptographically-relevant quantum computer. We do not implement hybrid post-quantum key exchange and it is not on our roadmap, so if harvest-now-decrypt-later is in your threat model, plan for a tunnel layer that does. [ML-KEM-768 Explained](/blog/ml-kem-768-explained) covers the algorithm.
+QuickZTNA's tunnels use classical WireGuard (Curve25519 + ChaCha20-Poly1305) — secure against today's adversaries, but not against a future cryptographically-relevant quantum computer. We do not implement hybrid post-quantum key exchange and it is not on our roadmap, so if harvest-now-decrypt-later is in your threat model, plan for a tunnel layer that does. [ML-KEM-768 Explained](/blog/ml-kem-768-explained/) covers the algorithm.
 
 The design intent when it ships: hybrid on every tunnel rather than a paid add-on, ephemeral keys per handshake, and an auditable per-tunnel key-exchange mode — because we don't believe harvest-now protection should be a premium feature. Until then, the data plane is classical WireGuard, and we say so plainly rather than imply otherwise.
 
@@ -184,7 +183,7 @@ Five patterns to avoid.
 1. **Don't wait for a definitive timeline.** Nobody has one. Planning under uncertainty is the job.
 2. **Don't deploy post-quantum-only without a hybrid fallback.** ML-KEM is young. Cryptanalysis continues. A pure-PQ deployment that loses to a future lattice attack is worse than a hybrid deployment whose X25519 leg holds.
 3. **Don't confuse post-quantum signatures with post-quantum key exchange.** Signatures protect authenticity. Key exchanges protect confidentiality. Harvest-now is an attack on confidentiality. You need PQ key exchange for it. PQ signatures matter for different reasons (principally to prevent forged firmware and long-lived certificates).
-4. **Don't trust "quantum-resistant" marketing without asking what algorithm, what parameter set, and whether it is hybrid.** Read our [ten questions to ask your vendor](/blog/ml-kem-768-explained#12-what-to-ask-your-vendor).
+4. **Don't trust "quantum-resistant" marketing without asking what algorithm, what parameter set, and whether it is hybrid.** Read our [ten questions to ask your vendor](/blog/ml-kem-768-explained/#12-what-to-ask-your-vendor).
 5. **Don't upgrade crypto libraries without testing fallback paths.** Shipping a broken post-quantum build is worse than staying classical for another sprint. Have a rollback plan.
 
 ## 11. Further reading
@@ -200,13 +199,13 @@ Primary sources first, as always. All links verified on the publish date.
 
 ## Related reading on this blog
 
-- [ML-KEM-768 Explained: How the Standard Works (and why we have not shipped it)](/blog/ml-kem-768-explained)
-- [Hybrid Key Exchange: X25519 + ML-KEM-768 in 800 Words](/blog/hybrid-key-exchange-x25519-mlkem)
-- [NSA CNSA 2.0: Every Deadline Every DoD Contractor Needs to Know](/blog/cnsa-2-0-deadlines)
+- [ML-KEM-768 Explained: How the Standard Works (and why we have not shipped it)](/blog/ml-kem-768-explained/)
+- [Hybrid Key Exchange: X25519 + ML-KEM-768 in 800 Words](/blog/hybrid-key-exchange-x25519-mlkem/)
+- [NSA CNSA 2.0: Every Deadline Every DoD Contractor Needs to Know](/blog/cnsa-2-0-deadlines/)
 
 ## Try QuickZTNA
 
-Harvest-now-decrypt-later is a real planning concern, and we are not going to pretend we solve it: QuickZTNA's data plane is classical WireGuard, and post-quantum key exchange is not implemented. If PQ confidentiality is a hard requirement for your traffic today, evaluate vendors against [these six questions](/blog/post-quantum-vpn-vendor-questions) rather than a badge. Read [ML-KEM-768 Explained](/blog/ml-kem-768-explained) for how the construction actually works.
+Harvest-now-decrypt-later is a real planning concern, and we are not going to pretend we solve it: QuickZTNA's data plane is classical WireGuard, and post-quantum key exchange is not implemented. If PQ confidentiality is a hard requirement for your traffic today, evaluate vendors against [these six questions](/blog/post-quantum-vpn-vendor-questions/) rather than a badge. Read [ML-KEM-768 Explained](/blog/ml-kem-768-explained/) for how the construction actually works. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

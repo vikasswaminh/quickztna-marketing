@@ -1,14 +1,14 @@
 # quickztna-marketing
 
-Marketing site for **QuickZTNA** — the "100 devices in 2 minutes, quantum-safe" landing page.
+Marketing site for **QuickZTNA** — Zero Trust Network Access on WireGuard.
 
-**Live at:** [quickztna.com](https://quickztna.com) (Cloudflare Pages, project `quickztna-marketing`)
+**Live at:** [www.quickztna.com](https://www.quickztna.com/) (Cloudflare Pages, project `quickztna-marketing`)
 
 ## Stack
 
 - Astro 5
 - Tailwind CSS 3 (`@astrojs/tailwind`)
-- OKLCH token system (Work Sans + JetBrains Mono not used — see `src/styles/globals.css` for the indigo/neutral palette from the design bundle)
+- OKLCH token system in `src/styles/globals.css`; Work Sans and JetBrains Mono are self-hosted in `public/fonts/`
 - `lucide-astro` icons
 
 ## Develop

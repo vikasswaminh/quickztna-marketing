@@ -1,20 +1,14 @@
 ﻿---
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import Button from "@/components/ui/Button.astro";
-import {
-  ShieldCheck,
-  Network,
-  KeyRound,
-  Gavel,
-  Globe2,
-  Lock,
-  Activity,
-  Zap,
-  ArrowRight,
-  Check,
-  Terminal,
-  Fingerprint,
-} from "lucide-astro";
+import Faq from "@/components/site/Faq.astro";
+import CtaSlab from "@/components/site/CtaSlab.astro";
+import TunnelScene from "@/components/site/TunnelScene.astro";
+import FeatureArt from "@/components/site/FeatureArt.astro";
+import ArrowRight from "lucide-astro/ArrowRight";
+import Check from "lucide-astro/Check";
+import Copy from "lucide-astro/Copy";
+import Terminal from "lucide-astro/Terminal";
 
 const AUTH_URL = "https://login.quickztna.com/auth";
 const INSTALL_CMD = "curl -fsSL https://login.quickztna.com/install.sh | ZTNA_AUTH_KEY=tskey-auth-xxx sh";
@@ -22,69 +16,131 @@ const INSTALL_CMD = "curl -fsSL https://login.quickztna.com/install.sh | ZTNA_AU
 const steps = [
   {
     n: "01",
-    title: "Issue one auth key",
-    desc: "In the dashboard, create a reusable auth key that covers every device you want to enrol. Set an expiry, optional tags, and that's it.",
-    code: "ztna auth-key create --reusable",
+    title: "Create an auth key",
+    desc: "In the dashboard, make one key for all the devices you want to add.",
+    code: "Dashboard → Auth keys",
   },
   {
     n: "02",
-    title: "Pipe the installer everywhere",
-    desc: "One command on Linux, macOS, and Windows. Works from shell, Ansible, Intune, Jamf, cloud-init. Detects OS, installs service, auto-connects.",
+    title: "Run one install command",
+    desc: "On Linux, macOS or Windows, by hand or with the tool you already use.",
     code: "curl ... | ZTNA_AUTH_KEY=tskey-auth-xxx sh",
   },
   {
     n: "03",
-    title: "You're on the mesh",
-    desc: "Every device joins your tailnet over a WireGuard mesh tunnel. Reachable by MagicDNS name. ABAC policies + device posture enforced on every connection.",
+    title: "Reach devices by name",
+    desc: "Each device joins the mesh and gets a name through MagicDNS.",
     code: "ssh prod-db.acme.zt.net",
   },
 ];
 
-const proofPoints = [
-  "ABAC + device posture",
-  "GDPR · DPA available",
-  "2 DERP regions (FRA + PAR)",
-  "Dodo Payments · custom invoicing",
-  "Open-source Go client",
-  "Free SSH on every tier",
+// Stops on the spine, before and after the governance and setup sections
+const why = [
+  {
+    art: "mesh",
+    title: "Replace the VPN, not just patch it",
+    desc: "A traditional VPN puts every user on the whole network. QuickZTNA gives each person access only to the machines and services their policy allows, over direct peer-to-peer WireGuard tunnels.",
+    cta: "Compare ZTNA and VPN",
+    href: "/blog/ztna-vs-vpn/",
+  },
+  {
+    art: "abac",
+    title: "Access based on who you are and what device you use",
+    // The supplied copy also listed "time, country". /features/ says those conditions
+    // are refused, so they stay out until that is settled.
+    desc: "Write policies on user, group, device tag, device posture, protocol and port. Every connection is evaluated, and devices that fall out of compliance can be quarantined automatically.",
+    cta: "See access policies",
+    href: "/guide/access-policies/",
+  },
+];
+const fits = [
+  {
+    art: "apps",
+    title: "Works behind NAT and strict firewalls",
+    desc: "The client only needs outbound HTTPS. No inbound ports, port forwarding or public IPs. When a direct path is blocked, traffic falls back to an encrypted relay automatically.",
+    cta: "How the mesh works",
+    href: "/docs/concepts/",
+  },
+  {
+    art: "sso",
+    title: "Bring your identity provider",
+    desc: "Sign in with OIDC providers such as Google Workspace, Microsoft Entra and Okta, or with Google and GitHub directly. Includes SCIM 2.0 provisioning and TOTP MFA on every plan.",
+    cta: "See integrations",
+    href: "/docs/integrations/",
+  },
 ];
 
-// Homepage FAQ — eight questions optimized for AEO retrieval. These are the
-// questions Perplexity / Claude / ChatGPT actually answer when someone asks
-// about workforce ZTNA. The answers are factual, citation-friendly, and
-// the FAQPage schema makes them eligible for Google "People also ask" panels.
+const reading = [
+  { title: "What is ZTNA?", href: "/blog/what-is-ztna/" },
+  { title: "ZTNA vs VPN: 8 real differences", href: "/blog/ztna-vs-vpn/" },
+  { title: "Device posture checks that catch unmanaged laptops", href: "/blog/device-posture-checks/" },
+  { title: "Tailscale alternatives, compared", href: "/blog/tailscale-alternatives-2026/" },
+];
+
+const governance = [
+  { k: "Temporary", v: "access ends by itself" },
+  { k: "Reviewed", v: "regular checks on who has access" },
+  { k: "1-click", v: "undo any rule change" },
+  { k: "Recorded", v: "90 days of history" },
+];
+
+// Short labels that surface beside the tunnel while it forms. Decorative: the
+// example window below says the same thing, so they are hidden from assistive tech.
+const telemetry = [
+  { at: 0.1, pos: "left-[7%] top-[24%]", text: "Installing the app" },
+  { at: 0.18, pos: "right-[8%] top-[74%]", text: "Creating encryption keys" },
+  { at: 0.26, pos: "left-[20%] top-[34%]", text: "Giving each device a private address" },
+  { at: 0.34, pos: "right-[14%] top-[84%]", text: "Applying your access rules" },
+  { at: 0.42, pos: "left-[34%] top-[17%]", text: "Connecting your devices" },
+];
+
+// The example window the opening ends on
+const joinSteps = [
+  { title: "Install the app", desc: "Run one command on each device." },
+  { title: "It joins your private network", desc: "Every connection is encrypted for you." },
+  { title: "Your rules decide who gets in", desc: "People reach only what you allow." },
+];
+const exampleDevices = [
+  { name: "Maya’s laptop", status: "Connected", ok: true },
+  { name: "Office database", status: "Connected", ok: true },
+  { name: "Company website server", status: "Connected", ok: true },
+  { name: "Unknown laptop", status: "Blocked", ok: false },
+];
+
+const proofPoints = [
+  "Access rules + device checks",
+  "GDPR data agreement available",
+  "Multiple relay regions",
+  "Pay by card or invoice",
+  "Open-source client app",
+  "Free SSH on every plan",
+];
+
+// Visible below and in the FAQPage schema: one source, so the two always match.
 const homepageFaq = [
   {
     q: "What is QuickZTNA?",
-    a: "QuickZTNA is a Zero Trust Network Access platform that connects laptops, servers, and containers into a single encrypted private mesh network. Every connection is authenticated against your identity provider, authorized against ABAC policies + continuous device posture, and encrypted by WireGuard. It adds JIT access with approvals, access-review campaigns, and one-click compliance evidence bundles. Free for up to 5 users, forever — every feature included.",
+    a: "A Zero Trust Network Access service built on WireGuard. It connects your devices into a private encrypted mesh and authorizes every connection by identity, policy and device posture.",
   },
   {
-    q: "How is QuickZTNA different from Tailscale?",
-    a: "Both are mesh VPN products built on WireGuard, and Tailscale has the more mature client ecosystem. QuickZTNA's depth is in governance and threat control rather than the mesh primitive: JIT access requests with approval and auto-revoke, periodic access-review campaigns, versioned ACLs with one-click rollback, exportable SOC 2 / ISO 27001 / HIPAA evidence bundles, enforced per organization, and remote SSH included on the free tier rather than gated behind an enterprise plan.",
+    q: "How is it different from a traditional VPN?",
+    a: "A VPN usually grants network-wide access once you log in. QuickZTNA grants access per resource, re-checks policy and device posture on each connection, and connects peers directly rather than through a central concentrator.",
   },
   {
-    q: "Is QuickZTNA really free, forever?",
-    a: "Yes. The Free plan covers up to 5 users and up to 100 devices with no trial timer and no credit card requirement — and it includes every feature: WireGuard-encrypted mesh, MagicDNS, ABAC policies, device posture, JIT access, access reviews, compliance reports, SSO, SCIM, and remote shell. The plan never expires; upgrade to Business only when you need more seats — billing is per user, never per device, and never to unlock features.",
+    q: "Is the free plan really free?",
+    a: "Yes. Free covers up to 5 users, includes every feature, has no time limit and needs no credit card. You upgrade to Business only for more seats.",
   },
   {
-    q: "How fast can I deploy QuickZTNA across my team?",
-    a: "Roughly two minutes per device for an interactive install, or seconds per device for fleet rollouts with pre-authentication keys. The install is one command (curl on Linux/macOS, PowerShell on Windows). The client auto-registers with your organization and joins the mesh. For 100 devices via Ansible, Intune, or cloud-init, end-to-end fleet rollout is typically under 2 minutes.",
+    q: "Which platforms are supported?",
+    a: "Linux, macOS and Windows. There is currently no iOS or Android app.",
   },
   {
-    q: "Does QuickZTNA work behind NAT, CGNAT, and corporate firewalls?",
-    a: "Yes. The client only requires outbound HTTPS (TCP/443) to *.quickztna.com — no inbound ports, no firewall changes, no port forwarding. Peer-to-peer connections use UDP NAT traversal where possible; when UDP is blocked by symmetric NAT or strict firewalls, traffic transparently falls back to an encrypted TCP-over-HTTPS relay (DERP) in one of our three regions (Frankfurt + Paris + Bengaluru).",
+    q: "Do I need to open firewall ports?",
+    a: "No. The client only needs outbound HTTPS. It connects peer-to-peer where NAT allows and falls back to an encrypted relay otherwise.",
   },
   {
-    q: "What identity providers does QuickZTNA integrate with?",
-    a: "Any IdP that speaks OIDC: Google Workspace, Microsoft Entra (Azure AD), Okta, Authentik, plus generic OIDC for any standards-compliant provider, and direct Google and GitHub sign-in. SCIM 2.0 provisioning for proactive user lifecycle is included on every plan, as is TOTP multi-factor authentication. SAML login is currently disabled pending a security fix — use OIDC with the same providers in the meantime.",
-  },
-  {
-    q: "Does QuickZTNA hold a SOC 2 attestation?",
-    a: "Not yet — we hold no certification today, and we won't imply otherwise. We offer a GDPR-aligned DPA and sign HIPAA Business Associate Agreements on the Business plan, and the platform generates SOC 2 / ISO 27001 / HIPAA evidence bundles to support your own audit. Our SOC 2 Type II and ISO 27001 audits are in progress, targeting 2026.",
-  },
-  {
-    q: "Are there hosted deployment options?",
-    a: "QuickZTNA is a cloud (SaaS) service. Hosted deployment options are available for customers who need them — contact sales@quickztna.com to discuss your requirements.",
+    q: "Does QuickZTNA hold SOC 2 or ISO 27001 certification?",
+    a: "Not yet. Both audits are in progress. We offer a GDPR-aligned DPA and HIPAA BAAs, and the product exports evidence bundles to support your own audits.",
   },
 ];
 
@@ -107,7 +163,7 @@ const softwareApplicationSchema = {
   applicationSubCategory: "Zero Trust Network Access",
   operatingSystem: "Linux, macOS, Windows",
   url: "https://www.quickztna.com",
-  image: "https://www.quickztna.com/favicon.svg",
+  image: "https://www.quickztna.com/logo.png",
   offers: [
     {
       "@type": "Offer",
@@ -132,294 +188,88 @@ const softwareApplicationSchema = {
   ],
   publisher: { "@id": "https://www.quickztna.com/#organization" },
   featureList: [
-    "WireGuard mesh data plane with DERP relay fallback (Frankfurt + Paris + Bengaluru today)",
+    "WireGuard mesh data plane with DERP relay fallback (multiple relay regions)",
     "Identity-based ACL policies (ABAC) with continuous device posture and auto-quarantine",
     "SSO via OIDC, Google, GitHub, Microsoft Entra, Okta; SCIM 2.0 provisioning; TOTP MFA",
     "JIT access requests with approval and auto-revoke; periodic access-review campaigns",
     "Versioned ACLs with one-click rollback; SOC 2 / ISO 27001 / HIPAA evidence bundles",
     "Audit log retention (90 days); remote shell included on every plan",
-    "Terraform provider and REST API for GitOps-managed network state",
+    "REST API; community-maintained Terraform provider on GitHub, covering most of the device/user/policy API",
   ],
 };
 ---
 <SiteLayout
-  title="QuickZTNA — Zero Trust Network Access on WireGuard · mesh + ABAC + device posture"
-  description="Zero Trust Network Access built on WireGuard. Encrypted mesh, ABAC policies with continuous device posture, JIT access and access reviews. Free forever for up to 5 users."
+  title="QuickZTNA: Zero Trust Network Access on WireGuard"
+  description="Zero Trust Network Access on WireGuard: encrypted mesh, identity-based policies, device posture and JIT access. Free for up to 5 users, no credit card."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} is:inline />
     <script type="application/ld+json" set:html={JSON.stringify(homepageFaqSchema)} is:inline />
   </Fragment>
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-hero">
-    <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-7xl px-4 pt-20 pb-24 sm:px-6 lg:px-8 lg:pt-28 lg:pb-32">
-      <div class="mx-auto max-w-3xl text-center">
-        <div class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-muted-foreground shadow-soft">
-          <span class="flex h-1.5 w-1.5 rounded-full bg-success"></span>
-          Remote SSH · free on every tier · not gated behind enterprise
-          <span class="text-border">·</span>
-          <a href={"/features/"} class="text-primary hover:underline">See it</a>
-        </div>
-        <h1 class="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-          Zero Trust access,
-          <br class="hidden sm:block" /> <span class="text-gradient">two minutes</span> to deploy.
+
+  <!-- OPENING: headline → tunnel forms → contact → fleet online -->
+  <section class="open relative -mt-[var(--header-height)]" data-scrub="pin">
+    <div class="open-stage bg-hero relative overflow-clip">
+      <TunnelScene />
+
+      <div class="open-copy relative mx-auto max-w-6xl px-4 text-center sm:px-6">
+        <h1 class="mx-auto max-w-5xl text-[clamp(2.125rem,5.4vw,4.5rem)] font-semibold leading-[1.02] !tracking-[-0.035em]">
+          Zero Trust access for your whole team, <span class="text-gradient">deployed in minutes</span>
         </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          A WireGuard-encrypted mesh with identity-based ABAC policies and continuous
-          device posture. JIT access with approvals, and audit-ready
-          evidence bundles. Free forever for up to 5 users.
+        <p class="mx-auto mt-7 max-w-3xl text-base leading-relaxed text-foreground/90 sm:text-lg">
+          QuickZTNA connects laptops, servers and containers into one WireGuard-encrypted private network.
+          Every connection is checked against your identity provider, your access policies and the health
+          of the device. Free for up to 5 users, with every feature included.
         </p>
-        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button size="lg" href={AUTH_URL} class="h-11 px-6 font-medium">
-            Start free — no card required
-            <ArrowRight class="ml-1.5 h-4 w-4" />
+        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button size="lg" href={AUTH_URL}>
+            Start free, no card required
+            <ArrowRight class="h-4 w-4" />
           </Button>
-          <Button size="lg" variant="outline" href={"/guide/quickstart/"} class="h-11 px-6 font-medium">
-            <Terminal class="mr-1.5 h-4 w-4" />
-            Read the 2-minute quickstart
+          <Button size="lg" variant="outline" href={"/guide/quickstart/"} class="bg-background">
+            <Terminal class="h-4 w-4" />
+            Read the quickstart
           </Button>
         </div>
-        <p class="mt-4 font-mono text-xs text-muted-foreground break-all">
-          {INSTALL_CMD}
-        </p>
-      </div>
-
-      <!-- Terminal preview -->
-      <div class="relative mx-auto mt-16 max-w-4xl">
-        <div class="absolute -inset-4 rounded-3xl bg-gradient-to-r from-primary/20 via-chart-2/20 to-primary/20 opacity-60 blur-2xl"></div>
-        <div class="relative overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-elevated">
-          <div class="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-2.5">
-            <div class="flex items-center gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-destructive/70"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-warning/70"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-success/70"></span>
-            </div>
-            <span class="font-mono text-xs text-muted-foreground">acme.zt.net · fleet rollout</span>
-            <span class="font-mono text-xs text-success">● 100 connected</span>
-          </div>
-          <div class="bg-foreground/[0.02] p-5 font-mono text-[13px] leading-relaxed">
-            <div><span class="text-primary">$</span> <span class="text-foreground">ansible all -m shell -a "curl -fsSL .../install.sh | ZTNA_AUTH_KEY=$KEY sh"</span></div>
-            <div class="text-muted-foreground">→ 100 hosts · detecting OS/arch...</div>
-            <div class="text-muted-foreground">→ Downloading ztna v3.3.41 (linux-amd64, darwin-arm64, windows-amd64)</div>
-            <div class="text-muted-foreground">→ Installing service · starting daemon · ztna up</div>
-            <div class="text-muted-foreground">→ WireGuard keypair generated per host</div>
-            <div class="text-muted-foreground">→ Tailnet IPs allocated · MagicDNS registered · ABAC policies pushed</div>
-            <div class="text-success">✓ 100/100 devices online in 1m 47s — ZTNA mesh formed</div>
-            <div>&nbsp;</div>
-            <div><span class="text-primary">$</span> <span class="text-foreground">ztna status</span></div>
-            <div class="mt-1 grid gap-1 text-muted-foreground">
-              <div><span class="text-success">●</span> laptop-prod-01 100.64.1.7 · tag:laptop · direct</div>
-              <div><span class="text-success">●</span> db-primary 100.64.1.12 · tag:prod-server · 4.2ms</div>
-              <div><span class="text-success">●</span> ci-runner-03 100.64.1.18 · tag:ci · 38ms direct</div>
-              <div><span class="text-warning">●</span> eu-edge-07 100.64.1.31 · tag:edge · derp-fra1</div>
-            </div>
-          </div>
+        <div class="mx-auto mt-6 flex w-fit max-w-full items-center gap-2 rounded-xl border border-border bg-surface-elevated py-1 pl-4 pr-1 text-left">
+          <code class="min-w-0 break-all py-1 text-xs leading-relaxed text-muted-foreground">{INSTALL_CMD}</code>
+          <button type="button" id="copy-install" data-copy={INSTALL_CMD} aria-label="Copy install command" class="group inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted">
+            <Copy class="h-4 w-4 group-data-[done]:hidden" />
+            <Check class="hidden h-4 w-4 text-primary group-data-[done]:block" />
+            <span aria-live="polite">Copy</span>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- PROOF STRIP -->
-  <section class="border-y border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <p class="text-center font-mono text-xs uppercase tracking-wider text-muted-foreground">
-        Built on open standards · Audited WireGuard crypto · No proprietary tunnel protocol
-      </p>
-      <div class="mt-6 grid grid-cols-2 items-center justify-items-center gap-6 sm:grid-cols-3 lg:grid-cols-6">
-        {proofPoints.map((p) => (
-          <div class="text-center font-mono text-xs font-semibold tracking-wide text-muted-foreground">{p}</div>
+      <div class="open-telemetry" aria-hidden="true">
+        {telemetry.map((l) => (
+          <p class={`absolute hidden items-center gap-2.5 text-sm font-medium text-foreground/80 md:flex ${l.pos}`} style={`--at:${l.at}`}>
+            <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>{l.text}
+          </p>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- BENTO FEATURES -->
-  <section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="font-mono text-xs uppercase tracking-wider text-primary">The platform</p>
-      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-        One control plane. Every layer of access.
-      </h2>
-      <p class="mt-3 text-muted-foreground">
-        Mesh networking, identity, ZTNA policy, and access governance — unified in a single agent.
-      </p>
-    </div>
-
-    <div class="mt-14 grid gap-4 lg:grid-cols-6 lg:grid-rows-2">
-      <!-- Access governance card - large accent -->
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated bg-gradient-to-br from-surface-elevated via-surface-elevated to-accent/40 lg:col-span-3 lg:row-span-2">
-        <div class="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary/10 blur-3xl"></div>
-        <div class="relative flex h-full flex-col">
-          <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-primary">
-            <Gavel class="h-3.5 w-3.5" />Access governance
-          </span>
-          <h3 class="mt-4 text-2xl font-semibold tracking-tight">Prove who had access, and why</h3>
-          <p class="mt-2 text-sm text-muted-foreground">
-            Standing access is the audit finding. Engineers request time-bounded elevation, an
-            approver signs off, and the grant auto-revokes — every step in the audit log. Run
-            periodic access-review campaigns, roll any ACL back to a prior version in one click,
-            and export the evidence bundle your auditor asks for.
-          </p>
-          <div class="mt-6 grid flex-1 grid-cols-2 gap-3">
-            <div class="rounded-xl border border-border bg-surface p-4">
-              <div class="font-mono text-2xl font-semibold tracking-tight text-foreground">JIT</div>
-              <div class="mt-0.5 text-xs text-muted-foreground">request · approve · expire</div>
-            </div>
-            <div class="rounded-xl border border-border bg-surface p-4">
-              <div class="font-mono text-2xl font-semibold tracking-tight text-foreground">Reviews</div>
-              <div class="mt-0.5 text-xs text-muted-foreground">periodic campaigns</div>
-            </div>
-            <div class="rounded-xl border border-border bg-surface p-4">
-              <div class="font-mono text-2xl font-semibold tracking-tight text-foreground">1-click</div>
-              <div class="mt-0.5 text-xs text-muted-foreground">roll back any policy</div>
-            </div>
-            <div class="rounded-xl border border-border bg-surface p-4">
-              <div class="font-mono text-2xl font-semibold tracking-tight text-foreground">Audited</div>
-              <div class="mt-0.5 text-xs text-muted-foreground">90-day log retention</div>
-            </div>
-          </div>
-          <div class="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
-            <span class="rounded bg-muted px-2 py-1">JIT grants</span>
-            <span class="rounded bg-muted px-2 py-1">Access reviews</span>
-            <span class="rounded bg-muted px-2 py-1">Policy rollback</span>
-            <span class="rounded bg-muted px-2 py-1">Evidence bundles</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated lg:col-span-3">
-        <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-primary">
-          <Network class="h-3.5 w-3.5" />Mesh networking
-        </span>
-        <h3 class="mt-3 text-lg font-semibold">WireGuard P2P with DERP fallback</h3>
-        <p class="mt-1.5 text-sm text-muted-foreground">
-          Direct peer-to-peer tunnels wherever NAT allows. Three DERP relays (Frankfurt + Paris + Bengaluru) cover CGNAT and symmetric-NAT peers automatically.
-        </p>
-      </div>
-
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated lg:col-span-1">
-        <KeyRound class="h-5 w-5 text-primary" />
-        <h3 class="mt-3 text-base font-semibold">JIT access</h3>
-        <p class="mt-1 text-sm text-muted-foreground">Request · approve · auto-revoke.</p>
-      </div>
-    </div>
-
-    <div class="mt-4 grid gap-4 md:grid-cols-3">
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated">
-        <ShieldCheck class="h-5 w-5 text-primary" />
-        <h3 class="mt-3 text-base font-semibold">ABAC policies</h3>
-        <p class="mt-1 text-sm text-muted-foreground">
-          Rules keyed on user, tag, device posture, time of day, country, protocol, and port. Evaluated per connection.
-        </p>
-      </div>
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated">
-        <Globe2 class="h-5 w-5 text-primary" />
-        <h3 class="mt-3 text-base font-semibold">MagicDNS & subnet routes</h3>
-        <p class="mt-1 text-sm text-muted-foreground">
-          Every device reachable at <code class="font-mono text-xs">&lt;name&gt;.&lt;org&gt;.zt.net</code>. Advertise subnet routes · exit nodes.
-        </p>
-      </div>
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated">
-        <Activity class="h-5 w-5 text-primary" />
-        <h3 class="mt-3 text-base font-semibold">Remote shell</h3>
-        <p class="mt-1 text-sm text-muted-foreground">
-          Browser-based remote shell for diagnostics, from the same agent, on every plan.
-        </p>
-      </div>
-    </div>
-
-    <div class="mt-4 grid gap-4 md:grid-cols-3">
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated">
-        <Fingerprint class="h-5 w-5 text-primary" />
-        <h3 class="mt-3 text-base font-semibold">SSO + SCIM 2.0</h3>
-        <p class="mt-1 text-sm text-muted-foreground">
-          Google, GitHub, OIDC. SCIM provisioning for Okta, Azure AD. TOTP MFA. Device-bound refresh tokens.
-        </p>
-      </div>
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated">
-        <Lock class="h-5 w-5 text-primary" />
-        <h3 class="mt-3 text-base font-semibold">Private app & data access</h3>
-        <p class="mt-1 text-sm text-muted-foreground">
-          Reach internal web apps, PostgreSQL/MySQL/Mongo, and Kubernetes through the mesh — brokered, identity-scoped, audited.
-        </p>
-      </div>
-      <div class="group relative overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all hover:border-primary/30 hover:shadow-elevated">
-        <Zap class="h-5 w-5 text-primary" />
-        <h3 class="mt-3 text-base font-semibold">Terraform + API</h3>
-        <p class="mt-1 text-sm text-muted-foreground">
-          57 REST endpoints. Full Terraform provider for machines, ACLs, DNS, users. GitOps your network state.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SETUP STEPS -->
-  <section class="border-t border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-      <div class="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-primary">Setup</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Two minutes, not two quarters.
-          </h2>
-          <p class="mt-4 text-muted-foreground">
-            No bastion hosts. No certificates to rotate. No firewall-change requests. No public IPs
-            exposed. Bring your identity provider, run one command, ship.
-          </p>
-          <Button class="mt-6" variant="outline" href={"/guide/quickstart/"}>
-            Read quickstart
-            <ArrowRight class="ml-1.5 h-4 w-4" />
-          </Button>
-        </div>
-        <div class="grid gap-3">
-          {steps.map((s) => (
-            <div class="grid grid-cols-[auto_1fr] gap-5 rounded-xl border border-border bg-surface-elevated p-5 shadow-soft">
-              <div class="font-mono text-2xl font-semibold text-primary">{s.n}</div>
-              <div>
-                <h3 class="text-base font-semibold">{s.title}</h3>
-                <p class="mt-1 text-sm text-muted-foreground">{s.desc}</p>
-                <code class="mt-3 inline-block rounded-md bg-muted px-2.5 py-1 font-mono text-xs text-foreground break-all">
-                  {s.code}
-                </code>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="relative overflow-hidden">
-    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary to-chart-2 p-12 text-primary-foreground shadow-elevated lg:p-16">
-        <div class="absolute inset-0 bg-grid opacity-10"></div>
-        <div class="relative grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
-          <div>
-            <Zap class="h-8 w-8" />
-            <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Zero-trust access for remote workforces. Free forever for up to 5 users.
-            </h2>
-            <p class="mt-3 max-w-xl text-primary-foreground/85">
-              Built for the founder, the indie ops team, the YC batch, the Fortune 500 pilot.
-              Every feature is free for up to 5 users — upgrade to Business ($10 per user /mo) only when you need more seats and machines.
-            </p>
-          </div>
-          <div class="flex flex-col gap-3">
-            <Button size="lg" variant="secondary" href={AUTH_URL} class="h-11 font-medium">
-              Start free
-              <ArrowRight class="ml-1.5 h-4 w-4" />
-            </Button>
-            <a
-              href="/pricing"
-              class="inline-flex h-11 items-center justify-center rounded-md border border-primary-foreground/30 px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10"
-            >
-              Compare plans
-            </a>
-            <ul class="mt-2 space-y-1.5 text-sm text-primary-foreground/85">
-              {["No credit card · no time limit", "Self-serve SSO + SCIM", "Free SSH on every tier"].map((t) => (
-                <li class="flex items-center gap-2"><Check class="h-4 w-4" /> {t}</li>
+      <div class="open-terminal relative mx-auto w-full max-w-4xl px-4 sm:px-6">
+        <div class="overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-elevated">
+          <p class="border-b border-border px-5 py-3 text-sm text-muted-foreground sm:px-7">Example: a team’s private network</p>
+          <div class="grid md:grid-cols-2">
+            <ol class="space-y-4 p-5 sm:space-y-6 sm:p-7">
+              {joinSteps.map((s, i) => (
+                <li class="flex gap-4">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{i + 1}</span>
+                  <div>
+                    <p class="font-semibold text-foreground sm:text-lg">{s.title}</p>
+                    <p class="text-sm text-muted-foreground max-[359px]:hidden sm:text-base">{s.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ul class="divide-y divide-border border-t border-border px-5 sm:px-7 md:border-l md:border-t-0 md:py-3">
+              {exampleDevices.map((d) => (
+                <li class="flex items-center justify-between gap-4 py-3 text-sm sm:py-4 sm:text-base">
+                  <span class="font-medium text-foreground">{d.name}</span>
+                  <span class="flex items-center gap-2 text-muted-foreground"><span class={`h-2 w-2 rounded-full ${d.ok ? "bg-success" : "bg-destructive"}`}></span>{d.status}</span>
+                </li>
               ))}
             </ul>
           </div>
@@ -428,30 +278,205 @@ const softwareApplicationSchema = {
     </div>
   </section>
 
-  <!-- FAQ — visible content backing the FAQPage schema for AEO + Google rich-result eligibility -->
-  <section class="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
-    <div class="text-center">
-      <p class="font-mono text-xs uppercase tracking-wider text-primary">FAQ</p>
-      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Common questions about QuickZTNA</h2>
-      <p class="mt-3 text-muted-foreground">
-        Short, factual answers — same content as our docs and blog, summarized.
-      </p>
-    </div>
-    <div class="mt-10 grid gap-3">
-      {homepageFaq.map((f) => (
-        <details class="group rounded-xl border border-border bg-surface-elevated shadow-soft transition-all open:shadow-elevated">
-          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-foreground list-none [&::-webkit-details-marker]:hidden">
-            <span>{f.q}</span>
-            <svg class="h-4 w-4 shrink-0 transition-transform group-open:rotate-45 text-muted-foreground" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="10" y1="4" x2="10" y2="16"></line>
-              <line x1="4" y1="10" x2="16" y2="10"></line>
-            </svg>
-          </summary>
-          <div class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
-            {f.a}
+  <!-- PROOF -->
+  <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <p class="text-center text-base text-foreground">
+      Built on open standards · Audited WireGuard encryption · No proprietary protocol
+    </p>
+    <ul class="mt-10 grid grid-cols-2 border-l border-t border-border sm:grid-cols-3 lg:grid-cols-6">
+      {proofPoints.map((p) => (
+        <li class="flex min-h-24 items-center justify-center border-b border-r border-border p-4 text-center text-sm font-medium text-muted-foreground">{p}</li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- WHY: the tunnel runs down the page and lights each stop -->
+  <section class="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <div class="spine">
+      <div class="spine-line" data-scrub="through" aria-hidden="true"></div>
+      {why.map((l, i) => (
+        <div class="relative grid items-center gap-6 pb-20 pl-12 last:pb-0 lg:grid-cols-2 lg:gap-28 lg:pb-24 lg:pl-0" data-scrub>
+          <span class="spine-dot top-0 lg:top-1/2" aria-hidden="true"></span>
+          <div class={i % 2 ? "lg:order-2" : "lg:text-right"}>
+            <h2 class="text-2xl font-semibold leading-tight sm:text-4xl">{l.title}</h2>
+            <p class={`mt-4 max-w-md leading-relaxed text-muted-foreground ${i % 2 ? "" : "lg:ml-auto"}`}>{l.desc}</p>
+            <a href={l.href} class="mt-5 inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4">{l.cta} <ArrowRight class="h-4 w-4" /></a>
           </div>
-        </details>
+          <FeatureArt name={l.art} />
+        </div>
       ))}
     </div>
   </section>
+
+  <!-- PLATFORM: governance slab turns to show its evidence -->
+  <section class="turn" data-scrub="pin">
+    <div class="turn-stage px-4 pb-6 pt-20 sm:px-6 lg:px-8">
+      <div class="mx-auto mb-8 max-w-4xl text-center lg:mb-12">
+        <h2 class="text-3xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+          Prove who had access, <span class="text-primary">and why</span>
+        </h2>
+      </div>
+
+      <div class="turn-body relative mx-auto w-full max-w-4xl">
+        <span class="turn-edge l" aria-hidden="true"></span>
+        <span class="turn-edge r" aria-hidden="true"></span>
+        <div class="turn-face slab flex flex-col justify-center p-6 sm:p-12">
+          <p class="max-w-[62ch] text-base leading-relaxed text-foreground/90 sm:text-xl sm:leading-relaxed">
+            Engineers request time-limited access, an approver signs off, and the grant expires by itself,
+            with every step in the audit log. Run periodic access reviews, roll back any policy version,
+            and export evidence bundles for your auditor.
+          </p>
+          <a href="/features/" class="mt-6 inline-flex w-fit items-center gap-1.5 font-medium text-primary underline underline-offset-4">Explore access governance <ArrowRight class="h-4 w-4" /></a>
+        </div>
+        <div class="turn-face slab flex flex-col justify-center p-6 sm:p-12">
+          <dl class="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-12 sm:gap-y-10">
+            {governance.map((g) => (
+              <div class="border-t border-border pt-4">
+                <dt class="text-2xl font-semibold tracking-tight sm:text-5xl">{g.k}</dt>
+                <dd class="mt-1.5 text-sm text-muted-foreground sm:text-base">{g.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-primary">
+            <span>Temporary access</span><span>Access reviews</span><span>Rule history</span><span>Audit reports</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="border-t border-border bg-surface">
+    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">One command per device</h2>
+        <p class="mt-5 text-muted-foreground sm:text-lg">
+          Create an auth key, then run one install command on Linux, macOS or Windows by hand or from
+          Ansible, Intune, Jamf or cloud-init. Devices join the mesh and are reachable by name through MagicDNS.
+        </p>
+      </div>
+      <ol class="tiles relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8 lg:gap-12" data-scrub>
+        {steps.map((s, i) => (
+          <li class="relative" style={`--at:${0.05 + i * 0.28}`}>
+            {i > 0 && (
+              <svg class="art absolute -left-8 top-20 hidden h-10 w-8 md:block lg:-left-12 lg:w-12" viewBox="0 0 48 40" preserveAspectRatio="none" aria-hidden="true" style={`--at:${i * 0.28 - 0.06};--rate:4`}>
+                <path class="m draw" pathLength="1" d="M0 28C12 6 36 6 48 28"></path>
+              </svg>
+            )}
+            <div class="tile slab flex h-48 flex-col justify-between p-6" style={`--ry:${[24, 0, -24][i]}deg`}>
+              <span class="text-4xl font-semibold tracking-tight text-primary">{s.n}</span>
+              <code class="break-words font-mono text-[13px] leading-relaxed text-foreground">{s.code}</code>
+            </div>
+            <h3 class="mt-7 text-xl font-semibold">{s.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted-foreground">{s.desc}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-14 text-center">
+        <Button size="lg" variant="outline" href="/guide/installation/">
+          Install QuickZTNA
+          <ArrowRight class="h-4 w-4" />
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <div class="spine">
+      <div class="spine-line" data-scrub="through" aria-hidden="true"></div>
+      {fits.map((l, i) => (
+        <div class="relative grid items-center gap-6 pb-20 pl-12 last:pb-0 lg:grid-cols-2 lg:gap-28 lg:pb-24 lg:pl-0" data-scrub>
+          <span class="spine-dot top-0 lg:top-1/2" aria-hidden="true"></span>
+          <div class={i % 2 ? "lg:order-2" : "lg:text-right"}>
+            <h2 class="text-2xl font-semibold leading-tight sm:text-4xl">{l.title}</h2>
+            <p class={`mt-4 max-w-md leading-relaxed text-muted-foreground ${i % 2 ? "" : "lg:ml-auto"}`}>{l.desc}</p>
+            <a href={l.href} class="mt-5 inline-flex items-center gap-1.5 font-medium text-primary underline underline-offset-4">{l.cta} <ArrowRight class="h-4 w-4" /></a>
+          </div>
+          <FeatureArt name={l.art} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaSlab
+    title="Pay for seats, not features"
+    body="Free covers up to 5 users with every feature and no time limit. Business is $10 per user per month when you need more seats. Devices are never billed."
+  >
+    <Button size="lg" href="/pricing/">
+      Compare plans
+      <ArrowRight class="h-4 w-4" />
+    </Button>
+    <Button size="lg" variant="outline" href="/savings/">Estimate your savings</Button>
+  </CtaSlab>
+
+  <Faq title="Common questions about QuickZTNA" items={homepageFaq} />
+
+  <nav aria-labelledby="reading" class="border-t border-border">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <h2 id="reading" class="text-xl font-semibold">Keep reading</h2>
+      <ul class="mt-6 grid gap-x-10 border-t border-border sm:grid-cols-2">
+        {reading.map((p) => (
+          <li class="border-b border-border"><a href={p.href} class="block py-4 font-medium text-foreground hover:text-primary">{p.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </nav>
 </SiteLayout>
+
+<script>
+  const btn = document.getElementById("copy-install") as HTMLButtonElement;
+  const label = btn.querySelector("span")!;
+  let timer = 0;
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+      btn.dataset.done = "";
+      label.textContent = "Copied";
+    } catch {
+      label.textContent = "Press Ctrl+C";
+      getSelection()?.selectAllChildren(btn.previousElementSibling!);
+    }
+    clearTimeout(timer);
+    timer = window.setTimeout(() => { delete btn.dataset.done; label.textContent = "Copy"; }, 2000);
+  });
+</script>
+
+<style>
+  /* Still version: copy over a quiet scene, terminal beneath, nothing pinned. */
+  .open-stage { padding: 9rem 0 5rem; }
+  .open-terminal { margin-top: 5rem; }
+  .open-telemetry { display: none; }
+
+  :global(.motion) .open { height: 340vh; }
+  :global(.motion) .open-stage {
+    position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0;
+    display: grid; align-items: center;
+  }
+  :global(.motion) .open-stage > :global(*) { grid-area: 1 / 1; }
+  :global(.motion) .open-copy {
+    padding-top: 4rem;
+    opacity: calc(1 - var(--p) * 9);
+    transform: scale(calc(1 + var(--p) * 1.4));
+    /* once faded, move it out of reach so its buttons cannot be hit unseen */
+    translate: 0 calc(clamp(0, (var(--p) - 0.115) * 1000, 1) * -200vh);
+  }
+  :global(.motion) .open-telemetry { display: block; position: absolute; inset: 0; pointer-events: none; opacity: calc((0.56 - var(--p)) * 14); }
+  :global(.motion) .open-telemetry p {
+    opacity: clamp(0, (var(--p) - var(--at)) * 22, 1);
+    clip-path: inset(0 calc(100% - clamp(0, (var(--p) - var(--at)) * 16, 1) * 100%) 0 0);
+  }
+  :global(.motion) .open-terminal {
+    --k: clamp(0, (var(--p) - 0.6) * 5.5, 1);
+    margin-top: 3.5rem;
+    opacity: var(--k);
+    transform: perspective(1400px) translateY(calc((1 - var(--k)) * 5rem)) rotateX(calc((1 - var(--k)) * 22deg));
+    translate: 0 calc((1 - clamp(0, (var(--p) - 0.59) * 1000, 1)) * 200vh);
+  }
+  @media (max-height: 600px) and (max-width: 767px) {
+    :global(.motion) .open-terminal { align-self: start; margin-top: 5.25rem; }
+    :global(.motion) .open-copy h1 { font-size: 1.625rem; }
+    :global(.motion) .open-copy h1 ~ * { margin-top: 0.875rem; }
+    :global(.motion) .open-copy h1 + p { font-size: 0.8125rem; line-height: 1.5; }
+  }
+  :global(.motion) .open-copy:focus-within { opacity: 1; translate: none; transform: none; }
+</style>

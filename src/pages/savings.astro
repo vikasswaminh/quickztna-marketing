@@ -1,7 +1,11 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import Button from "@/components/ui/Button.astro";
-import { ArrowRight, Check, Zap, Mail } from "lucide-astro";
+import CtaSlab from "@/components/site/CtaSlab.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import ArrowRight from "lucide-astro/ArrowRight";
+import Check from "lucide-astro/Check";
+import Mail from "lucide-astro/Mail";
 
 const AUTH_URL = "https://login.quickztna.com/auth";
 const SALES_URL = "mailto:sales@quickztna.com?subject=Consolidation%20%26%20pricing%20inquiry";
@@ -34,7 +38,7 @@ const replaces = [
 const doesNotReplace = [
   { job: "Your identity provider", note: "QuickZTNA authenticates against Okta / Entra / Google via OIDC — it consumes your IdP, it does not replace it." },
   { job: "Remote desktop control", note: "There is remote shell for diagnostics, but no screen-control product — keep TeamViewer or AnyDesk if you need it." },
-  { job: "DLP, CASB and workforce monitoring", note: "Removed in the 2026 lean pivot. File-hash malware detection remains; PII scanning, SaaS discovery and productivity analytics do not." },
+  { job: "DLP, CASB and workforce monitoring", note: "QuickZTNA does not do these. It detects known malware by file hash, but it does not scan for personal data, track which cloud apps people use, or measure productivity." },
   { job: "A full SIEM", note: "Audit logs are retained 90 days and exportable, but Splunk / Datadog do far more." },
   { job: "A secrets manager", note: "Use 1Password or Vault — QuickZTNA has no secrets vault." },
 ];
@@ -49,59 +53,54 @@ const breadcrumbSchema = {
 };
 ---
 <SiteLayout
-  title="Savings calculator — consolidate your ZTNA, mesh VPN and jump-host tooling"
-  description="See what you'd save by folding your mesh VPN, ZTNA gateway and jump-host tooling into one QuickZTNA agent. Tick your stack, get yournumber — up to 90% lower."
+  title="ZTNA and VPN Savings Calculator | QuickZTNA"
+  description="Add up what you pay for mesh VPN, ZTNA and jump-host tools, then compare it with QuickZTNA. Edit any price to see your monthly and yearly savings."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} is:inline />
   </Fragment>
 
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-hero border-b border-border">
-    <div class="absolute inset-0 bg-grid opacity-50" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8 lg:py-24">
-      <p class="font-mono text-xs uppercase tracking-wider text-primary">Savings calculator</p>
-      <h1 class="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-        Fold the access stack into <span class="text-gradient">one bill</span>.
-      </h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        One agent connects every device, enforces access policy and device posture,
-        and gives IT a shell when something breaks. Tick the tools you pay for today and see your number — edit any price to
-        match your real invoice.
-      </p>
-    </div>
-  </section>
+  <PageHero>
+    <h1 class="text-5xl font-semibold leading-[0.98] !tracking-[-0.038em] sm:text-6xl lg:text-[5.25rem]">
+      Fold the access stack into <span class="text-gradient">one bill</span>.
+    </h1>
+    <p class="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-foreground/90">
+      <span class="sr-only">Savings calculator. </span>One agent connects every device, enforces access policy and device posture,
+      and gives IT a shell when something breaks. Tick the tools you pay for today and see your number — edit any price to
+      match your real invoice.
+    </p>
+  </PageHero>
 
   <!-- CALCULATOR -->
-  <section id="savings-calc" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+  <section id="savings-calc" class="mx-auto max-w-7xl px-4 pb-24 pt-16 sm:px-6 lg:px-8">
     <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <!-- LEFT: stack -->
-      <div class="rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft sm:p-8">
-        <h2 class="font-mono text-xs uppercase tracking-wider text-muted-foreground">Your current stack</h2>
+      <div class="rounded-3xl border border-border bg-surface p-6 sm:p-9">
+        <p class="text-xl font-semibold">Your current stack</p>
         <div class="mt-5 overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-border text-left">
-                <th class="w-8 py-2.5"></th>
+                <th class="w-8 py-2.5"><span class="sr-only">Include</span></th>
                 <th class="py-2.5 font-semibold text-foreground">Tool</th>
                 <th class="w-28 py-2.5 text-right font-semibold text-foreground">$/seat/mo</th>
               </tr>
             </thead>
             <tbody>
               {tools.map((t) => (
-                <tr class="tool-row border-b border-border/60" data-name={t.name} data-cat={t.cat}>
+                <tr class="tool-row border-b border-border" data-name={t.name} data-cat={t.cat}>
                   <td class="py-3">
-                    <input type="checkbox" class="h-4 w-4 cursor-pointer rounded border-border" style="accent-color: var(--primary)" checked={t.on} />
+                    <input type="checkbox" aria-label={`Include ${t.name}`} class="h-4 w-4 cursor-pointer rounded border-border" style="accent-color: var(--primary)" checked={t.on} />
                   </td>
                   <td class="py-3">
-                    <span class="font-medium text-foreground">{t.name}</span>
+                    <span class="font-medium text-foreground [.off_&]:text-muted-foreground">{t.name}</span>
                     <span class="block text-xs text-muted-foreground">{t.cat}</span>
                   </td>
                   <td class="py-3 text-right">
                     <span class="text-muted-foreground">$</span>
                     <input
-                      type="number" min="0" step="1" value={t.price} data-price
-                      class="w-20 rounded-md border border-border bg-surface px-2 py-1.5 text-right text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      type="number" min="0" step="1" value={t.price} data-price aria-label={`${t.name}: dollars per seat per month`}
+                      class="w-20 rounded-md border border-input bg-background px-2 py-1.5 text-right text-sm text-foreground tabular-nums [.off_&]:text-muted-foreground"
                     />
                   </td>
                 </tr>
@@ -115,14 +114,14 @@ const breadcrumbSchema = {
             <label for="seats" class="mb-1.5 block text-xs text-muted-foreground">Number of seats</label>
             <input
               id="seats" type="number" min="1" value="50"
-              class="w-32 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              class="w-32 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground tabular-nums"
             />
           </div>
           <div>
             <label for="qz" class="mb-1.5 block text-xs text-muted-foreground">QuickZTNA $/seat/mo</label>
             <input
               id="qz" type="number" min="0" value="10"
-              class="w-32 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              class="w-32 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground tabular-nums"
             />
           </div>
         </div>
@@ -130,33 +129,33 @@ const breadcrumbSchema = {
 
       <!-- RIGHT: result -->
       <div class="lg:sticky lg:top-24 lg:self-start">
-        <div class="rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/[0.05] via-surface-elevated to-surface-elevated p-6 shadow-soft sm:p-8">
-          <h2 class="font-mono text-xs uppercase tracking-wider text-muted-foreground">You'd save</h2>
-          <div id="saveAnnual" class="mt-2 text-5xl font-semibold tracking-tight text-success">$0</div>
+        <div class="slab p-6 sm:p-9">
+          <p class="text-xl font-semibold">You'd save</p>
+          <div id="saveAnnual" class="mt-2 text-6xl font-semibold tracking-tight tabular-nums text-success">$0</div>
           <p class="text-sm text-muted-foreground">per year</p>
 
           <dl class="mt-6 space-y-px text-sm">
-            <div class="flex justify-between border-b border-dashed border-border py-2">
+            <div class="flex justify-between border-b border-input py-2.5">
               <dt class="text-muted-foreground">Current stack</dt><dd id="curMo" class="font-medium tabular-nums">$0/mo</dd>
             </div>
-            <div class="flex justify-between border-b border-dashed border-border py-2">
+            <div class="flex justify-between border-b border-input py-2.5">
               <dt class="text-muted-foreground">QuickZTNA</dt><dd id="qzMo" class="font-medium tabular-nums">$0/mo</dd>
             </div>
-            <div class="flex justify-between border-b border-dashed border-border py-2">
+            <div class="flex justify-between border-b border-input py-2.5">
               <dt class="text-muted-foreground">Monthly saving</dt><dd id="saveMo" class="font-medium tabular-nums">$0/mo</dd>
             </div>
           </dl>
 
-          <span id="pct" class="mt-4 inline-block rounded-full border border-success/40 bg-success/10 px-3 py-1 text-sm font-semibold text-success">0% lower</span>
+          <span id="pct" class="mt-4 inline-block rounded-full border border-success px-3 py-1 text-sm font-semibold text-success">0% lower</span>
 
           <ul id="cancelList" class="mt-5 space-y-1.5"></ul>
 
-          <Button size="lg" href={AUTH_URL} class="mt-6 h-11 w-full font-medium">
+          <Button size="lg" href={AUTH_URL} class="mt-6 w-full">
             Start free<ArrowRight class="ml-1.5 h-4 w-4" />
           </Button>
           <button
             id="emailBtn" type="button"
-            class="mt-2.5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-border text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            class="mt-2.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-input text-sm font-medium text-foreground transition-colors hover:bg-muted"
           >
             <Mail class="h-4 w-4" />Email this to my boss
           </button>
@@ -164,7 +163,7 @@ const breadcrumbSchema = {
       </div>
     </div>
 
-    <p class="mt-8 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+    <p class="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">
       Prices are typical published list rates per user / month and vary by plan and negotiation —
       edit any field to match your actual spend. QuickZTNA covers the ZTNA, mesh-VPN,
       device-posture, jump-host and just-in-time-access functions teams use every
@@ -175,31 +174,30 @@ const breadcrumbSchema = {
 
   <!-- WHAT YOU CAN CANCEL -->
   <section class="border-t border-border bg-surface">
-    <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="font-mono text-xs uppercase tracking-wider text-primary">One agent, many jobs</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">What you can finally cancel</h2>
-        <p class="mt-3 text-muted-foreground">
-          You're not buying eight products — you're buying eight jobs. QuickZTNA does them in one.
+    <div class="mx-auto max-w-6xl px-4 py-24 lg:py-32 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">What you can finally cancel</h2>
+        <p class="mt-5 text-lg text-muted-foreground">
+          <span class="sr-only">One agent, many jobs. </span>You're not buying eight products — you're buying eight jobs. QuickZTNA does them in one.
         </p>
       </div>
 
-      <div class="mt-12 overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-soft">
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead class="bg-muted/40">
+      <div class="mt-14">
+        <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Jobs and tools replaced table">
+          <table class="w-full min-w-[40rem] text-base">
+            <thead>
               <tr class="border-b border-border text-left">
-                <th class="px-5 py-3.5 font-semibold text-foreground">The job</th>
-                <th class="px-5 py-3.5 font-semibold text-muted-foreground">Tool you cancel</th>
-                <th class="px-5 py-3.5 font-semibold text-primary">QuickZTNA</th>
+                <th class="py-4 pr-5 font-semibold text-foreground">The job</th>
+                <th class="py-4 pr-5 font-semibold text-muted-foreground">Tool you cancel</th>
+                <th class="py-4 pr-5 font-semibold text-primary">QuickZTNA</th>
               </tr>
             </thead>
             <tbody>
               {replaces.map((r) => (
-                <tr class="border-t border-border/60 transition-colors hover:bg-muted/20">
-                  <td class="px-5 py-3.5 text-foreground">{r.job}</td>
-                  <td class="px-5 py-3.5 text-muted-foreground">{r.vendor}</td>
-                  <td class="px-5 py-3.5">
+                <tr class="border-t border-border ">
+                  <td class="py-4 pr-5 text-foreground">{r.job}</td>
+                  <td class="py-4 pr-5 text-muted-foreground">{r.vendor}</td>
+                  <td class="py-4 pr-5">
                     <span class="inline-flex items-center gap-2 text-foreground">
                       <Check class="h-4 w-4 shrink-0 text-success" strokeWidth={2.5} />{r.qz}
                     </span>
@@ -210,16 +208,16 @@ const breadcrumbSchema = {
           </table>
         </div>
 
-        <div class="mt-10 rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft">
-          <h3 class="text-base font-semibold">What QuickZTNA does <span class="text-destructive">not</span> replace</h3>
-          <p class="mt-1 text-sm text-muted-foreground">
+        <div class="mt-24">
+          <h3 class="text-2xl font-semibold sm:text-4xl">What QuickZTNA does <span class="text-destructive">not</span> replace</h3>
+          <p class="mt-4 text-lg text-muted-foreground">
             A consolidation pitch that hides the gaps isn't worth your time. Keep budget for these:
           </p>
-          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          <ul class="mt-10 grid gap-x-12 sm:grid-cols-2">
             {doesNotReplace.map((d) => (
-              <li class="rounded-xl border border-border bg-surface p-4">
-                <div class="text-sm font-semibold text-foreground">{d.job}</div>
-                <div class="mt-1 text-xs leading-relaxed text-muted-foreground">{d.note}</div>
+              <li class="border-t border-border py-6">
+                <div class="text-lg font-semibold text-foreground">{d.job}</div>
+                <div class="mt-2 leading-relaxed text-muted-foreground">{d.note}</div>
               </li>
             ))}
           </ul>
@@ -228,37 +226,17 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <!-- BOTTOM CTA -->
-  <section class="relative overflow-hidden border-t border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary to-chart-2 p-12 text-primary-foreground shadow-elevated lg:p-16">
-        <div class="absolute inset-0 bg-grid opacity-10"></div>
-        <div class="relative grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
-          <div>
-            <Zap class="h-8 w-8" />
-            <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Stop renewing five bills. Start with one.
-            </h2>
-            <p class="mt-3 max-w-xl text-primary-foreground/85">
-              Free for 5 users and 100 devices. No credit card. Connect, secure and fix your whole
-              workforce from one dashboard.
-            </p>
-          </div>
-          <div class="flex flex-col gap-3">
-            <Button size="lg" variant="secondary" href={AUTH_URL} class="h-11 font-medium">
-              Start free — no card<ArrowRight class="ml-1.5 h-4 w-4" />
-            </Button>
-            <a
-              href={SALES_URL}
-              class="inline-flex h-11 items-center justify-center rounded-md border border-primary-foreground/30 px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10"
-            >
-              Talk to sales
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="pt-24">
+    <CtaSlab
+      title="Stop renewing five bills. Start with one."
+      body="Free for 5 users and 100 devices. No credit card. Connect, secure and fix your whole workforce from one dashboard."
+    >
+      <Button size="lg" href={AUTH_URL}>
+        Start free — no card<ArrowRight class="h-4 w-4" />
+      </Button>
+      <Button size="lg" variant="outline" href={SALES_URL}>Talk to sales</Button>
+    </CtaSlab>
+  </div>
 </SiteLayout>
 
 <script>
@@ -283,7 +261,7 @@ const breadcrumbSchema = {
           perSeat += price;
           cancel.push({ name: row.dataset.name, cat: row.dataset.cat });
         }
-        row.classList.toggle("opacity-40", !cb.checked);
+        row.classList.toggle("off", !cb.checked);
       });
 
       const curMo = perSeat * seats;
@@ -312,7 +290,7 @@ const breadcrumbSchema = {
         li.innerHTML =
           '<span class="text-destructive font-bold">✕</span>' +
           c.name +
-          ' <span class="text-xs opacity-70">— ' + c.cat + "</span>";
+          ' <span class="text-xs">— ' + c.cat + "</span>";
         list.appendChild(li);
       });
 

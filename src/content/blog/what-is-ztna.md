@@ -1,11 +1,10 @@
 ---
 title: "What Is ZTNA? A Plain-English Guide to Zero Trust Network Access in 2026"
-description: "Zero Trust Network Access replaces 'inside is trusted' with 'every request is verified'. Plain-English explanation of the history, mechanics, and how to build it."
+seoTitle: "What Is ZTNA? Zero Trust Network Access Explained"
+description: "What is ZTNA? Zero Trust Network Access replaces 'inside is trusted' with 'every request is verified'. Its history, how it works and how to build it."
 publishedAt: 2026-05-05
 author:
-  name: QuickZTNA Engineering
-  role: Product team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: fundamentals
 tags:
   - ztna
@@ -137,7 +136,7 @@ Resources are exposed via a portal that authenticates users and brokers access. 
 
 ### 6.4 Hybrid and mesh patterns
 
-A fourth pattern not explicitly in SP 800-207 but increasingly common in 2026: **mesh ZTNA**. Every peer-to-peer tunnel enforces policy, and the coordination plane distributes policy and identity globally. Examples: Tailscale ACLs with exit-node policy, QuickZTNA ABAC with continuous posture. See our [comparison of mesh architectures](/blog/tailscale-alternatives-2026).
+A fourth pattern not explicitly in SP 800-207 but increasingly common in 2026: **mesh ZTNA**. Every peer-to-peer tunnel enforces policy, and the coordination plane distributes policy and identity globally. Examples: Tailscale ACLs with exit-node policy, QuickZTNA ABAC with continuous posture. See our [comparison of mesh architectures](/blog/tailscale-alternatives-2026/).
 
 ## 7. How a ZTNA request actually flows
 
@@ -147,7 +146,7 @@ A single user request from a laptop to an internal application, in a typical ZTN
 2. **User authenticates.** The user signs in via SSO to the organisation's identity provider. MFA is enforced. The IdP issues a session token.
 3. **User attempts to access an internal application.** The ZTNA agent sees the request.
 4. **Policy decision.** The agent or a central PDP evaluates the request against policy: is this user allowed to access this application from this device in this posture at this time?
-5. **Tunnel establishment.** If allowed, an encrypted tunnel is established between the user's device and the application's gateway (or directly peer-to-peer in a mesh model). Modern ZTNA products layer post-quantum key exchange ([ML-KEM-768 hybrid](/blog/ml-kem-768-explained)) on top.
+5. **Tunnel establishment.** If allowed, an encrypted tunnel is established between the user's device and the application's gateway (or directly peer-to-peer in a mesh model). Modern ZTNA products layer post-quantum key exchange ([ML-KEM-768 hybrid](/blog/ml-kem-768-explained/)) on top.
 6. **Request is served.** The application responds. The session is logged.
 7. **Continuous re-evaluation.** Over the lifetime of the session, device posture is re-checked (typically every few minutes). If posture degrades — EDR crashes, screen lock disabled, suspicious process starts — the session is terminated or downgraded.
 8. **Session ends.** The tunnel is torn down. Logs are retained for audit.
@@ -162,7 +161,7 @@ Confusing because the terms overlap. Short definitions.
 - **ZTNA.** An architecture. Applied above a transport (VPN, TLS, custom protocol), enforcing per-resource per-session authorisation.
 - **SASE.** A product category. Integrates ZTNA with SD-WAN and cloud security functions (CASB, SWG, FWaaS) into a single platform.
 
-Most modern deployments use VPN technology (WireGuard is a popular choice in 2026) inside a ZTNA architecture. SASE is a packaging of ZTNA plus other security functions from a single vendor. For the distinction in more depth, see [our ZTNA-vs-VPN post](/blog/ztna-vs-vpn).
+Most modern deployments use VPN technology (WireGuard is a popular choice in 2026) inside a ZTNA architecture. SASE is a packaging of ZTNA plus other security functions from a single vendor. For the distinction in more depth, see [our ZTNA-vs-VPN post](/blog/ztna-vs-vpn/).
 
 ## 9. What a ZTNA product includes
 
@@ -214,10 +213,10 @@ Twelve items to work through for a first ZTNA deployment.
 2. **Pick an identity provider.** Okta, Azure AD, Google Workspace, or equivalent. ZTNA is only as good as the IdP feeding it.
 3. **Enforce MFA universally.** Phishing-resistant where possible (FIDO2/WebAuthn).
 4. **Choose architecture pattern.** Agent/gateway, enclave, portal, or mesh. See section 6.
-5. **Select a vendor or build path.** Evaluate against your scope; see our [Tailscale alternatives](/blog/tailscale-alternatives-2026) and [comparison posts](/blog/netbird-vs-tailscale-vs-quickztna).
+5. **Select a vendor or build path.** Evaluate against your scope; see our [Tailscale alternatives](/blog/tailscale-alternatives-2026/) and [comparison posts](/blog/netbird-vs-tailscale-vs-quickztna/).
 6. **Pilot with a willing team.** 10–50 users for 30 days. Collect feedback on friction points.
 7. **Author initial policy.** Start with broad allow-lists; tighten iteratively.
-8. **Integrate device posture.** Disk encryption, OS version, EDR at minimum. See [device posture post](/blog/device-posture-checks).
+8. **Integrate device posture.** Disk encryption, OS version, EDR at minimum. See [device posture post](/blog/device-posture-checks/).
 9. **Stand up SIEM integration.** Logs are useful only if you ingest them.
 10. **Plan the rollout.** Team by team or office by office. Avoid big-bang.
 11. **Decommission the old VPN.** Keep it available for 30–60 days as rollback; then remove.
@@ -254,18 +253,18 @@ Primary sources verified on the publish date.
 - [NIST SP 800-207 — Zero Trust Architecture (2020)](https://csrc.nist.gov/publications/detail/sp/800-207/final).
 - [CISA Zero Trust Maturity Model v2.0 (2023)](https://www.cisa.gov/zero-trust-maturity-model).
 - [Google BeyondCorp papers](https://cloud.google.com/beyondcorp).
-- [NIST SP 800-46 Rev. 3 — Telework and BYOD Security](https://csrc.nist.gov/publications/detail/sp/800-46/rev-3/final).
+- [NIST SP 800-46 Rev. 2 — Telework and BYOD Security](https://csrc.nist.gov/pubs/sp/800/46/r2/final).
 
 ## Related reading on this blog
 
-- [ZTNA vs VPN: 8 Real Differences](/blog/ztna-vs-vpn)
-- [SASE vs ZTNA vs SSE for a 50-Person Team](/blog/sase-vs-ztna-vs-sse)
-- [Device Posture Checks That Actually Work](/blog/device-posture-checks)
-- [The Best Tailscale Alternatives in 2026](/blog/tailscale-alternatives-2026)
+- [ZTNA vs VPN: 8 Real Differences](/blog/ztna-vs-vpn/)
+- [SASE vs ZTNA vs SSE for a 50-Person Team](/blog/sase-vs-ztna-vs-sse/)
+- [Device Posture Checks That Actually Work](/blog/device-posture-checks/)
+- [The Best Tailscale Alternatives in 2026](/blog/tailscale-alternatives-2026/)
 
 ## Try QuickZTNA
 
-QuickZTNA implements the NIST SP 800-207 architecture with a WireGuard mesh data plane, ABAC policy, continuous device posture, JIT access with approvals, and full audit logging. [Start on Free](https://login.quickztna.com/auth) — no credit card, 100 devices, 5 users.
+QuickZTNA implements the NIST SP 800-207 architecture with a WireGuard mesh data plane, ABAC policy, continuous device posture, JIT access with approvals, and full audit logging. [Start on Free](https://login.quickztna.com/auth) — no credit card, 100 devices, 5 users. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -283,5 +282,5 @@ fact_check:
     - https://csrc.nist.gov/publications/detail/sp/800-207/final
     - https://www.cisa.gov/zero-trust-maturity-model
     - https://cloud.google.com/beyondcorp
-    - https://csrc.nist.gov/publications/detail/sp/800-46/rev-3/final
+    - https://csrc.nist.gov/pubs/sp/800/46/r2/final
 -->

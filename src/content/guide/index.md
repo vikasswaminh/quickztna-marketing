@@ -1,6 +1,7 @@
 ---
 title: "Welcome to the QuickZTNA user guide"
-description: "Start here. Get your team onto QuickZTNA in two minutes, then learn how to manage devices, write identity-based access policies, and troubleshoot the rare problem."
+seoTitle: "QuickZTNA User Guide"
+description: "Start here. Get your team onto QuickZTNA, manage devices, write identity-based access policies and troubleshoot the occasional problem."
 section: "getting-started"
 order: 1
 updatedAt: 2026-05-16

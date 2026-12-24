@@ -1,11 +1,10 @@
 ---
 title: "17 ZTNA Metrics Every CISO Should Actually Track in 2026"
-description: "Vendor decks quote ZTNA statistics you cannot verify. Your board wants metrics from your own environment. 17 that matter, with formulas and how to collect them."
+seoTitle: "17 ZTNA Metrics CISOs Should Track in 2026"
+description: "Vendor decks quote ZTNA statistics you cannot verify. Track 17 ZTNA metrics from your own environment instead, with formulas and how to collect them."
 publishedAt: 2026-05-09
 author:
-  name: QuickZTNA Engineering
-  role: Security operations
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: technical
 tags:
   - ztna-metrics
@@ -307,18 +306,18 @@ These seven answer: are the right people covered, is the platform operating, is 
 
 - [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/publications/detail/sp/800-207/final).
 - [CISA Zero Trust Maturity Model v2.0](https://www.cisa.gov/zero-trust-maturity-model).
-- [AICPA Trust Services Criteria](https://www.aicpa-cima.com/resources/download/trust-services-criteria).
+- [AICPA Trust Services Criteria](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022).
 
 ## Related reading on this blog
 
-- [SOC 2 Remote Access Controls](/blog/soc-2-remote-access-controls)
-- [What Is ZTNA?](/blog/what-is-ztna)
-- [Device Posture Checks That Actually Work](/blog/device-posture-checks)
-- [NIS2 Remote Access Requirements](/blog/nis2-remote-access-requirements)
+- [SOC 2 Remote Access Controls](/blog/soc-2-remote-access-controls/)
+- [What Is ZTNA?](/blog/what-is-ztna/)
+- [Device Posture Checks That Actually Work](/blog/device-posture-checks/)
+- [NIS2 Remote Access Requirements](/blog/nis2-remote-access-requirements/)
 
 ## Try QuickZTNA
 
-QuickZTNA exports structured audit logs to SIEM in JSON and CEF, covering all events needed for the 17 metrics above. Business-tier dashboards include the seven-metric starting set out of the box. [Start on Free](https://login.quickztna.com/auth).
+QuickZTNA exports structured audit logs to SIEM in JSON and CEF, covering all events needed for the 17 metrics above. Business-tier dashboards include the seven-metric starting set out of the box. [Start on Free](https://login.quickztna.com/auth). See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -335,5 +334,5 @@ fact_check:
   sources:
     - https://csrc.nist.gov/publications/detail/sp/800-207/final
     - https://www.cisa.gov/zero-trust-maturity-model
-    - https://www.aicpa-cima.com/resources/download/trust-services-criteria
+    - https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022
 -->

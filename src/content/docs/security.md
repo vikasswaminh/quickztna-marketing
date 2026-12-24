@@ -1,6 +1,7 @@
 ﻿---
 title: "Security model"
-description: "QuickZTNA's cryptographic primitives, trust roots, posture engine, audit log, compliance posture, and coordinated-disclosure policy for technical evaluators."
+seoTitle: "QuickZTNA Security Model"
+description: "QuickZTNA's cryptographic primitives, trust roots, posture engine, audit log, compliance posture and disclosure policy, written for technical evaluators."
 section: "security"
 order: 5
 updatedAt: 2026-05-16

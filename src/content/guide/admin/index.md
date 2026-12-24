@@ -1,5 +1,6 @@
 ﻿---
 title: "QuickZTNA Admin Guide"
+seoTitle: "QuickZTNA Admin Guide"
 description: "Run a QuickZTNA organization: SSO and SCIM, auth keys, device approval, ACL and posture policies, access governance, audit, and billing."
 section: "admin"
 order: 1

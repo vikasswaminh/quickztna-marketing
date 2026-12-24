@@ -1,11 +1,10 @@
 ﻿---
 title: "NIS2 Directive Remote Access Requirements: A Builder's Checklist"
+seoTitle: "NIS2 Remote Access Requirements: A Checklist"
 description: "NIS2 has applied to EU organisations since October 2024. Remote-access-specific reading of Article 21 with a concrete implementation checklist."
 publishedAt: 2026-04-26
 author:
-  name: QuickZTNA Engineering
-  role: Compliance team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - nis2
@@ -118,7 +117,7 @@ Policies and procedures on the use of cryptography and, where appropriate, encry
 - **Strong cryptographic suites.** TLS 1.3 minimum for administrative channels; modern WireGuard or IPsec for VPN.
 - **Key management.** Ephemeral keys preferred over long-lived; rotation procedures documented.
 - **Post-quantum readiness.** Not mandated directly, but the EU's [EU Coordinated Implementation Roadmap for Transitioning to Post-Quantum Cryptography](https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography) (2024) recommends entities plan the transition. In practice auditors will expect a stated position even if the default is still classical.
-- **Quantum risk assessment.** The [BSI cryptographic guidance](/blog/bsi-post-quantum-transition-2026) applies to German entities; other member states' cyber-agencies have parallel positions.
+- **Quantum risk assessment.** The [BSI cryptographic guidance](/blog/bsi-post-quantum-transition-2026/) applies to German entities; other member states' cyber-agencies have parallel positions.
 
 ### 4.2 Access control — Article 21(2)(i)
 
@@ -141,7 +140,7 @@ MFA or continuous authentication, where appropriate. Where appropriate in practi
 
 Security relationships with direct suppliers and service providers. For remote access, that means:
 
-- **Vendor cryptographic claims verifiable.** Covered in [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions).
+- **Vendor cryptographic claims verifiable.** Covered in [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/).
 - **Data-processing agreements** with ZTNA and VPN vendors, specifying data handled, retention, and breach-notification obligations.
 - **Vendor incident-reporting commitments** that allow you to meet your own Article 23 obligations within the 24h/72h/one-month windows.
 - **Right to audit** in contracts. Not always exercised, always reserved.
@@ -172,7 +171,7 @@ The General Data Protection Regulation (Regulation (EU) 2016/679) governs person
 
 ### 6.2 DORA
 
-The Digital Operational Resilience Act (Regulation (EU) 2022/2554) applies to financial entities from 17 January 2025. It goes further than NIS2 in several areas (explicit ICT third-party risk management, threat-led penetration testing for significant entities, mandatory register of ICT contracts). For in-scope financial entities, DORA is the more specific and more demanding regulation. For non-financial entities, NIS2 is the governing text. We cover DORA separately in our [DORA compliance post](/blog/dora-compliance-network-resilience).
+The Digital Operational Resilience Act (Regulation (EU) 2022/2554) applies to financial entities from 17 January 2025. It goes further than NIS2 in several areas (explicit ICT third-party risk management, threat-led penetration testing for significant entities, mandatory register of ICT contracts). For in-scope financial entities, DORA is the more specific and more demanding regulation. For non-financial entities, NIS2 is the governing text. We cover DORA separately in our [DORA compliance post](/blog/dora-compliance-network-resilience/).
 
 ## 7. A builder's implementation checklist
 
@@ -205,7 +204,7 @@ Eighteen concrete items to work through, grouped by the four Article 21 categori
 
 ### Supply chain checklist (Article 21(2)(d))
 
-17. Vendor cryptographic claims verified (see [vendor questions post](/blog/post-quantum-vpn-vendor-questions)).
+17. Vendor cryptographic claims verified (see [vendor questions post](/blog/post-quantum-vpn-vendor-questions/)).
 18. Data-processing and incident-notification terms in ZTNA/VPN contracts aligned to Article 23 timelines.
 
 ## 8. Mapping to ZTNA features
@@ -247,7 +246,7 @@ For remote access specifically, auditors will ask to see audit logs proving per-
 Primary sources. All links verified on the publish date.
 
 - [Directive (EU) 2022/2555 (NIS2) on EUR-Lex](https://eur-lex.europa.eu/eli/dir/2022/2555/oj). The directive text.
-- [ENISA NIS2 landing page](https://www.enisa.europa.eu/topics/cybersecurity-policy/nis-directive-new). Overview from the EU cybersecurity agency.
+- [ENISA NIS2 landing page](https://www.enisa.europa.eu/topics/state-of-cybersecurity-in-the-eu/cybersecurity-policies/nis-directive-2). Overview from the EU cybersecurity agency.
 - [Regulation (EU) 2022/2554 (DORA)](https://eur-lex.europa.eu/eli/reg/2022/2554/oj). Financial-entities counterpart.
 - [Regulation (EU) 2016/679 (GDPR)](https://eur-lex.europa.eu/reg/2016/679/oj). Personal data.
 - [EU Coordinated Implementation Roadmap for Transitioning to Post-Quantum Cryptography (2024)](https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography).
@@ -255,14 +254,14 @@ Primary sources. All links verified on the publish date.
 
 ## Related reading on this blog
 
-- [DORA Compliance for Financial Entities: Network Resilience in 10 Steps](/blog/dora-compliance-network-resilience)
-- [BSI TR-02102-1 and Post-Quantum: Germany's 2026 Crypto Baseline](/blog/bsi-post-quantum-transition-2026)
-- [ANSSI PQC Transition Plan](/blog/anssi-pqc-transition-plan)
-- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions)
+- [DORA Compliance for Financial Entities: Network Resilience in 10 Steps](/blog/dora-compliance-network-resilience/)
+- [BSI TR-02102-1 and Post-Quantum: Germany's 2026 Crypto Baseline](/blog/bsi-post-quantum-transition-2026/)
+- [ANSSI PQC Transition Plan](/blog/anssi-pqc-transition-plan/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/)
 
 ## Try QuickZTNA
 
-QuickZTNA covers several of Article 21's remote-access-related technical categories out of the box: identity-tied peers, device posture, OIDC SSO with TOTP MFA, per-session audit logs, signed binaries, and SLA incident notification in the enterprise tier. It does not replace your own policy, incident-handling runbook, or training programme. [Start free](https://login.quickztna.com/auth) to evaluate, or [contact sales](mailto:sales@quickztna.com) for the NIS2 alignment brief.
+QuickZTNA covers several of Article 21's remote-access-related technical categories out of the box: identity-tied peers, device posture, OIDC SSO with TOTP MFA, per-session audit logs, signed binaries, and SLA incident notification in the enterprise tier. It does not replace your own policy, incident-handling runbook, or training programme. [Start free](https://login.quickztna.com/auth) to evaluate, or [contact sales](mailto:sales@quickztna.com) for the NIS2 alignment brief. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -278,7 +277,7 @@ fact_check:
   reviewer: compliance@quickztna.com
   sources:
     - https://eur-lex.europa.eu/eli/dir/2022/2555/oj
-    - https://www.enisa.europa.eu/topics/cybersecurity-policy/nis-directive-new
+    - https://www.enisa.europa.eu/topics/state-of-cybersecurity-in-the-eu/cybersecurity-policies/nis-directive-2
     - https://eur-lex.europa.eu/eli/reg/2022/2554/oj
     - https://eur-lex.europa.eu/reg/2016/679/oj
     - https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography

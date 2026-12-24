@@ -1,11 +1,10 @@
 ﻿---
 title: "ANSSI PQC Transition Plan: France's Deadlines for Public Sector Networks"
+seoTitle: "ANSSI PQC Transition Plan: Deadlines for Public Networks"
 description: "ANSSI, France's cyber agency, has a three-phase plan for post-quantum. What each phase requires and how to align ZTNA with ANSSI qualification."
 publishedAt: 2026-04-28
 author:
-  name: QuickZTNA Engineering
-  role: Compliance team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - anssi
@@ -158,7 +157,7 @@ France has transposed NIS2. The transposition imports NIS2 Article 21(2)(h) — 
 - ANSSI qualification is not required for NIS2 compliance but is a clear signal of alignment.
 - Incident-reporting obligations are consolidated under ANSSI as the competent authority or CSIRT for most sectors.
 
-See [our NIS2 remote-access post](/blog/nis2-remote-access-requirements) for the underlying Article 21 breakdown.
+See [our NIS2 remote-access post](/blog/nis2-remote-access-requirements/) for the underlying Article 21 breakdown.
 
 ## 7. OIV obligations and the Loi de Programmation Militaire
 
@@ -257,21 +256,21 @@ Primary sources. All links verified on the publish date.
 - [ANSSI views on the Post-Quantum Cryptography transition](https://cyber.gouv.fr/publications/anssi-views-post-quantum-cryptography-transition). The core position paper, with current updates.
 - [ANSSI — Visa de sécurité catalogue](https://cyber.gouv.fr/produits-qualifies). Qualified products list.
 - [ANSSI — Cryptographic recommendations](https://cyber.gouv.fr/publications). Recommendations publications.
-- [ANSSI-BSI joint QKD position](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum/Position-Paper-Quantum-Key-Distribution.html).
+- [ANSSI-BSI joint QKD position](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.html).
 - [NIST FIPS 203 — ML-KEM](https://csrc.nist.gov/pubs/fips/203/final).
 - [NIST FIPS 204 — ML-DSA](https://csrc.nist.gov/pubs/fips/204/final).
 - [EU Coordinated Implementation Roadmap for PQC](https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography).
 
 ## Related reading on this blog
 
-- [BSI TR-02102-1 and Post-Quantum: Germany's 2026 Crypto Baseline](/blog/bsi-post-quantum-transition-2026)
-- [NIS2 Directive Remote Access Requirements](/blog/nis2-remote-access-requirements)
-- [DORA Compliance for Financial Entities](/blog/dora-compliance-network-resilience)
-- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem)
+- [BSI TR-02102-1 and Post-Quantum: Germany's 2026 Crypto Baseline](/blog/bsi-post-quantum-transition-2026/)
+- [NIS2 Directive Remote Access Requirements](/blog/nis2-remote-access-requirements/)
+- [DORA Compliance for Financial Entities](/blog/dora-compliance-network-resilience/)
+- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem/)
 
 ## Try QuickZTNA
 
-QuickZTNA does not implement post-quantum key exchange and does not have it on the roadmap; tunnels are classical WireGuard, aligned with ANSSI's Phase 2 hybrid expectations. For French public-sector, OIV, or OSE deployments requiring Qualification Renforcée, we are happy to engage on a sovereign-curve option (FRP256v1) and on FrodoKEM evaluation — [contact sales](mailto:sales@quickztna.com).
+QuickZTNA does not implement post-quantum key exchange and does not have it on the roadmap; tunnels are classical WireGuard, aligned with ANSSI's Phase 2 hybrid expectations. For French public-sector, OIV, or OSE deployments requiring Qualification Renforcée, we are happy to engage on a sovereign-curve option (FRP256v1) and on FrodoKEM evaluation — [contact sales](mailto:sales@quickztna.com). See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -291,7 +290,7 @@ fact_check:
     - https://cyber.gouv.fr/publications/anssi-views-post-quantum-cryptography-transition
     - https://cyber.gouv.fr/produits-qualifies
     - https://cyber.gouv.fr/publications
-    - https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum/Position-Paper-Quantum-Key-Distribution.html
+    - https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.html
     - https://csrc.nist.gov/pubs/fips/203/final
     - https://csrc.nist.gov/pubs/fips/204/final
     - https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography

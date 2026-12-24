@@ -2,11 +2,21 @@
 import SiteLayout from "@/layouts/SiteLayout.astro";
 
 const EFFECTIVE_DATE = "April 13, 2026";
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.quickztna.com" },
+    { "@type": "ListItem", position: 2, name: "Refund & Cancellation Policy", item: "https://www.quickztna.com/refund-policy/" },
+  ],
+};
 ---
 <SiteLayout
   title="Refund & Cancellation Policy — QuickZTNA"
   description="QuickZTNA refund and cancellation policy. 7-day no-questions-asked refund, pro-rated refunds, how to cancel, and Consumer Protection Act 2019 compliance."
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} is:inline />
   <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
     <h1 class="text-3xl font-extrabold tracking-tight text-foreground">Refund &amp; Cancellation Policy</h1>
     <p class="mt-2 text-sm text-muted-foreground">
@@ -45,42 +55,44 @@ const EFFECTIVE_DATE = "April 13, 2026";
 
       <section>
         <h2 class="text-lg font-bold text-foreground mb-3">3. Refund Eligibility</h2>
-        <table class="w-full text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-border">
-              <th class="text-left py-2 pr-4 font-semibold text-foreground">Scenario</th>
-              <th class="text-left py-2 pr-4 font-semibold text-foreground">Refund</th>
-              <th class="text-left py-2 font-semibold text-foreground">Details</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-border/50">
-            <tr>
-              <td class="py-2 pr-4 font-medium text-foreground">Within 7 days of first payment</td>
-              <td class="py-2 pr-4">Full refund</td>
-              <td class="py-2">No questions asked. Email us within 7 days of your first charge.</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-4 font-medium text-foreground">After 7 days (monthly plan)</td>
-              <td class="py-2 pr-4">Pro-rated, at discretion</td>
-              <td class="py-2">Refund for remaining unused days in the current billing cycle, assessed case by case.</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-4 font-medium text-foreground">Annual plan (within 30 days)</td>
-              <td class="py-2 pr-4">Pro-rated refund</td>
-              <td class="py-2">Refund for remaining unused months, minus one month’s usage.</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-4 font-medium text-foreground">Annual plan (after 30 days)</td>
-              <td class="py-2 pr-4">No refund</td>
-              <td class="py-2">Service remains active until end of annual term.</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-4 font-medium text-foreground">Service outage (&gt;24h)</td>
-              <td class="py-2 pr-4">Service credit</td>
-              <td class="py-2">Pro-rated credit for the downtime period, applied to next billing cycle.</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Refund eligibility table">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-border">
+                <th class="text-left py-2 pr-4 font-semibold text-foreground">Scenario</th>
+                <th class="text-left py-2 pr-4 font-semibold text-foreground">Refund</th>
+                <th class="text-left py-2 font-semibold text-foreground">Details</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border/50">
+              <tr>
+                <td class="py-2 pr-4 font-medium text-foreground">Within 7 days of first payment</td>
+                <td class="py-2 pr-4">Full refund</td>
+                <td class="py-2">No questions asked. Email us within 7 days of your first charge.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-foreground">After 7 days (monthly plan)</td>
+                <td class="py-2 pr-4">Pro-rated, at discretion</td>
+                <td class="py-2">Refund for remaining unused days in the current billing cycle, assessed case by case.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-foreground">Annual plan (within 30 days)</td>
+                <td class="py-2 pr-4">Pro-rated refund</td>
+                <td class="py-2">Refund for remaining unused months, minus one month’s usage.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-foreground">Annual plan (after 30 days)</td>
+                <td class="py-2 pr-4">No refund</td>
+                <td class="py-2">Service remains active until end of annual term.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-foreground">Service outage (&gt;24h)</td>
+                <td class="py-2 pr-4">Service credit</td>
+                <td class="py-2">Pro-rated credit for the downtime period, applied to next billing cycle.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>
@@ -108,7 +120,7 @@ const EFFECTIVE_DATE = "April 13, 2026";
         <ul class="list-disc pl-5 space-y-1.5">
           <li>Custom enterprise agreements (refund terms are governed by the individual contract)</li>
           <li>Service usage that has already been consumed</li>
-          <li>Accounts terminated for violation of our <a href="/terms" class="text-primary underline underline-offset-2">Terms of Service</a> or Acceptable Use Policy</li>
+          <li>Accounts terminated for violation of our <a href="/terms/" class="text-primary underline underline-offset-2">Terms of Service</a> or Acceptable Use Policy</li>
         </ul>
       </section>
 

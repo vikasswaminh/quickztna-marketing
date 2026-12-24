@@ -1,11 +1,10 @@
 ---
 title: "Kubernetes Zero Trust: Replacing kubectl proxy With a Mesh"
-description: "Developers on kubectl-proxy-plus-VPN hit pain at team scale. Kubernetes Zero Trust uses identity-aware mesh access, SPIFFE identities, and per-namespace policy instead."
+seoTitle: "Kubernetes Zero Trust: Replacing kubectl proxy"
+description: "Kubernetes zero trust replaces kubectl proxy and a shared VPN with identity-aware mesh access, SPIFFE identities and policy for each namespace."
 publishedAt: 2026-05-08
 author:
-  name: QuickZTNA Engineering
-  role: Platform team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: technical
 tags:
   - kubernetes
@@ -274,14 +273,14 @@ Small teams may skip steps 11-12. Large multi-cluster shops do all fourteen.
 
 ## Related reading on this blog
 
-- [What Is ZTNA?](/blog/what-is-ztna)
-- [WireGuard Mesh Network](/blog/wireguard-mesh-network)
-- [Device Posture Checks That Actually Work](/blog/device-posture-checks)
-- [Open-Source vs Managed ZTNA](/blog/open-source-vs-managed-ztna)
+- [What Is ZTNA?](/blog/what-is-ztna/)
+- [WireGuard Mesh Network](/blog/wireguard-mesh-network/)
+- [Device Posture Checks That Actually Work](/blog/device-posture-checks/)
+- [Open-Source vs Managed ZTNA](/blog/open-source-vs-managed-ztna/)
 
 ## Try QuickZTNA
 
-QuickZTNA brokers human access to Kubernetes API servers via SSO-bound identity, per-cluster policy, and device posture, while leaving pod-to-pod connectivity to your service mesh. [Start on Free](https://login.quickztna.com/auth) to evaluate.
+QuickZTNA brokers human access to Kubernetes API servers via SSO-bound identity, per-cluster policy, and device posture, while leaving pod-to-pod connectivity to your service mesh. [Start on Free](https://login.quickztna.com/auth) to evaluate. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

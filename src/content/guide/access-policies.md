@@ -1,5 +1,6 @@
 ---
 title: "Access policies: identity-based ACLs in Zero Trust"
+seoTitle: "Access Policies: Identity-Based ACLs | QuickZTNA"
 description: "Write QuickZTNA access policies that scale past 200 people. Identity-based rules with tags and groups — readable today, auditable forever, drift-resistant."
 section: "policies"
 order: 5

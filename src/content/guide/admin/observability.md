@@ -54,7 +54,7 @@ curl -s https://login.quickztna.com/api/compliance -H "Authorization: Bearer $AD
 -d '{"action":"verify_report","org_id":"'"$ORG"'","report_id":"<id>"}'
 ```
 
-Both are gated by `compliance_reports`. Our [compliance blog posts](/blog/nis2-remote-access-requirements) map QuickZTNA controls to frameworks like NIS2 and DORA. The CLI shortcut is `ztna compliance report`.
+Both are gated by `compliance_reports`. Our [compliance blog posts](/blog/nis2-remote-access-requirements/) map QuickZTNA controls to frameworks like NIS2 and DORA. The CLI shortcut is `ztna compliance report`.
 
 ## 3. Threat intelligence
 

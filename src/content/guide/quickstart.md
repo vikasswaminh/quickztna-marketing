@@ -1,5 +1,6 @@
 ---
 title: "Quickstart: QuickZTNA in two minutes"
+seoTitle: "Quickstart: QuickZTNA in Two Minutes"
 description: "From signing up to your first encrypted tunnel in under two minutes. A step-by-step QuickZTNA quickstart for Linux, macOS, and Windows."
 section: "getting-started"
 order: 2

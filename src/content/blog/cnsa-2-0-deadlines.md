@@ -1,11 +1,11 @@
 ﻿---
 title: "NSA CNSA 2.0: Every Deadline DoD Contractors Need to Know"
-description: "CNSA 2.0 is the NSA's post-quantum algorithm suite for US National Security Systems. Approved algorithms, transition deadlines, and what DoD vendors must do."
+seoTitle: "CNSA 2.0 Deadlines for DoD Contractors | QuickZTNA"
+description: "CNSA 2.0 is the NSA's post-quantum algorithm suite for National Security Systems. See the approved algorithms, the deadlines and what DoD vendors must do."
 publishedAt: 2026-04-25
+updatedAt: 2026-12-24
 author:
-  name: QuickZTNA Engineering
-  role: Compliance team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - cnsa-2-0
@@ -28,7 +28,7 @@ faq:
   - q: "When does the first CNSA 2.0 deadline actually hit?"
     a: "The earliest deadline in the 2022 NSA advisory is for software and firmware signing: begin using quantum-resistant algorithms by 2025, use exclusively by 2030. Other classes — web browsers, cloud services, networking equipment, operating systems — have later dates, with the final NSS-wide deadline in 2035. The exact per-class schedule is in the advisory, summarised below."
   - q: "How do I keep evidence of compliance for my DoD contract?"
-    a: "Maintain a cryptographic inventory aligned with NIST IR 8413 or the equivalent, including algorithm, parameter set, implementation source, and FIPS validation status per system. Pair that inventory with traffic-level evidence that the actual sessions use the claimed algorithms. Your prime contractor or contracting officer will eventually ask for both."
+    a: "Maintain a cryptographic inventory aligned with NIST SP 1800-38B (preliminary draft) or the equivalent, including algorithm, parameter set, implementation source, and FIPS validation status per system. Pair that inventory with traffic-level evidence that the actual sessions use the claimed algorithms. Your prime contractor or contracting officer will eventually ask for both."
 ---
 
 ## TL;DR
@@ -131,11 +131,11 @@ Twelve items to work through before the 2030–2033 deadlines arrive.
 
 ### 6.1 Build a cryptographic inventory
 
-Per system, document: algorithm, parameter set, implementation source, FIPS validation status, data sensitivity classification, where the session terminates, and the retention obligation of data protected. Align with [NIST IR 8413](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8413.pdf) (Status Report on the Third Round of the NIST PQC Standardisation Process) and subsequent guidance.
+Per system, document: algorithm, parameter set, implementation source, FIPS validation status, data sensitivity classification, where the session terminates, and the retention obligation of data protected. Align with [NIST SP 1800-38B](https://www.nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38b-preliminary-draft.pdf) (Migration to Post-Quantum Cryptography: Cryptographic Discovery, preliminary draft) and subsequent guidance.
 
 ### 6.2 Prioritise by retention
 
-Data with retention longer than your projected migration time plus the time to a cryptographically relevant quantum computer is at risk first. See [Harvest Now, Decrypt Later](/blog/harvest-now-decrypt-later#6-risk-framing-moscas-inequality) for the framing.
+Data with retention longer than your projected migration time plus the time to a cryptographically relevant quantum computer is at risk first. See [Harvest Now, Decrypt Later](/blog/harvest-now-decrypt-later/#6-risk-framing-moscas-inequality) for the framing.
 
 ### 6.3 Identify dependencies on specific algorithms
 
@@ -230,13 +230,13 @@ Primary sources. All links verified on the publish date.
 
 ## Related reading on this blog
 
-- [ML-KEM-768 Explained](/blog/ml-kem-768-explained)
-- [Harvest Now, Decrypt Later](/blog/harvest-now-decrypt-later)
-- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem)
+- [ML-KEM-768 Explained](/blog/ml-kem-768-explained/)
+- [Harvest Now, Decrypt Later](/blog/harvest-now-decrypt-later/)
+- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem/)
 
 ## Try QuickZTNA
 
-**QuickZTNA does not implement post-quantum cryptography.** Tunnels use classical WireGuard (X25519 + ChaCha20-Poly1305), and hybrid ML-KEM is not on our roadmap. If CNSA 2.0 alignment is a procurement requirement for you today, we are not the right fit for that requirement, and we would rather say so than sell you a timeline. What QuickZTNA does provide is the access-control half of the problem: identity-based ABAC policies, continuous device posture, just-in-time access with approvals, and audit evidence. [Contact sales](mailto:sales@quickztna.com) if that is useful alongside a CNSA-compliant tunnel layer.
+**QuickZTNA does not implement post-quantum cryptography.** Tunnels use classical WireGuard (X25519 + ChaCha20-Poly1305), and hybrid ML-KEM is not on our roadmap. If CNSA 2.0 alignment is a procurement requirement for you today, we are not the right fit for that requirement, and we would rather say so than sell you a timeline. What QuickZTNA does provide is the access-control half of the problem: identity-based ABAC policies, continuous device posture, just-in-time access with approvals, and audit evidence. [Contact sales](mailto:sales@quickztna.com) if that is useful alongside a CNSA-compliant tunnel layer. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

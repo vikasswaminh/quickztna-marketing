@@ -1,0 +1,92 @@
+---
+// One line drawing per feature. Strokes draw themselves as the row's --p rises
+// (see .draw in globals.css); --at staggers them.
+interface Props { name: string }
+const { name } = Astro.props;
+---
+<svg class="art w-full rounded-2xl border border-border bg-surface-elevated" viewBox="0 0 360 210" aria-hidden="true">
+  {name === "mesh" && (
+    <Fragment>
+      <path class="d" d="M180 24v162" stroke-dasharray="3 6" />
+      <text x="188" y="34">blocked</text>
+      <path class="a draw" pathLength="1" d="M62 140H172" />
+      <path class="a draw" style="--at:.3" pathLength="1" d="M166 133l12 14M178 133l-12 14" />
+      <path class="m draw" style="--at:.35;--rate:2" pathLength="1" d="M62 128C80 60 130 52 180 52S280 60 298 128" />
+      <g><circle class="bg m" cx="180" cy="52" r="9" /><circle class="bg d" cx="120" cy="52" r="6" /><circle class="bg d" cx="240" cy="52" r="6" /></g>
+      <text x="166" y="80">relay</text>
+      <rect class="bg m" x="40" y="128" width="44" height="30" rx="4" /><path class="m" d="M32 164h60" />
+      <rect class="bg m" x="276" y="124" width="44" height="42" rx="4" /><path class="m" d="M284 138h28M284 152h28" />
+    </Fragment>
+  )}
+  {name === "jit" && (
+    <Fragment>
+      <path class="d" d="M40 112H320" />
+      <path class="m draw" style="--at:.25;--rate:2" pathLength="1" d="M130 112H262" stroke-width="10" />
+      <circle class="bg a" cx="60" cy="112" r="11" /><path class="a" d="M60 106v6l4 3" />
+      <circle class="bg m" cx="130" cy="112" r="14" /><path class="m draw" style="--at:.2;--rate:3" pathLength="1" d="M123 112l5 5 9-10" />
+      <g class="appear" style="--at:.8"><circle class="bg a" cx="262" cy="112" r="14" /><path class="a" d="M257 107l10 10M267 107l-10 10" /></g>
+      <text x="38" y="146">request</text><text x="106" y="146">approve</text><text x="226" y="146">ends itself</text>
+    </Fragment>
+  )}
+  {name === "abac" && (
+    <Fragment>
+      {["person", "group", "tag", "port"].map((t, i) => (
+        <g><ellipse class="d" cx={104 + i * 52} cy="100" rx="13" ry="54" /><text x={90 + i * 52} y="182">{t}</text></g>
+      ))}
+      <path class="m draw" pathLength="1" d="M30 84H326" /><circle class="fm appear" style="--at:.7" cx="330" cy="84" r="5" />
+      <path class="a draw" style="--at:.15;--rate:2.4" pathLength="1" d="M30 118H200" /><path class="a appear" style="--at:.6" d="M203 111l12 14M215 111l-12 14" />
+      <circle class="fm" cx="30" cy="84" r="4" /><circle class="fa" cx="30" cy="118" r="4" />
+    </Fragment>
+  )}
+  {name === "dns" && (
+    <Fragment>
+      <rect class="bg m" x="34" y="82" width="132" height="42" rx="8" />
+      <text x="48" y="107" style="font-size:12px;fill:var(--foreground)">db.acme.zt.net</text>
+      <path class="m draw" pathLength="1" d="M166 103H214" />
+      <path class="m draw" style="--at:.3;--rate:2" pathLength="1" d="M214 103C232 103 232 50 252 50" />
+      <path class="m draw" style="--at:.35;--rate:2" pathLength="1" d="M214 103H252" />
+      <path class="m draw" style="--at:.4;--rate:2" pathLength="1" d="M214 103C232 103 232 156 252 156" />
+      <rect class="d" x="240" y="24" width="86" height="162" rx="10" stroke-dasharray="3 6" />
+      {[50, 103, 156].map((y) => <Fragment><rect class="bg m" x="254" y={y - 14} width="58" height="28" rx="4" /><path class="m" d={`M264 ${y}h22`} /><circle class="fm" cx="301" cy={y} r="2.5" /></Fragment>)}
+    </Fragment>
+  )}
+  {name === "shell" && (
+    <Fragment>
+      <rect class="bg m" x="62" y="30" width="236" height="150" rx="10" /><path class="m" d="M62 56H298" />
+      <rect class="d" x="78" y="38" width="150" height="10" rx="5" />
+      <path class="m draw" style="--rate:4" pathLength="1" d="M82 80l8 7-8 7" /><path class="m draw" style="--at:.15;--rate:3" pathLength="1" d="M102 88h92" />
+      <path class="d draw" style="--at:.4;--rate:4" pathLength="1" d="M82 112h150" /><path class="d draw" style="--at:.5;--rate:4" pathLength="1" d="M82 128h118" />
+      <path class="m draw" style="--at:.65;--rate:5" pathLength="1" d="M82 146l8 7-8 7" /><rect class="fm appear" style="--at:.8" x="102" y="146" width="8" height="15" />
+    </Fragment>
+  )}
+  {name === "sso" && (
+    <Fragment>
+      {[14, 26, 38, 50, 62].map((r, i) => <path class="m draw" style={`--at:${i * 0.07}`} pathLength="1" d={`M${120 - r} ${122 + (i % 2) * 12}V105a${r} ${r} 0 0 1 ${2 * r} 0v${18 + i * 5}`} />)}
+      <path class="m draw" style="--at:.3" pathLength="1" d="M120 105v42" />
+      {[54, 105, 156].map((y, i) => (
+        <Fragment>
+          <path class="d draw" style={`--at:${0.4 + i * 0.1};--rate:3`} pathLength="1" d={`M196 105C222 105 222 ${y} 248 ${y}`} />
+          <g class="appear" style={`--at:${0.6 + i * 0.1}`}><circle class="bg m" cx="268" cy={y - 7} r="7" /><path class="m" d={`M254 ${y + 16}c0-16 28-16 28 0`} /></g>
+        </Fragment>
+      ))}
+    </Fragment>
+  )}
+  {name === "apps" && (
+    <Fragment>
+      <rect class="d" x="180" y="20" width="150" height="170" rx="12" stroke-dasharray="3 6" />
+      <circle class="bg m" cx="52" cy="105" r="16" /><path class="m" d="M45 105l5 5 9-10" />
+      <path class="m draw" pathLength="1" d="M68 105H116C150 105 150 50 222 50" /><path class="m draw" style="--at:.12" pathLength="1" d="M68 105H222" /><path class="m draw" style="--at:.24" pathLength="1" d="M68 105H116C150 105 150 160 222 160" />
+      <rect class="bg m" x="224" y="34" width="50" height="32" rx="4" /><path class="m" d="M224 43h50" />
+      <path class="bg m" d="M226 92v26c0 9 46 9 46 0V92" /><ellipse class="bg m" cx="249" cy="92" rx="23" ry="7" />
+      <path class="bg m" d="M249 140l20 10v20l-20 10-20-10v-20z" /><path class="m" d="M229 150l20 10 20-10M249 160v20" />
+    </Fragment>
+  )}
+  {name === "api" && (
+    <Fragment>
+      <path class="m draw" pathLength="1" d="M88 40c-18 0-18 8-18 24s0 41-16 41c16 0 16 25 16 41s0 24 18 24" /><path class="m draw" pathLength="1" d="M272 40c18 0 18 8 18 24s0 41 16 41c-16 0-16 25-16 41s0 24-18 24" />
+      {[66, 92, 118, 144].map((y, i) => (
+        <g class="appear" style={`--at:${0.25 + i * 0.13}`}><path class="m" d={`M108 ${y}h10M113 ${y - 5}v10`} /><rect class="bg d" x="132" y={y - 9} width={[110, 84, 122, 68][i]} height="18" rx="4" /></g>
+      ))}
+    </Fragment>
+  )}
+</svg>

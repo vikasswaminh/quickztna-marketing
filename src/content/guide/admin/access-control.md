@@ -1,6 +1,6 @@
 ---
 title: "Access control: ACLs & ABAC"
-description: "Write priority-ordered ACL rules over users, tags, and groups; layer ABAC conditions, posture, and threat-intel deny; and approve subnet routes and exit nodes."
+description: "Write priority-ordered ACL rules over users, tags and groups. Layer ABAC conditions, posture and threat-intel deny, then approve routes and exit nodes."
 section: "admin"
 order: 3
 updatedAt: 2026-11-28

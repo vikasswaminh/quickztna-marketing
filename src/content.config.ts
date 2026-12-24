@@ -3,9 +3,11 @@ import { glob } from "astro/loaders";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().max(90),
-    description: z.string().min(140).max(170),
+    /** Shown in <title> when set, instead of `title | QuickZTNA`. */
+    seoTitle: z.string().max(60).optional(),
+    description: z.string().min(140).max(155),
     slug: z.string().optional(),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
@@ -24,7 +26,7 @@ const blog = defineCollection({
     ]),
     tags: z.array(z.string()).default([]),
     primaryKeyword: z.string(),
-    heroImage: z.string().optional(),
+    heroImage: image().optional(),
     heroAlt: z.string().optional(),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
@@ -44,6 +46,9 @@ const blog = defineCollection({
       .array(z.object({ name: z.string(), text: z.string() }))
       .default([]),
     listicle: z.boolean().default(false),
+  }).refine((d) => !d.heroImage || d.heroAlt, {
+    message: "heroAlt is required when heroImage is set",
+    path: ["heroAlt"],
   }),
 });
 
@@ -52,7 +57,9 @@ const docs = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/docs" }),
   schema: z.object({
     title: z.string().max(90),
-    description: z.string().min(120).max(170),
+    /** Shown in <title> when set, instead of `title | QuickZTNA`. */
+    seoTitle: z.string().max(60).optional(),
+    description: z.string().min(120).max(155),
     section: z.enum([
       "overview",
       "concepts",
@@ -76,7 +83,9 @@ const guide = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/guide" }),
   schema: z.object({
     title: z.string().max(90),
-    description: z.string().min(120).max(170),
+    /** Shown in <title> when set, instead of `title | QuickZTNA`. */
+    seoTitle: z.string().max(60).optional(),
+    description: z.string().min(120).max(155),
     section: z.enum([
       "getting-started",
       "install",

@@ -22,7 +22,7 @@ const slug = entry.id.replace(/\.md$/, "");
 const isIndex = slug === "index" || slug === "";
 const path = isIndex ? `/${collection}/` : `/${collection}/${slug}/`;
 const canonical = `${siteUrl}${path}`;
-const ogImage = `${siteUrl}/og/${collection}-${isIndex ? "index" : slug}.svg`;
+const ogImage = `${siteUrl}/og/${collection}-${isIndex ? "index" : slug}.png`;
 
 const collectionLabel = collection === "docs" ? "Docs" : "User guide";
 const collectionRoot = `/${collection}/`;
@@ -89,10 +89,11 @@ const howToSchema =
     : null;
 ---
 <SiteLayout
-  title={`${data.title} | QuickZTNA ${collectionLabel}`}
+  title={data.seoTitle ?? `${data.title} | QuickZTNA`}
   description={data.description}
   canonical={canonical}
   ogImage={ogImage}
+  ogImageAlt={`Title card: ${data.title}`}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(techArticleSchema)} is:inline />
@@ -100,13 +101,6 @@ const howToSchema =
     {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />}
     {howToSchema && <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} is:inline />}
   </Fragment>
-
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-1 focus:text-sm focus:text-primary-foreground"
-  >
-    Skip to content
-  </a>
 
   <div class="border-b border-border/50 bg-muted/20">
     <nav aria-label="Breadcrumb" class="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8">
@@ -136,7 +130,7 @@ const howToSchema =
       </aside>
 
       <!-- Article -->
-      <article id="main-content" class="min-w-0">
+      <article class="min-w-0">
         <header class="mb-8">
           <p class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
             {collectionLabel}
@@ -156,7 +150,7 @@ const howToSchema =
 
         <div
           class="prose prose-slate max-w-none
-            prose-headings:scroll-mt-28 prose-headings:font-bold
+            prose-headings:font-bold
             prose-h2:mt-12 prose-h2:text-2xl prose-h2:border-b prose-h2:border-border/50 prose-h2:pb-2
             prose-h3:mt-8 prose-h3:text-xl
             prose-p:leading-relaxed prose-p:text-foreground/80

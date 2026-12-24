@@ -1,11 +1,10 @@
 ﻿---
 title: "Open-Source vs Managed ZTNA: A Decision Framework"
+seoTitle: "Open-Source vs Managed ZTNA: How to Decide"
 description: "Open-source ZTNA (OpenZiti, Headscale, NetBird) vs managed products. A decision framework that puts the trade-offs in engineering hours, not ideology."
 publishedAt: 2026-05-04
 author:
-  name: QuickZTNA Engineering
-  role: Product team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: comparison
 tags:
   - open-source-ztna
@@ -35,7 +34,7 @@ The open-source-vs-managed decision for Zero Trust Network Access is not ideolog
 
 ## Who this is for
 
-Security leads, platform engineers, and CTOs making a build-vs-buy decision for Zero Trust Network Access. This post assumes familiarity with the ZTNA product category and with at least one of the named open-source or managed products; see our [ZTNA fundamentals coverage](/blog/ml-kem-768-explained) if you want a product-level primer.
+Security leads, platform engineers, and CTOs making a build-vs-buy decision for Zero Trust Network Access. This post assumes familiarity with the ZTNA product category and with at least one of the named open-source or managed products; see our [ZTNA fundamentals coverage](/blog/ml-kem-768-explained/) if you want a product-level primer.
 
 ## 1. The frame — it is not an ideology question
 
@@ -115,7 +114,7 @@ QuickZTNA is a full ZTNA built on WireGuard, with access governance (JIT approva
 
 **Strengths.** Mature ZTNA model. Clean resource-level policy.
 
-**Trade-offs.** Proprietary protocol. Not a mesh. Not self-hostable. See our [Twingate alternative post](/blog/twingate-alternative) for the deeper comparison.
+**Trade-offs.** Proprietary protocol. Not a mesh. Not self-hostable. See our [Twingate alternative post](/blog/twingate-alternative/) for the deeper comparison.
 
 ### 4.4 Cloudflare Access
 
@@ -123,7 +122,7 @@ QuickZTNA is a full ZTNA built on WireGuard, with access governance (JIT approva
 
 **Strengths.** Global edge network. Integration with broader Cloudflare stack.
 
-**Trade-offs.** Not a mesh. Data passes through Cloudflare. See our [Cloudflare Access alternatives post](/blog/cloudflare-access-alternatives).
+**Trade-offs.** Not a mesh. Data passes through Cloudflare. See our [Cloudflare Access alternatives post](/blog/cloudflare-access-alternatives/).
 
 ## 5. The five decision axes
 
@@ -188,7 +187,7 @@ Cost shape changes with scale.
 - **60–500 users.** Self-host cost advantage grows. Managed subscription rises linearly; infrastructure rises sublinearly.
 - **500+ users.** Self-host cost advantage significant; managed cost becomes large line item. Many very large organisations run a mix.
 
-See our [Headscale vs managed cost model](/blog/headscale-vs-managed-coordination) for worked numbers.
+See our [Headscale vs managed cost model](/blog/headscale-vs-managed-coordination/) for worked numbers.
 
 **Score.**
 - Under 20: managed +1.
@@ -273,14 +272,14 @@ Running managed and self-host simultaneously, across the same user base, without
 
 ## Related reading on this blog
 
-- [Self-Hosting Headscale vs a Managed Coordination Server](/blog/headscale-vs-managed-coordination)
-- [NetBird vs Tailscale vs QuickZTNA](/blog/netbird-vs-tailscale-vs-quickztna)
-- [The Best Tailscale Alternatives in 2026](/blog/tailscale-alternatives-2026)
-- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions)
+- [Self-Hosting Headscale vs a Managed Coordination Server](/blog/headscale-vs-managed-coordination/)
+- [NetBird vs Tailscale vs QuickZTNA](/blog/netbird-vs-tailscale-vs-quickztna/)
+- [The Best Tailscale Alternatives in 2026](/blog/tailscale-alternatives-2026/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/)
 
 ## Try QuickZTNA
 
-QuickZTNA is a managed cloud service (no self-host today) — sized to hit the middle of the decision space for teams that want a full ZTNA + workforce-security feature set without running the control plane themselves. [Start on Free](https://login.quickztna.com/auth).
+QuickZTNA is a managed cloud service (no self-host today) — sized to hit the middle of the decision space for teams that want a full ZTNA + workforce-security feature set without running the control plane themselves. [Start on Free](https://login.quickztna.com/auth). See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

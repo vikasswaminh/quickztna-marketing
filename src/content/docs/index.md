@@ -1,6 +1,7 @@
 ﻿---
 title: "QuickZTNA developer documentation"
-description: "Reference documentation for QuickZTNA: CLI commands, REST API, security model, and SSO integrations. The contract between your systems and the QuickZTNA platform."
+seoTitle: "QuickZTNA Developer Documentation"
+description: "Reference documentation for QuickZTNA: CLI commands, REST API, security model and SSO integrations, for connecting your systems to the platform."
 section: "overview"
 order: 1
 updatedAt: 2026-05-16

@@ -4,8 +4,8 @@ import Logo from "./Logo.astro";
 type Item = { label: string; href: string; external?: boolean };
 
 const product: Item[] = [
-  { label: "Features", href: "/features" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Features", href: "/features/" },
+  { label: "Pricing", href: "/pricing/" },
   { label: "Dashboard", href: "https://login.quickztna.com", external: true },
   { label: "Download", href: "https://login.quickztna.com/download", external: true },
 ];
@@ -40,15 +40,15 @@ const brands: Item[] = [
 const year = new Date().getFullYear();
 ---
 <footer class="border-t border-border bg-surface">
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="grid gap-10 md:grid-cols-5">
-      <div class="md:col-span-2">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto_auto_auto] xl:grid-cols-5">
+      <div class="xl:col-span-2">
         <Logo />
         <p class="mt-4 max-w-sm text-sm text-muted-foreground">
-          Zero Trust network access for distributed teams. WireGuard mesh + ABAC policy + device posture. Your whole team in 2 minutes. Free for up to 5 users.
+          Zero Trust network access for remote teams. Connect your devices over one private, encrypted network and decide who can reach what. Free for up to 5 users.
         </p>
         <p class="mt-4 font-mono text-xs text-muted-foreground">
-          <span class="text-success">●</span> All systems operational
+          <span class="mr-1 inline-block h-2 w-2 rounded-full bg-success"></span> All systems operational
         </p>
       </div>
       {[
@@ -57,7 +57,7 @@ const year = new Date().getFullYear();
         { title: "Company", items: company },
       ].map((col) => (
         <div>
-          <h4 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-foreground">{col.title}</h4>
+          <p class="mb-3 text-sm font-semibold text-foreground">{col.title}</p>
           <ul class="space-y-2 text-sm text-muted-foreground">
             {col.items.map((it) => (
               <li>
@@ -76,7 +76,7 @@ const year = new Date().getFullYear();
       ))}
     </div>
     <div class="mt-12 border-t border-border pt-6">
-      <h4 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Part of the Olla Group</h4>
+      <p class="mb-3 text-sm font-semibold text-foreground">Part of the Olla Group</p>
       <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
         {brands.map((it) => (
           <li>
@@ -95,9 +95,9 @@ const year = new Date().getFullYear();
     <div class="mt-8 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center">
       <p>© {year} QuickZTNA — Remote Workforce Security OS.</p>
       <div class="flex gap-4">
-        <a href="/privacy" class="hover:text-foreground">Privacy</a>
-        <a href="/terms" class="hover:text-foreground">Terms</a>
-        <a href="/refund-policy" class="hover:text-foreground">Refund</a>
+        <a href="/privacy/" class="hover:text-foreground">Privacy</a>
+        <a href="/terms/" class="hover:text-foreground">Terms</a>
+        <a href="/refund-policy/" class="hover:text-foreground">Refund</a>
         <a href="/docs/security/" class="hover:text-foreground">Security</a>
       </div>
     </div>

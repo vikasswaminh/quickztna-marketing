@@ -24,6 +24,27 @@ Funnel legend: **TOFU** = awareness, **MOFU** = consideration, **BOFU** = decisi
 
 ---
 
+## Next 12 posts (added 2026-12-24)
+
+Publish two a week, in this order. No new post-quantum posts.
+
+| # | Title | Primary keyword | Intent | Status |
+|---|---|---|---|---|
+| 1 | Bastion Host Alternatives: Replacing Jump Boxes With Zero Trust Access | bastion host alternative | Commercial | written 2026-12-24 |
+| 2 | How to Run a User Access Review Without Spreadsheets | user access review | Informational | written 2026-12-24 |
+| 3 | Just-in-Time SSH Access: Request, Approve, Auto-Revoke | just in time ssh access | Informational | planned |
+| 4 | ABAC vs RBAC for Network Access: Which Model Fits Your Team? | abac vs rbac | Informational | planned |
+| 5 | SCIM Provisioning Explained: Automating Offboarding | scim provisioning | Informational | planned |
+| 6 | Employee Offboarding Checklist for Network Access | employee offboarding checklist it | Informational | planned |
+| 7 | Secure Database Access Without Public IPs | secure database access | Commercial | planned |
+| 8 | Subnet Routers vs Exit Nodes: When to Use Each | subnet router vs exit node | Informational | planned |
+| 9 | NAT Traversal Explained: How Mesh VPNs Connect Peers Behind CGNAT | nat traversal | Informational | planned |
+| 10 | Zero Trust for Startups: A Setup for Teams Under 20 People | zero trust for startups | Commercial | planned |
+| 11 | Secure Remote Access for Contractors and Vendors | contractor remote access | Commercial | planned |
+| 12 | ISO 27001 Remote Access Controls: What Auditors Check | iso 27001 remote access | Informational | planned |
+
+---
+
 ## Phase 1 — Quick wins (Month 1, publish these first)
 
 Low-competition, high-authority wedge. We should rank page 1 in ~60 days because nobody owns these yet.

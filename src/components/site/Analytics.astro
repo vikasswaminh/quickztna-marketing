@@ -1,0 +1,8 @@
+---
+// Cloudflare Web Analytics (cookieless). On by default; set PUBLIC_ANALYTICS=off to
+// leave it out, for example when running the site locally.
+const enabled = import.meta.env.PUBLIC_ANALYTICS !== "off";
+---
+{enabled && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "11cb93c418c64b639b38cf52feb0c699"}'></script>
+)}

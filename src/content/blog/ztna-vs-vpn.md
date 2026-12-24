@@ -1,11 +1,9 @@
 ---
 title: "ZTNA vs VPN: 8 Real Differences (With Diagrams)"
-description: "ZTNA and VPN are often pitted against each other. The real picture is more nuanced. Here are the eight differences that actually matter when you choose — with diagrams."
+description: "ZTNA vs VPN is more nuanced than most comparisons suggest. Here are the eight differences that matter when you choose between them, with diagrams."
 publishedAt: 2026-05-05
 author:
-  name: QuickZTNA Engineering
-  role: Product team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: fundamentals
 tags:
   - ztna-vs-vpn
@@ -85,7 +83,7 @@ Device posture is either not checked at all or is checked once at login via a he
 
 ### Modern ZTNA
 
-Device posture is a policy input. An otherwise authorised user on a non-compliant device is denied access. Posture signals include disk encryption, OS patch level, EDR health, firewall state, screen-lock configuration, MDM enrolment, and more. See our [device posture post](/blog/device-posture-checks).
+Device posture is a policy input. An otherwise authorised user on a non-compliant device is denied access. Posture signals include disk encryption, OS patch level, EDR health, firewall state, screen-lock configuration, MDM enrolment, and more. See our [device posture post](/blog/device-posture-checks/).
 
 **Practical impact.** A user whose laptop loses its EDR — because they disabled it for a debugging task, or because it crashed — loses access until posture is restored. The attacker who gets the credentials but does not control a compliant device cannot use them effectively.
 
@@ -153,11 +151,11 @@ Per-session logs with structured fields: user, device, resource, action, outcome
 
 ### Traditional VPN
 
-Classical key exchange. Historically Diffie-Hellman or ECDH. Vulnerable to future quantum adversaries via Shor's algorithm — see [harvest now, decrypt later](/blog/harvest-now-decrypt-later).
+Classical key exchange. Historically Diffie-Hellman or ECDH. Vulnerable to future quantum adversaries via Shor's algorithm — see [harvest now, decrypt later](/blog/harvest-now-decrypt-later/).
 
 ### Modern ZTNA
 
-Increasingly, hybrid post-quantum key exchange. Classical plus [ML-KEM-768](/blog/ml-kem-768-explained) so session security holds if either primitive is secure. Default on some products; opt-in on others; future on the rest.
+Increasingly, hybrid post-quantum key exchange. Classical plus [ML-KEM-768](/blog/ml-kem-768-explained/) so session security holds if either primitive is secure. Default on some products; opt-in on others; future on the rest.
 
 **Practical impact.** Sessions captured today remain confidential against a future quantum attacker, which matters for any data with multi-year confidentiality requirements.
 
@@ -215,9 +213,9 @@ A decision framework.
 
 - Multi-office, remote-work, or BYOD is significant.
 - Applications are a mix of on-premise and cloud.
-- Compliance requires per-session audit ([SOC 2](/blog/soc-2-remote-access-controls), [HIPAA](/blog/hipaa-compliant-vpn-2026), [NIS2](/blog/nis2-remote-access-requirements), [DORA](/blog/dora-compliance-network-resilience)).
+- Compliance requires per-session audit ([SOC 2](/blog/soc-2-remote-access-controls/), [HIPAA](/blog/hipaa-compliant-vpn-2026/), [NIS2](/blog/nis2-remote-access-requirements/), [DORA](/blog/dora-compliance-network-resilience/)).
 - Insider threat or supply-chain compromise is in the threat model.
-- Long-lived data confidentiality is important ([post-quantum considerations](/blog/harvest-now-decrypt-later)).
+- Long-lived data confidentiality is important ([post-quantum considerations](/blog/harvest-now-decrypt-later/)).
 
 Most organisations past 50 users fall into the second category.
 
@@ -226,7 +224,7 @@ Most organisations past 50 users fall into the second category.
 Migrating from a traditional VPN to a modern ZTNA is not rip-and-replace. A typical eight-step migration:
 
 1. **Inventory.** Every user, every device, every resource, every current VPN ACL rule.
-2. **Pick ZTNA product.** Evaluate against your scope. See our [comparison posts](/blog/tailscale-alternatives-2026).
+2. **Pick ZTNA product.** Evaluate against your scope. See our [comparison posts](/blog/tailscale-alternatives-2026/).
 3. **Deploy in parallel.** New product alongside existing VPN. No cutover yet.
 4. **Identity integration.** Single IdP, MFA enforced, SCIM provisioning.
 5. **Policy translation.** Legacy ACLs to ZTNA policy. Start with permissive rules; tighten iteratively.
@@ -244,14 +242,14 @@ Timeline: eight to sixteen weeks for a 100-person organisation, depending on the
 
 ## Related reading on this blog
 
-- [What Is ZTNA? A Plain-English Guide](/blog/what-is-ztna)
-- [SASE vs ZTNA vs SSE for a 50-Person Team](/blog/sase-vs-ztna-vs-sse)
-- [WireGuard vs OpenVPN vs IPsec: 2026 Benchmark](/blog/wireguard-vs-openvpn-vs-ipsec)
-- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions)
+- [What Is ZTNA? A Plain-English Guide](/blog/what-is-ztna/)
+- [SASE vs ZTNA vs SSE for a 50-Person Team](/blog/sase-vs-ztna-vs-sse/)
+- [WireGuard vs OpenVPN vs IPsec: 2026 Benchmark](/blog/wireguard-vs-openvpn-vs-ipsec/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/)
 
 ## Try QuickZTNA
 
-QuickZTNA is a mesh ZTNA built on WireGuard — you get the transport efficiency of VPN technology with the architectural benefits of Zero Trust. [Start on Free](https://login.quickztna.com/auth) to see the topology difference in practice.
+QuickZTNA is a mesh ZTNA built on WireGuard — you get the transport efficiency of VPN technology with the architectural benefits of Zero Trust. [Start on Free](https://login.quickztna.com/auth) to see the topology difference in practice. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

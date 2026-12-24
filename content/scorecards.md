@@ -112,3 +112,12 @@ Before the first post hits production:
 5. **Sitemap regeneration** after deploy so Google picks up /blog/* within a week.
 6. **Structured-data validation** — run each post's URL through the [Schema.org validator](https://validator.schema.org) after the first deploy.
 7. **Internal link audit** — some posts reference future posts (CMMC, healthcare, etc.) not in Phase 1. Those links return 404 until Phase 2 / 3 ship. Either remove the link in Phase 1 or leave the 404 and accept the small UX ding (internal 404s do not affect SEO for the linked pages).
+
+## Posts added 2026-12-24
+
+Self-scored. A human fact-check of the sources is still pending.
+
+| Post | Score | Words | Notes |
+|---|---|---|---|
+| [Bastion Host Alternatives](../src/content/blog/bastion-host-alternatives.md) | 8.9 | ~2,600 | Vendor table read on 2026-12-24; recheck quarterly |
+| [User Access Review](../src/content/blog/user-access-review.md) | 8.9 | ~2,300 | AICPA and ISO pages could not be opened automatically; check by hand |

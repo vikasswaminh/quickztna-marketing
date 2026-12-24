@@ -19,11 +19,21 @@ const sections = [
   { id: "grievance", label: "13. Grievance Officer" },
   { id: "changes", label: "14. Changes to Policy" },
 ];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.quickztna.com" },
+    { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "https://www.quickztna.com/privacy/" },
+  ],
+};
 ---
 <SiteLayout
   title="Privacy Policy — QuickZTNA"
   description="QuickZTNA Privacy Policy. DPDP Act 2023 compliant. What data we collect, how we process it, your rights as a data principal, and our grievance officer."
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} is:inline />
   <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
     <h1 class="text-3xl font-extrabold tracking-tight text-foreground">Privacy Policy</h1>
     <p class="mt-2 text-sm text-muted-foreground">
@@ -39,7 +49,7 @@ const sections = [
         ))}
       </nav>
 
-      <div class="space-y-10 text-sm text-muted-foreground leading-relaxed">
+      <div class="min-w-0 space-y-10 text-sm text-muted-foreground leading-relaxed">
         <p>
           This Privacy Policy explains how Victor Chasex Pvt Ltd, operating as QUICK ZTNA (“we”, “us”, “our”)
           collects, uses, stores, and protects your personal data when you use our Zero Trust Network Access
@@ -61,42 +71,44 @@ const sections = [
 
         <section id="data-collected">
           <h2 class="text-lg font-bold text-foreground mb-3">2. Data We Collect</h2>
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-border">
-                <th class="text-left py-2 pr-4 font-semibold text-foreground">Category</th>
-                <th class="text-left py-2 pr-4 font-semibold text-foreground">Data Points</th>
-                <th class="text-left py-2 font-semibold text-foreground">Collection Method</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-border/50">
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">Account</td>
-                <td class="py-2 pr-4">Full name, email address, password (PBKDF2 hash only)</td>
-                <td class="py-2">Registration form</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">Device</td>
-                <td class="py-2 pr-4">Hostname, operating system, IP address, WireGuard public key</td>
-                <td class="py-2">Client agent</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">Network</td>
-                <td class="py-2 pr-4">Connection timestamps, peer relationships, bandwidth usage, NAT type</td>
-                <td class="py-2">Service operation</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">Billing</td>
-                <td class="py-2 pr-4">Plan type, subscription status, payment timestamps. Card details are processed by Dodo Payments, our Merchant of Record — we never store card numbers.</td>
-                <td class="py-2">Dodo Payments (Merchant of Record)</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">Security</td>
-                <td class="py-2 pr-4">Audit logs, threat intelligence results (IP reputation), login attempts</td>
-                <td class="py-2">Automated monitoring</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Data we collect table">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="text-left py-2 pr-4 font-semibold text-foreground">Category</th>
+                  <th class="text-left py-2 pr-4 font-semibold text-foreground">Data Points</th>
+                  <th class="text-left py-2 font-semibold text-foreground">Collection Method</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border/50">
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">Account</td>
+                  <td class="py-2 pr-4">Full name, email address, password (PBKDF2 hash only)</td>
+                  <td class="py-2">Registration form</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">Device</td>
+                  <td class="py-2 pr-4">Hostname, operating system, IP address, WireGuard public key</td>
+                  <td class="py-2">Client agent</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">Network</td>
+                  <td class="py-2 pr-4">Connection timestamps, peer relationships, bandwidth usage, NAT type</td>
+                  <td class="py-2">Service operation</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">Billing</td>
+                  <td class="py-2 pr-4">Plan type, subscription status, payment timestamps. Card details are processed by Dodo Payments, our Merchant of Record — we never store card numbers.</td>
+                  <td class="py-2">Dodo Payments (Merchant of Record)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">Security</td>
+                  <td class="py-2 pr-4">Audit logs, threat intelligence results (IP reputation), login attempts</td>
+                  <td class="py-2">Automated monitoring</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="purpose">
@@ -125,7 +137,7 @@ const sections = [
             There is no activity-level, keyboard, mouse or window-title collection of any kind.
           </p>
 
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Endpoint telemetry table">
             <table class="w-full text-xs border-collapse mb-4">
               <thead>
                 <tr class="border-b border-border">
@@ -184,21 +196,23 @@ const sections = [
 
         <section id="retention">
           <h2 class="text-lg font-bold text-foreground mb-3">6. Data Retention</h2>
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-border">
-                <th class="text-left py-2 pr-4 font-semibold text-foreground">Data Type</th>
-                <th class="text-left py-2 font-semibold text-foreground">Retention Period</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-border/50">
-              <tr><td class="py-2 pr-4">Account data</td><td class="py-2">Duration of account + 30 days after deletion</td></tr>
-              <tr><td class="py-2 pr-4">Audit logs</td><td class="py-2">90 days</td></tr>
-              <tr><td class="py-2 pr-4">Billing records</td><td class="py-2">7 years (tax/accounting requirements)</td></tr>
-              <tr><td class="py-2 pr-4">Security logs</td><td class="py-2">180 days</td></tr>
-              <tr><td class="py-2 pr-4">Database backups</td><td class="py-2">7 days (local), 30 days (cloud)</td></tr>
-            </tbody>
-          </table>
+          <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Data retention table">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="text-left py-2 pr-4 font-semibold text-foreground">Data Type</th>
+                  <th class="text-left py-2 font-semibold text-foreground">Retention Period</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border/50">
+                <tr><td class="py-2 pr-4">Account data</td><td class="py-2">Duration of account + 30 days after deletion</td></tr>
+                <tr><td class="py-2 pr-4">Audit logs</td><td class="py-2">90 days</td></tr>
+                <tr><td class="py-2 pr-4">Billing records</td><td class="py-2">7 years (tax/accounting requirements)</td></tr>
+                <tr><td class="py-2 pr-4">Security logs</td><td class="py-2">180 days</td></tr>
+                <tr><td class="py-2 pr-4">Database backups</td><td class="py-2">7 days (local), 30 days (cloud)</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="rights">
@@ -220,42 +234,44 @@ const sections = [
 
         <section id="sub-processors">
           <h2 class="text-lg font-bold text-foreground mb-3">8. Sub-Processors</h2>
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-border">
-                <th class="text-left py-2 pr-4 font-semibold text-foreground">Provider</th>
-                <th class="text-left py-2 pr-4 font-semibold text-foreground">Purpose</th>
-                <th class="text-left py-2 font-semibold text-foreground">Data Shared</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-border/50">
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">Dodo Payments</td>
-                <td class="py-2 pr-4">Payment processing (Merchant of Record)</td>
-                <td class="py-2">Email, subscription plan (card details handled by Dodo Payments directly)</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">Cloudflare</td>
-                <td class="py-2 pr-4">CDN, DNS, tunnel ingress, R2 object storage (encrypted backups, file storage), Pages hosting, transactional email delivery</td>
-                <td class="py-2">HTTP requests, recipient address and content of transactional emails, files uploaded through the storage API, encrypted backups</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">GTHost</td>
-                <td class="py-2 pr-4">Hosting of the Paris relay server</td>
-                <td class="py-2">Encrypted WireGuard traffic in transit and the IP addresses of devices that use the relay — no plaintext data</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">Third-party LLM API (US)</td>
-                <td class="py-2 pr-4">AI inference (opt-in only)</td>
-                <td class="py-2">Anonymised prompts — no PII, no network data</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-medium text-foreground">AbuseIPDB / VirusTotal</td>
-                <td class="py-2 pr-4">Threat intelligence</td>
-                <td class="py-2">IP address hashes for reputation lookup</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Sub-processors table">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="text-left py-2 pr-4 font-semibold text-foreground">Provider</th>
+                  <th class="text-left py-2 pr-4 font-semibold text-foreground">Purpose</th>
+                  <th class="text-left py-2 font-semibold text-foreground">Data Shared</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border/50">
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">Dodo Payments</td>
+                  <td class="py-2 pr-4">Payment processing (Merchant of Record)</td>
+                  <td class="py-2">Email, subscription plan (card details handled by Dodo Payments directly)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">Cloudflare</td>
+                  <td class="py-2 pr-4">CDN, DNS, tunnel ingress, R2 object storage (encrypted backups, file storage), Pages hosting, transactional email delivery</td>
+                  <td class="py-2">HTTP requests, recipient address and content of transactional emails, files uploaded through the storage API, encrypted backups</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">GTHost</td>
+                  <td class="py-2 pr-4">Hosting of the Paris relay server</td>
+                  <td class="py-2">Encrypted WireGuard traffic in transit and the IP addresses of devices that use the relay — no plaintext data</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">Third-party LLM API (US)</td>
+                  <td class="py-2 pr-4">AI inference (opt-in only)</td>
+                  <td class="py-2">Anonymised prompts — no PII, no network data</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-foreground">AbuseIPDB / VirusTotal</td>
+                  <td class="py-2 pr-4">Threat intelligence</td>
+                  <td class="py-2">IP address hashes for reputation lookup</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="cross-border">
@@ -288,36 +304,38 @@ const sections = [
         <section id="cookies">
           <h2 class="text-lg font-bold text-foreground mb-3">11. Cookies &amp; Local Storage</h2>
           <p class="mb-3">We use minimal browser storage, limited to what is essential for the Service to function:</p>
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-border">
-                <th class="text-left py-2 pr-4 font-semibold text-foreground">Name</th>
-                <th class="text-left py-2 pr-4 font-semibold text-foreground">Type</th>
-                <th class="text-left py-2 pr-4 font-semibold text-foreground">Purpose</th>
-                <th class="text-left py-2 font-semibold text-foreground">Essential?</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-border/50">
-              <tr>
-                <td class="py-2 pr-4 font-mono">refresh_token</td>
-                <td class="py-2 pr-4">httpOnly cookie</td>
-                <td class="py-2 pr-4">Silent token refresh</td>
-                <td class="py-2">Yes</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-mono">quickztna_session</td>
-                <td class="py-2 pr-4">localStorage</td>
-                <td class="py-2 pr-4">Session metadata (user info, org)</td>
-                <td class="py-2">Yes</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-4 font-mono">theme</td>
-                <td class="py-2 pr-4">localStorage</td>
-                <td class="py-2 pr-4">Light/dark mode preference</td>
-                <td class="py-2">No</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Cookies and local storage table">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-border">
+                  <th class="text-left py-2 pr-4 font-semibold text-foreground">Name</th>
+                  <th class="text-left py-2 pr-4 font-semibold text-foreground">Type</th>
+                  <th class="text-left py-2 pr-4 font-semibold text-foreground">Purpose</th>
+                  <th class="text-left py-2 font-semibold text-foreground">Essential?</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border/50">
+                <tr>
+                  <td class="py-2 pr-4 font-mono">refresh_token</td>
+                  <td class="py-2 pr-4">httpOnly cookie</td>
+                  <td class="py-2 pr-4">Silent token refresh</td>
+                  <td class="py-2">Yes</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-mono">quickztna_session</td>
+                  <td class="py-2 pr-4">localStorage</td>
+                  <td class="py-2 pr-4">Session metadata (user info, org)</td>
+                  <td class="py-2">Yes</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-4 font-mono">theme</td>
+                  <td class="py-2 pr-4">localStorage</td>
+                  <td class="py-2 pr-4">Light/dark mode preference</td>
+                  <td class="py-2">No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p class="mt-3">
             We do not use any third-party tracking cookies, analytics scripts, or advertising pixels.
           </p>

@@ -1,11 +1,10 @@
 ﻿---
 title: "Self-Hosting Headscale vs a Managed Coordination Server: Honest Total Cost"
+seoTitle: "Headscale vs Managed Coordination: Honest Total Cost"
 description: "Headscale is an open-source Tailscale-compatible coordination server. Self-host saves subscription cost but adds operational cost. Honest total-cost model."
 publishedAt: 2026-05-01
 author:
-  name: QuickZTNA Engineering
-  role: Product team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: comparison
 tags:
   - headscale
@@ -260,18 +259,18 @@ At the end, if the cost math, compliance requirements, and team capability all p
 - [Headscale documentation](https://github.com/juanfont/headscale/tree/main/docs).
 - [Tailscale knowledge base](https://tailscale.com/kb).
 - [NetBird self-host docs](https://docs.netbird.io/selfhosted/selfhosted-quickstart).
-- [QuickZTNA documentation](https://quickztna.com/docs/).
+- [QuickZTNA documentation](https://www.quickztna.com/docs/).
 
 ## Related reading on this blog
 
-- [The Best Tailscale Alternatives in 2026](/blog/tailscale-alternatives-2026)
-- [NetBird vs Tailscale vs QuickZTNA](/blog/netbird-vs-tailscale-vs-quickztna)
-- [Open-Source vs Managed ZTNA: A Decision Framework](/blog/open-source-vs-managed-ztna)
-- [ML-KEM-768 Explained](/blog/ml-kem-768-explained)
+- [The Best Tailscale Alternatives in 2026](/blog/tailscale-alternatives-2026/)
+- [NetBird vs Tailscale vs QuickZTNA](/blog/netbird-vs-tailscale-vs-quickztna/)
+- [Open-Source vs Managed ZTNA: A Decision Framework](/blog/open-source-vs-managed-ztna/)
+- [ML-KEM-768 Explained](/blog/ml-kem-768-explained/)
 
 ## Try QuickZTNA
 
-QuickZTNA is managed cloud only — there is no self-host option, and none is planned. If the cost math above tips toward managed for your team, [start on Free](https://login.quickztna.com/auth). If self-host is non-negotiable, QuickZTNA is not your product: Headscale and NetBird are the options in this comparison that actually run on your own infrastructure.
+QuickZTNA is managed cloud only — there is no self-host option, and none is planned. If the cost math above tips toward managed for your team, [start on Free](https://login.quickztna.com/auth). If self-host is non-negotiable, QuickZTNA is not your product: Headscale and NetBird are the options in this comparison that actually run on your own infrastructure. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -289,5 +288,5 @@ fact_check:
     - https://github.com/juanfont/headscale
     - https://tailscale.com/kb
     - https://docs.netbird.io/selfhosted/selfhosted-quickstart
-    - https://quickztna.com/docs/
+    - https://www.quickztna.com/docs/
 -->

@@ -1,11 +1,10 @@
 ﻿---
 title: "SOC 2 Controls for Remote Access: 11 You'll Get Audited On"
+seoTitle: "SOC 2 Remote Access Controls: 11 Auditors Test"
 description: "SOC 2 is based on AICPA's Trust Services Criteria. The 11 specific Common Criteria auditors test for VPN, ZTNA, and remote-work deployments."
 publishedAt: 2026-05-03
 author:
-  name: QuickZTNA Engineering
-  role: Compliance team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - soc-2
@@ -36,7 +35,7 @@ SOC 2 is the attestation report most commonly required by enterprise buyers. It 
 
 ## Who this is for
 
-Compliance leads, CISOs, and engineering managers preparing for a first SOC 2 Type II audit or tightening controls for an existing report. Vendor security-review teams who get buyer questionnaires and need to map answers back to SOC 2. Technical readers comfortable with the AICPA TSC vocabulary; if you are new to it, the [AICPA Trust Services Criteria page](https://www.aicpa-cima.com/resources/download/trust-services-criteria) is the canonical reference.
+Compliance leads, CISOs, and engineering managers preparing for a first SOC 2 Type II audit or tightening controls for an existing report. Vendor security-review teams who get buyer questionnaires and need to map answers back to SOC 2. Technical readers comfortable with the AICPA TSC vocabulary; if you are new to it, the [AICPA Trust Services Criteria page](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022) is the canonical reference.
 
 ## 1. SOC 2 vocabulary in two paragraphs
 
@@ -46,7 +45,7 @@ Compliance leads, CISOs, and engineering managers preparing for a first SOC 2 Ty
 
 ## 2. The Common Criteria that matter for remote access
 
-Eleven criteria across CC6, CC7, CC5, and CC8 are the relevant ones for remote-access deployments. For the full list, see the [AICPA Trust Services Criteria document](https://www.aicpa-cima.com/resources/download/trust-services-criteria). Points of focus for each criterion are AICPA-provided implementation guidance, not strict rules; auditors consider them when evaluating whether a control is suitably designed and operating.
+Eleven criteria across CC6, CC7, CC5, and CC8 are the relevant ones for remote-access deployments. For the full list, see the [AICPA Trust Services Criteria document](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022). Points of focus for each criterion are AICPA-provided implementation guidance, not strict rules; auditors consider them when evaluating whether a control is suitably designed and operating.
 
 Each section below names the criterion, summarises what it requires, describes the typical audit question, and lists evidence that a modern ZTNA deployment generates.
 
@@ -117,7 +116,7 @@ Each section below names the criterion, summarises what it requires, describes t
 - TLS 1.3 or WireGuard encryption on every tunnel.
 - Per-session kex mode logged (for products that support it).
 - Cipher suite configuration aligned to current guidance (NIST SP 800-52 Rev. 2 for TLS, current WireGuard recommendations).
-- Hybrid post-quantum key exchange where feasible ([see our ML-KEM-768 post](/blog/ml-kem-768-explained)) — not required for SOC 2 but a credible control improvement.
+- Hybrid post-quantum key exchange where feasible ([see our ML-KEM-768 post](/blog/ml-kem-768-explained/)) — not required for SOC 2 but a credible control improvement.
 
 **Pitfall.** Using a deprecated protocol (TLS 1.0, TLS 1.1, PPTP). Auditors expect TLS 1.2 minimum; TLS 1.3 preferred.
 
@@ -231,20 +230,20 @@ Not every auditor requests every item. Most requests fall into categories 1–14
 
 ## Further reading
 
-- [AICPA Trust Services Criteria](https://www.aicpa-cima.com/resources/download/trust-services-criteria).
+- [AICPA Trust Services Criteria](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022).
 - [AICPA SOC for Service Organizations](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2).
 - [NIST SP 800-52 Rev. 2 TLS guidelines](https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final).
 
 ## Related reading on this blog
 
-- [HIPAA-Compliant VPN in 2026](/blog/hipaa-compliant-vpn-2026)
-- [Device Posture Checks That Actually Catch Unmanaged Laptops](/blog/device-posture-checks)
-- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions)
-- [NIS2 Remote Access Requirements](/blog/nis2-remote-access-requirements)
+- [HIPAA-Compliant VPN in 2026](/blog/hipaa-compliant-vpn-2026/)
+- [Device Posture Checks That Actually Catch Unmanaged Laptops](/blog/device-posture-checks/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/)
+- [NIS2 Remote Access Requirements](/blog/nis2-remote-access-requirements/)
 
 ## Try QuickZTNA
 
-QuickZTNA includes audit log export, OIDC SSO with TOTP MFA, device posture, JIT access approvals, and policy-as-code on every plan — the eleven Common Criteria above each have a direct product feature. [Contact sales](mailto:sales@quickztna.com) for the SOC 2 control-mapping worksheet.
+QuickZTNA includes audit log export, OIDC SSO with TOTP MFA, device posture, JIT access approvals, and policy-as-code on every plan — the eleven Common Criteria above each have a direct product feature. [Contact sales](mailto:sales@quickztna.com) for the SOC 2 control-mapping worksheet. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -259,7 +258,7 @@ fact_check:
   last_reviewed: 2026-05-03
   reviewer: compliance@quickztna.com
   sources:
-    - https://www.aicpa-cima.com/resources/download/trust-services-criteria
+    - https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022
     - https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2
     - https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final
 -->

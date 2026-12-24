@@ -1,6 +1,7 @@
 ---
 title: "Troubleshooting QuickZTNA: the issues we actually see"
-description: "Real fixes for connection, DNS, authentication, and performance issues in QuickZTNA support tickets. Organized by symptom so you can find your problem fast."
+seoTitle: "Troubleshooting QuickZTNA: Fixes for Common Issues"
+description: "Fixes for connection, DNS, authentication and performance issues in QuickZTNA, organized by symptom so you can find your problem quickly."
 section: "troubleshooting"
 order: 6
 updatedAt: 2026-06-15

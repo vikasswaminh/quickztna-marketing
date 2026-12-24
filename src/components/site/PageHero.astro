@@ -1,0 +1,25 @@
+---
+// Inner-page opening. Strands leave the device side (blue) and the resource side
+// (cyan) and close on the headline: a still echo of the homepage tunnel.
+const strands = Array.from({ length: 13 }, (_, i) => {
+  const s = Math.sin(i * 12.9898) * 43758.5453;
+  const j = (s - Math.floor(s) - 0.5) * 40;
+  const y = 20 + i * 42;
+  return { y, m: 270 + (y - 270) * 0.35 + j, e: 270 + (i - 6) * 2.2, dl: (i % 5) * 0.09 };
+});
+---
+<section class="relative -mt-[var(--header-height)] overflow-hidden bg-hero pt-[var(--header-height)]">
+  <svg class="strands pointer-events-none absolute left-1/2 top-0 h-full w-[1600px] max-w-none -translate-x-1/2 opacity-50" viewBox="0 0 1600 540" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="sm" x1="0" x2="1"><stop stop-color="var(--primary)" stop-opacity=".75" /><stop offset="1" stop-color="var(--primary)" stop-opacity="0" /></linearGradient>
+      <linearGradient id="sa" x1="1" x2="0"><stop stop-color="var(--chart-2)" stop-opacity=".75" /><stop offset="1" stop-color="var(--chart-2)" stop-opacity="0" /></linearGradient>
+    </defs>
+    {strands.map((s) => (
+      <>
+        <path pathLength="1" style={`--dl:${s.dl}s`} stroke="url(#sm)" d={`M0 ${s.y}C180 ${s.y} 260 ${s.m} 400 ${s.m}S620 ${s.e} 760 ${s.e}`} />
+        <path pathLength="1" style={`--dl:${s.dl}s`} stroke="url(#sa)" d={`M1600 ${s.y}C1420 ${s.y} 1340 ${s.m} 1200 ${s.m}S980 ${s.e} 840 ${s.e}`} />
+      </>
+    ))}
+  </svg>
+  <div class="relative mx-auto max-w-5xl px-4 pb-20 pt-24 text-center sm:px-6 lg:px-8 lg:pb-28 lg:pt-32"><slot /></div>
+</section>

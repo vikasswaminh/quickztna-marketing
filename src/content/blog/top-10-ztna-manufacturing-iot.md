@@ -1,11 +1,10 @@
 ---
 title: "Top 10 ZTNA Solutions for Manufacturing and Industrial IoT in 2026"
-description: "OT and industrial IoT networks cannot use traditional VPN for secure access. Compare 10 ZTNA solutions built or adapted for manufacturing, ICS, and OT environments."
+seoTitle: "Top 10 ZTNA Solutions for Industrial IoT in 2026"
+description: "OT and industrial IoT networks rarely suit a traditional VPN. Compare 10 ZTNA solutions built or adapted for manufacturing, ICS and OT environments."
 publishedAt: 2026-05-15
 author:
-  name: QuickZTNA Engineering
-  role: Security team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: industry
 tags:
   - manufacturing
@@ -268,10 +267,10 @@ ZTNA does not guarantee security, but it structurally limits blast radius: acces
 
 ## Related reading
 
-- [ZTNA vs VPN: 8 Real Differences](/blog/ztna-vs-vpn)
-- [The 2026 Post-Quantum Migration Timeline](/blog/post-quantum-migration-timeline)
-- [What Is ZTNA? A Plain-English Guide to Zero Trust Network Access](/blog/what-is-ztna)
+- [ZTNA vs VPN: 8 Real Differences](/blog/ztna-vs-vpn/)
+- [The 2026 Post-Quantum Migration Timeline](/blog/post-quantum-migration-timeline/)
+- [What Is ZTNA? A Plain-English Guide to Zero Trust Network Access](/blog/what-is-ztna/)
 
 ## QuickZTNA for Manufacturing
 
-QuickZTNA provides modern zero-trust remote access for engineering vendor management, multi-site connectivity, and IT/OT boundary access — replacing the legacy VPN patterns that have made manufacturing the most attacked industry three years running. [Contact our team](mailto:sales@quickztna.com) to discuss your manufacturing access architecture.
+QuickZTNA provides modern zero-trust remote access for engineering vendor management, multi-site connectivity, and IT/OT boundary access — replacing the legacy VPN patterns that have made manufacturing the most attacked industry three years running. [Contact our team](mailto:sales@quickztna.com) to discuss your manufacturing access architecture. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).

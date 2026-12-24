@@ -1,11 +1,11 @@
 ---
 title: "WireGuard Mesh Network: Zero to 100 Peers Without a Config File"
+seoTitle: "WireGuard Mesh Network: 100 Peers, No Config File"
 description: "Building a WireGuard mesh by hand becomes painful at about 10 peers. What breaks, why coordination servers exist, and how to scale to 100+ peers."
 publishedAt: 2026-05-07
+updatedAt: 2026-12-24
 author:
-  name: QuickZTNA Engineering
-  role: Cryptography team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: technical
 tags:
   - wireguard-mesh
@@ -126,7 +126,7 @@ DERP (Designated Encrypted Relay for Packets) is a Tailscale-coined term for the
 
 A mesh deployment typically runs DERP servers in multiple geographic regions. Peers discover the nearest DERP and use it as fallback. Direct peer-to-peer is always preferred when available; DERP is the safety net.
 
-QuickZTNA runs DERP relays in three regions (Frankfurt, Paris and Bengaluru). Tailscale runs a larger fabric. Headscale allows configuration of your own DERP or use of Tailscale's public DERP. NetBird provides a similar relay layer.
+QuickZTNA runs DERP relays in multiple relay regions. Tailscale runs a larger fabric. Headscale allows configuration of your own DERP or use of Tailscale's public DERP. NetBird provides a similar relay layer.
 
 ## 6. Policy distribution
 
@@ -239,7 +239,7 @@ Five signals that suggest moving beyond bare WireGuard:
 4. **Compliance enters scope.** SOC 2, HIPAA, NIS2. Audit logs become a requirement. Bare WireGuard has essentially no audit trail.
 5. **Identity integration is needed.** You want peers bound to SSO identities, not static keys.
 
-Any two of the above usually tips the decision toward a product. See our [WireGuard-based mesh comparison](/blog/netbird-vs-tailscale-vs-quickztna) for the serious options in 2026.
+Any two of the above usually tips the decision toward a product. See our [WireGuard-based mesh comparison](/blog/netbird-vs-tailscale-vs-quickztna/) for the serious options in 2026.
 
 ## Further reading
 
@@ -251,14 +251,14 @@ Any two of the above usually tips the decision toward a product. See our [WireGu
 
 ## Related reading on this blog
 
-- [WireGuard vs OpenVPN vs IPsec: 2026 Engineering Comparison](/blog/wireguard-vs-openvpn-vs-ipsec)
-- [NetBird vs Tailscale vs QuickZTNA](/blog/netbird-vs-tailscale-vs-quickztna)
-- [Self-Hosting Headscale vs a Managed Coordination Server](/blog/headscale-vs-managed-coordination)
-- [What Is ZTNA?](/blog/what-is-ztna)
+- [WireGuard vs OpenVPN vs IPsec: 2026 Engineering Comparison](/blog/wireguard-vs-openvpn-vs-ipsec/)
+- [NetBird vs Tailscale vs QuickZTNA](/blog/netbird-vs-tailscale-vs-quickztna/)
+- [Self-Hosting Headscale vs a Managed Coordination Server](/blog/headscale-vs-managed-coordination/)
+- [What Is ZTNA?](/blog/what-is-ztna/)
 
 ## Try QuickZTNA
 
-QuickZTNA handles the four coordination-server jobs (peer registration, NAT traversal, policy, identity) on top of standard WireGuard. [Start on Free](https://login.quickztna.com/auth) — 100 devices, 5 users, no config files to maintain.
+QuickZTNA handles the four coordination-server jobs (peer registration, NAT traversal, policy, identity) on top of standard WireGuard. [Start on Free](https://login.quickztna.com/auth) — 100 devices, 5 users, no config files to maintain. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
