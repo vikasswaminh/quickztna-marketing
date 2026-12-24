@@ -26,7 +26,7 @@ Operator-facing how-to. The "I am the person responsible for running QuickZTNA" 
 
 - [Welcome](https://quickztna.com/guide/): Entry point to the user guide. Vocabulary, structure, what's new in 2026.
 - [Quickstart — 2 minute setup](https://quickztna.com/guide/quickstart/): Sign up, install, connect a second device, and verify the encrypted tunnel. Includes HowTo schema.
-- [Installation: every platform](https://quickztna.com/guide/installation/): Linux (Debian/Ubuntu, Fedora/RHEL, Arch, standalone binary), macOS (Homebrew, pkg), Windows (MSI, PowerShell), headless servers, Docker, Kubernetes, restricted networks.
+- [Installation: every platform](https://quickztna.com/guide/installation/): one-line install script for Linux and macOS, PowerShell installer for Windows, unattended install with an enrolment key, manual/offline download, headless servers and containers, restricted networks (proxy).
 - [Managing devices: tags, expiry, lifecycle](https://quickztna.com/guide/managing-devices/): Device list, tag conventions, pre-auth keys for fleet onboarding, key rotation, bulk operations, stale-device pruning, posture overview.
 - [Access policies: identity-based ACLs](https://quickztna.com/guide/access-policies/): Why identity over IP, subject/destination/service rule shape, group sync from IdP, tag conventions, deny-first ordering, dry-run, audit log, policy as code.
 - [Troubleshooting](https://quickztna.com/guide/troubleshooting/): Symptom-organized fixes — service won't start, won't connect, can't reach peer, DNS issues, slow tunnels, locked-out users, upgrade regressions. The `ztna diag` and `ztna netcheck` diagnostics.
