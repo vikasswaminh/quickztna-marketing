@@ -1,6 +1,6 @@
 ---
 title: "Connecting & everyday commands"
-description: "Everyday QuickZTNA: check status and peers, resolve names with MagicDNS, get a TLS cert, switch between orgs with profiles, view logs, and update the client."
+description: "Everyday QuickZTNA: check status and peers, use MagicDNS names, get a TLS certificate, switch orgs with profiles, view logs and update the client."
 section: "getting-started"
 order: 4
 updatedAt: 2026-06-15

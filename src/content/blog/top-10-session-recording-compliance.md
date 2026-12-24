@@ -1,11 +1,10 @@
 ﻿---
 title: "Top 10 Session Recording Tools for Compliance in 2026"
+seoTitle: "Top 10 Session Recording Tools for Compliance (2026)"
 description: "Session recording for compliance audits, privileged account monitoring, and insider threat investigation. 10 tools compared on coverage and log integrity."
 publishedAt: 2026-05-09
 author:
-  name: QuickZTNA Engineering
-  role: Security team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - session-recording
@@ -267,10 +266,10 @@ full session capture, use one of the tools above.
 
 ## Related reading
 
-- [JIT Access in 2026: How Zero-Trust Teams Grant Temporary Privileges](/blog/top-10-jit-access-frameworks)
-- [SOC 2 Remote Access Controls: 11 You'll Get Audited On](/blog/soc-2-remote-access-controls)
-- [HIPAA-Compliant VPN in 2026](/blog/hipaa-compliant-vpn-2026)
+- [JIT Access in 2026: How Zero-Trust Teams Grant Temporary Privileges](/blog/top-10-jit-access-frameworks/)
+- [SOC 2 Remote Access Controls: 11 You'll Get Audited On](/blog/soc-2-remote-access-controls/)
+- [HIPAA-Compliant VPN in 2026](/blog/hipaa-compliant-vpn-2026/)
 
 ## Try QuickZTNA for the access layer
 
-QuickZTNA does not record sessions, but it does govern who can open one: identity-based ABAC policies, device posture, just-in-time access with approvals, and a 90-day audit log of every connection. Free for up to 5 users. [Start free](https://login.quickztna.com/auth).
+QuickZTNA does not record sessions, but it does govern who can open one: identity-based ABAC policies, device posture, just-in-time access with approvals, and a 90-day audit log of every connection. Free for up to 5 users. [Start free](https://login.quickztna.com/auth). See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).

@@ -1,5 +1,6 @@
 ﻿---
 title: "QuickZTNA CLI: command reference"
+seoTitle: "QuickZTNA CLI: Command Reference"
 description: "The complete QuickZTNA ztna CLI reference: every command and flag with runnable examples — the same binary on Linux, macOS, and Windows."
 section: "cli"
 order: 3

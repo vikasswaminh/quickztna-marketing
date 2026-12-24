@@ -1,11 +1,10 @@
 ﻿---
 title: "Top 10 Just-In-Time Access Frameworks for Zero Trust in 2026"
-description: "Standing privileges are the silent risk hiding in every IAM config. Compare 10 JIT access frameworks on workflow, integration depth, and compliance evidence."
+seoTitle: "Top 10 Just-in-Time Access Frameworks in 2026"
+description: "Standing privileges are an easy risk to miss in IAM. Compare 10 just in time access frameworks on workflow, integration depth and compliance evidence."
 publishedAt: 2026-05-10
 author:
-  name: QuickZTNA Engineering
-  role: Security team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - jit-access
@@ -270,10 +269,10 @@ The result is a dense mesh of persistent high-privilege accounts, any one of whi
 
 ## Related reading
 
-- [Session Recording for Compliance: 10 Tools Compared](/blog/top-10-session-recording-compliance)
-- [SOC 2 Remote Access Controls: 11 You'll Get Audited On](/blog/soc-2-remote-access-controls)
-- [What Is ZTNA? A Plain-English Guide to Zero Trust Network Access](/blog/what-is-ztna)
+- [Session Recording for Compliance: 10 Tools Compared](/blog/top-10-session-recording-compliance/)
+- [SOC 2 Remote Access Controls: 11 You'll Get Audited On](/blog/soc-2-remote-access-controls/)
+- [What Is ZTNA? A Plain-English Guide to Zero Trust Network Access](/blog/what-is-ztna/)
 
 ## Try QuickZTNA JIT Access
 
-QuickZTNA includes built-in JIT access with an approval workflow and audit export supporting SOC 2 evidence, on every plan including Free. It does not record sessions — pair it with a PAM or bastion tool if you need replay. [Start free](https://login.quickztna.com/auth).
+QuickZTNA includes built-in JIT access with an approval workflow and audit export supporting SOC 2 evidence, on every plan including Free. It does not record sessions — pair it with a PAM or bastion tool if you need replay. [Start free](https://login.quickztna.com/auth). See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).

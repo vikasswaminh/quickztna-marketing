@@ -1,11 +1,10 @@
 ﻿---
 title: "ML-KEM-768 Explained: The NIST Quantum-Safe KEM (FIPS 203)"
-description: "ML-KEM-768 is the NIST-standardised post-quantum KEM published as FIPS 203. How the algorithm works, real benchmarks, key sizes, and why hybrids pair it with X25519."
+seoTitle: "ML-KEM-768 Explained: The NIST KEM in FIPS 203"
+description: "ML-KEM-768 is the NIST-standardised post-quantum KEM in FIPS 203. See how the algorithm works, its key sizes, real benchmarks and why X25519 joins it."
 publishedAt: 2026-04-24
 author:
-  name: QuickZTNA Engineering
-  role: Cryptography team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: post-quantum
 tags:
   - ml-kem
@@ -44,7 +43,7 @@ Every transport-layer security protocol in wide use in 2026 — TLS 1.3, SSH, IP
 
 Both classical variants rely on hardness assumptions that fall to a sufficiently large quantum computer running Shor's algorithm. The concrete quantum requirement is more than a billion error-corrected logical qubits for a general-purpose attack on X25519, which no one has built and no roadmap publicly projects before the late 2030s. That fact seduces people into thinking the problem is far away.
 
-It is not. Traffic captured today can be decrypted later, once a capable machine exists. The pattern has a name: [harvest now, decrypt later](/blog/harvest-now-decrypt-later). If the data you are sending today will still be sensitive in 2040 — trade secrets, long-term regulatory submissions, health records, banking records — then your current TLS or WireGuard session is already leaking. The adversary does not need a quantum computer yet. They need a hard drive.
+It is not. Traffic captured today can be decrypted later, once a capable machine exists. The pattern has a name: [harvest now, decrypt later](/blog/harvest-now-decrypt-later/). If the data you are sending today will still be sensitive in 2040 — trade secrets, long-term regulatory submissions, health records, banking records — then your current TLS or WireGuard session is already leaking. The adversary does not need a quantum computer yet. They need a hard drive.
 
 The response from the cryptographic community has been a decade-long competition, run by NIST, to standardise post-quantum replacements. The winners from the key-encapsulation track are the ML-KEM family. ML-KEM-768 is the middle parameter set and the one we recommend as a reasonable default for commercial traffic.
 
@@ -139,7 +138,7 @@ classical_shared = X25519(classical_sk, peer_classical_pk)
 session_secret = HKDF-SHA256(
   IKM  = classical_shared || pq_shared,
   salt = handshake_transcript,
-  info = "quickztna-pqc-wg-psk-v1",
+  info = "example-pqc-wg-psk-v1",
   len  = 32
 )
 ```
@@ -209,15 +208,15 @@ Three governments, three recommendations, broadly aligned.
 
 ### NSA CNSA 2.0 (United States)
 
-The [Commercial National Security Algorithm Suite 2.0](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF), published by the NSA in September 2022, specifies ML-KEM-1024 (not 768) for key establishment and ML-DSA-87 for digital signatures in National Security Systems. The transition timeline, laid out in later CSA memoranda, sets multi-year deadlines per system class. See our [CNSA 2.0 deadlines post](/blog/cnsa-2-0-deadlines) for the specifics. If you are selling into DoD systems, you need the 1024 parameter set.
+The [Commercial National Security Algorithm Suite 2.0](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF), published by the NSA in September 2022, specifies ML-KEM-1024 (not 768) for key establishment and ML-DSA-87 for digital signatures in National Security Systems. The transition timeline, laid out in later CSA memoranda, sets multi-year deadlines per system class. See our [CNSA 2.0 deadlines post](/blog/cnsa-2-0-deadlines/) for the specifics. If you are selling into DoD systems, you need the 1024 parameter set.
 
 ### BSI (Germany)
 
-The Bundesamt für Sicherheit in der Informationstechnik publishes [TR-02102-1](https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html), its cryptographic key-length recommendations, updated annually. The 2025 revision recommends hybrid classical-plus-post-quantum key establishment for applications where confidentiality of data must be protected beyond 2030, and names ML-KEM among the acceptable post-quantum mechanisms. For our walkthrough of what this means in practice, see [BSI TR-02102-1 and Post-Quantum](/blog/bsi-post-quantum-transition-2026).
+The Bundesamt für Sicherheit in der Informationstechnik publishes [TR-02102-1](https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html), its cryptographic key-length recommendations, updated annually. The 2025 revision recommends hybrid classical-plus-post-quantum key establishment for applications where confidentiality of data must be protected beyond 2030, and names ML-KEM among the acceptable post-quantum mechanisms. For our walkthrough of what this means in practice, see [BSI TR-02102-1 and Post-Quantum](/blog/bsi-post-quantum-transition-2026/).
 
 ### ANSSI (France)
 
-The Agence nationale de la sécurité des systèmes d'information has been publishing PQC transition views since 2022. The current position is a three-phase transition: hybrid deployments during the late 2020s, standalone PQC acceptable after wider ecosystem maturity, and a requirement for hybrid for any new system with long-lived confidentiality requirements. Our detailed walkthrough is in [ANSSI PQC Transition Plan](/blog/anssi-pqc-transition-plan).
+The Agence nationale de la sécurité des systèmes d'information has been publishing PQC transition views since 2022. The current position is a three-phase transition: hybrid deployments during the late 2020s, standalone PQC acceptable after wider ecosystem maturity, and a requirement for hybrid for any new system with long-lived confidentiality requirements. Our detailed walkthrough is in [ANSSI PQC Transition Plan](/blog/anssi-pqc-transition-plan/).
 
 The key observation: all three agencies recommend hybrid today, and all three name the ML-KEM family as an acceptable post-quantum component. A system that ships hybrid X25519 + ML-KEM-768 today is already aligned with the current recommendations of the three largest Western cybersecurity agencies.
 
@@ -251,13 +250,13 @@ Primary sources first, secondary reading after. All links verified on the publis
 
 ## Related reading on this blog
 
-- [Harvest Now, Decrypt Later: Why Your VPN Traffic Is Already Compromised](/blog/harvest-now-decrypt-later)
-- [Hybrid Key Exchange: X25519 + ML-KEM-768 in 800 Words](/blog/hybrid-key-exchange-x25519-mlkem)
-- [NSA CNSA 2.0: Every Deadline Every DoD Contractor Needs to Know](/blog/cnsa-2-0-deadlines)
+- [Harvest Now, Decrypt Later: Why Your VPN Traffic Is Already Compromised](/blog/harvest-now-decrypt-later/)
+- [Hybrid Key Exchange: X25519 + ML-KEM-768 in 800 Words](/blog/hybrid-key-exchange-x25519-mlkem/)
+- [NSA CNSA 2.0: Every Deadline Every DoD Contractor Needs to Know](/blog/cnsa-2-0-deadlines/)
 
 ## Try QuickZTNA
 
-To be direct about where we stand: QuickZTNA does **not** ship post-quantum key exchange. Our tunnels are classical WireGuard — X25519 for key agreement, ChaCha20-Poly1305 for the data channel — and we are not promising a PQC date we have not built. If post-quantum key exchange is a hard requirement for you today, this post is the checklist to take to vendors who claim it; hold them to §12's questions rather than to a marketing badge.
+To be direct about where we stand: QuickZTNA does **not** ship post-quantum key exchange. Our tunnels are classical WireGuard — X25519 for key agreement, ChaCha20-Poly1305 for the data channel — and we are not promising a PQC date we have not built. If post-quantum key exchange is a hard requirement for you today, this post is the checklist to take to vendors who claim it; hold them to §12's questions rather than to a marketing badge. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 What QuickZTNA does offer is the rest of the Zero Trust stack: a WireGuard mesh, ABAC access policy, device posture with auto-quarantine, JIT access with approvals, and signed compliance evidence. Start a free account and run `ztna status` to see exactly what protects each tunnel.
 

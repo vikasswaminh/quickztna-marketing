@@ -474,6 +474,7 @@ const ALLOW = [
     "advice about the reader's IdP; the very next sentence states our own MFA is TOTP and that we do not implement WebAuthn",
   ],
   ["For 100 devices via Ansible", "fleet-rollout example, not a plan cap"],
+  ["There is currently no iOS or Android app", "homepage FAQ: states that the mobile apps do not exist"],
   ["Threat model, cryptographic primitives in detail", "link description for the security-model page"],
 ];
 // REDACT the allowlisted phrase rather than exempting the clause that contains it.

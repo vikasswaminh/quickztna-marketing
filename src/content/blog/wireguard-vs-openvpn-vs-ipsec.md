@@ -1,11 +1,10 @@
 ﻿---
 title: "WireGuard vs OpenVPN vs IPsec: A 2026 Engineering Comparison"
+seoTitle: "WireGuard vs OpenVPN vs IPsec: 2026 Comparison"
 description: "WireGuard, OpenVPN, and IPsec are the three VPN protocols that matter in 2026. Performance, security, code size, and operational simplicity compared."
 publishedAt: 2026-05-07
 author:
-  name: QuickZTNA Engineering
-  role: Cryptography team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: technical
 tags:
   - wireguard
@@ -234,7 +233,7 @@ As of April 2026:
 
 ### WireGuard
 
-No native post-quantum key exchange. The protocol supports an optional pre-shared key (PSK) that can be populated from a higher-layer post-quantum exchange. This is the approach used by products that do implement post-quantum key exchange — NetBird and some Tailscale configurations among them. QuickZTNA is not one of them: its tunnels are classical WireGuard (see [ML-KEM-768 explained](/blog/ml-kem-768-explained) for how the construction works).
+No native post-quantum key exchange. The protocol supports an optional pre-shared key (PSK) that can be populated from a higher-layer post-quantum exchange. This is the approach used by products that do implement post-quantum key exchange — NetBird and some Tailscale configurations among them. QuickZTNA is not one of them: its tunnels are classical WireGuard (see [ML-KEM-768 explained](/blog/ml-kem-768-explained/) for how the construction works).
 
 ### OpenVPN
 
@@ -244,7 +243,7 @@ OpenSSL 3.5 (released 2025) added ML-KEM support. OpenVPN's TLS control channel 
 
 RFC 8784 provides a PSK-based path today. Active drafts (draft-kampanakis-ml-kem-ikev2 and similar) are integrating ML-KEM into IKEv2 directly. Expect production support through 2026 and 2027.
 
-For more, see our [post-quantum VPN vendor questions post](/blog/post-quantum-vpn-vendor-questions).
+For more, see our [post-quantum VPN vendor questions post](/blog/post-quantum-vpn-vendor-questions/).
 
 ## 10. When to pick each
 
@@ -275,7 +274,7 @@ Moving between protocols is usually a protocol migration with co-existence rathe
 
 - **OpenVPN to WireGuard**: the simplest of the three migrations. New WireGuard tunnels alongside existing OpenVPN; per-team cutover.
 - **IPsec site-to-site to WireGuard**: for spoke-to-hub patterns, straightforward. For full-mesh, consider WireGuard-native mesh products rather than replicating IPsec topology.
-- **Anything to ZTNA**: see [ZTNA vs VPN](/blog/ztna-vs-vpn). Architectural change beyond just changing the transport.
+- **Anything to ZTNA**: see [ZTNA vs VPN](/blog/ztna-vs-vpn/). Architectural change beyond just changing the transport.
 
 ## Further reading
 
@@ -288,14 +287,14 @@ Moving between protocols is usually a protocol migration with co-existence rathe
 
 ## Related reading on this blog
 
-- [WireGuard Mesh: Zero to 100 Peers](/blog/wireguard-mesh-network)
-- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions)
-- [ZTNA vs VPN: 8 Real Differences](/blog/ztna-vs-vpn)
-- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem)
+- [WireGuard Mesh: Zero to 100 Peers](/blog/wireguard-mesh-network/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/)
+- [ZTNA vs VPN: 8 Real Differences](/blog/ztna-vs-vpn/)
+- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem/)
 
 ## Try QuickZTNA
 
-QuickZTNA is built on WireGuard as the data plane, with a mesh coordination layer; tunnels are classical WireGuard with no post-quantum layer. [Start on Free](https://login.quickztna.com/auth) to see modern WireGuard deployed as a full ZTNA.
+QuickZTNA is built on WireGuard as the data plane, with a mesh coordination layer; tunnels are classical WireGuard with no post-quantum layer. [Start on Free](https://login.quickztna.com/auth) to see modern WireGuard deployed as a full ZTNA. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

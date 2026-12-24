@@ -1,11 +1,10 @@
 ﻿---
 title: "DORA Compliance for Financial Entities: Network Resilience in 10 Steps"
+seoTitle: "DORA Compliance: Network Resilience in 10 Steps"
 description: "DORA has applied to EU financial entities since January 2025. Articles 5 through 27 translated into ten concrete network-resilience implementation steps."
 publishedAt: 2026-04-27
 author:
-  name: QuickZTNA Engineering
-  role: Compliance team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - dora
@@ -128,7 +127,7 @@ Minimum expectations for financial-sector remote access in 2026:
 
 - **TLS 1.3** on all admin channels; TLS 1.2 only where legacy interoperability is required, with a documented retirement plan.
 - **Modern VPN** (WireGuard or IKEv2) for remote access. PPTP and L2TP-without-IPsec are not acceptable.
-- **Post-quantum position.** The EU's coordinated [post-quantum transition roadmap](https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography) is advisory rather than mandatory, but auditors expect entities with long-lived confidentiality requirements to have a stated plan. Hybrid classical-plus-post-quantum aligned with [ANSSI](/blog/anssi-pqc-transition-plan) and [BSI](/blog/bsi-post-quantum-transition-2026) guidance is the common answer.
+- **Post-quantum position.** The EU's coordinated [post-quantum transition roadmap](https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography) is advisory rather than mandatory, but auditors expect entities with long-lived confidentiality requirements to have a stated plan. Hybrid classical-plus-post-quantum aligned with [ANSSI](/blog/anssi-pqc-transition-plan/) and [BSI](/blog/bsi-post-quantum-transition-2026/) guidance is the common answer.
 - **Key management** using HSMs or validated cloud KMS products for privileged use cases; documented key lifecycle.
 - **Ephemeral keys** in preference to static pre-shared keys.
 
@@ -256,19 +255,19 @@ Primary sources only. All links verified on the publish date.
 - [Directive (EU) 2022/2556 — DORA amending directive](https://eur-lex.europa.eu/eli/dir/2022/2556/oj).
 - [ESA Joint Committee on DORA](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora). Authoritative source for RTS, ITS, and guidelines.
 - [EBA: Regulatory and supervisory activities on operational resilience](https://www.eba.europa.eu/regulation-and-policy/operational-resilience).
-- [TIBER-EU framework](https://www.ecb.europa.eu/pub/pdf/other/ecb.tibereuframework.en.pdf) from the European Central Bank.
+- [TIBER-EU framework](https://www.ecb.europa.eu/pub/pdf/other/ecb.tiber_eu_framework_2025~b32eff9a10.en.pdf) from the European Central Bank.
 - [Directive (EU) 2022/2555 (NIS2)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj). Complementary baseline for non-financial sectors.
 
 ## Related reading on this blog
 
-- [NIS2 Directive Remote Access Requirements](/blog/nis2-remote-access-requirements)
-- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions)
-- [BSI TR-02102-1 and Post-Quantum](/blog/bsi-post-quantum-transition-2026)
-- [ANSSI PQC Transition Plan](/blog/anssi-pqc-transition-plan)
+- [NIS2 Directive Remote Access Requirements](/blog/nis2-remote-access-requirements/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/)
+- [BSI TR-02102-1 and Post-Quantum](/blog/bsi-post-quantum-transition-2026/)
+- [ANSSI PQC Transition Plan](/blog/anssi-pqc-transition-plan/)
 
 ## Try QuickZTNA
 
-QuickZTNA includes the features most relevant to DORA on every plan: per-tenant audit log export, OIDC SSO with TOTP MFA, device posture, and DPAs aligned with Article 30 minimum contractual terms. For financial-entity deployments, [contact sales](mailto:sales@quickztna.com) for an incident-notification SLA, the DORA alignment brief, and a financial-entity evaluation.
+QuickZTNA includes the features most relevant to DORA on every plan: per-tenant audit log export, OIDC SSO with TOTP MFA, device posture, and DPAs aligned with Article 30 minimum contractual terms. For financial-entity deployments, [contact sales](mailto:sales@quickztna.com) for an incident-notification SLA, the DORA alignment brief, and a financial-entity evaluation. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -287,7 +286,7 @@ fact_check:
     - https://eur-lex.europa.eu/eli/dir/2022/2556/oj
     - https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora
     - https://www.eba.europa.eu/regulation-and-policy/operational-resilience
-    - https://www.ecb.europa.eu/pub/pdf/other/ecb.tibereuframework.en.pdf
+    - https://www.ecb.europa.eu/pub/pdf/other/ecb.tiber_eu_framework_2025~b32eff9a10.en.pdf
     - https://eur-lex.europa.eu/eli/dir/2022/2555/oj
     - https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography
 -->

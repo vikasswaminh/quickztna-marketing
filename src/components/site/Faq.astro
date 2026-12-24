@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+  items: { q: string; a: string }[];
+}
+const { title, intro, items } = Astro.props;
+---
+<!-- Visible content backing each page's FAQPage schema. -->
+<section class="faq mx-auto grid max-w-7xl gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.7fr] lg:gap-20 lg:px-8 lg:py-32">
+  <div class="lg:sticky lg:top-28 lg:self-start">
+    <h2 class="text-3xl font-semibold leading-tight sm:text-4xl"><span class="sr-only">FAQ: </span>{title}</h2>
+    {intro && <p class="mt-4 max-w-sm text-muted-foreground">{intro}</p>}
+  </div>
+  <div class="border-t border-border">
+    {items.map((f) => (
+      <details class="border-b border-border">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium text-foreground hover:text-primary">
+          <span>{f.q}</span>
+          <svg class="h-5 w-5 shrink-0 text-primary" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M10 4v12M4 10h12"></path>
+          </svg>
+        </summary>
+        <div class="max-w-[68ch] pb-6 leading-relaxed text-muted-foreground">{f.a}</div>
+      </details>
+    ))}
+  </div>
+</section>

@@ -1,6 +1,6 @@
 ---
 title: "Managing devices: tags, expiry, and lifecycle"
-description: "How to organize devices on QuickZTNA with tags and groups, rotate keys on schedule, onboard fleets with pre-auth keys, and cleanly remove devices when people leave."
+description: "Organize QuickZTNA devices with tags and groups, rotate keys on schedule, onboard fleets with pre-auth keys and remove devices when people leave."
 section: "manage"
 order: 4
 updatedAt: 2026-05-16

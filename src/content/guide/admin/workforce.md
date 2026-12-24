@@ -1,5 +1,6 @@
 ---
 title: "Security overview"
+seoTitle: "Endpoint Security Overview | QuickZTNA"
 description: "The endpoint-security layer: file-hash malware detection, remote shell, and device posture — where each one is documented and what it does."
 section: "admin"
 order: 8

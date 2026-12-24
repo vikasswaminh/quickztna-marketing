@@ -1,11 +1,10 @@
 ---
 title: "Zero Trust for Healthcare: 200 Clinics Without a Hub"
-description: "Healthcare has unusual network properties — distributed clinics, legacy medical devices, HIPAA, strict uptime. How Zero Trust architecture fits, concretely."
+seoTitle: "Zero Trust for Healthcare: 200 Clinics, No Hub"
+description: "Healthcare networks are unusual: distributed clinics, legacy medical devices, HIPAA and strict uptime. See how zero trust architecture fits, concretely."
 publishedAt: 2026-05-08
 author:
-  name: QuickZTNA Engineering
-  role: Healthcare team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: industry
 tags:
   - healthcare
@@ -88,7 +87,7 @@ Specifically:
 
 The central data centre retains its role for specific on-premise systems (central EHR if still on-prem, data warehouses, backup). It is no longer a mandatory transit hop for every other flow.
 
-The coordination plane is central (see our [WireGuard mesh post](/blog/wireguard-mesh-network) for how this works), but the data plane is distributed. Availability of the coordination plane matters for new tunnel establishment; existing tunnels continue to work if the coordination plane briefly degrades.
+The coordination plane is central (see our [WireGuard mesh post](/blog/wireguard-mesh-network/) for how this works), but the data plane is distributed. Availability of the coordination plane matters for new tunnel establishment; existing tunnels continue to work if the coordination plane briefly degrades.
 
 ## 4. Legacy medical devices in an enclave
 
@@ -156,7 +155,7 @@ Enterprise EHR products (Epic, Cerner now Oracle Health, MEDITECH) support these
 
 ## 8. HIPAA mapping
 
-How ZTNA features map to HIPAA Security Rule technical safeguards (see [our HIPAA post](/blog/hipaa-compliant-vpn-2026) for the full breakdown).
+How ZTNA features map to HIPAA Security Rule technical safeguards (see [our HIPAA post](/blog/hipaa-compliant-vpn-2026/) for the full breakdown).
 
 | Security Rule section | ZTNA feature |
 |---|---|
@@ -221,21 +220,21 @@ Sequence can be adjusted for local realities; order of items 2-10 and 11-13 matt
 ## Further reading
 
 - [HHS HIPAA home](https://www.hhs.gov/hipaa/).
-- [NIST SP 800-66 Rev. 2 — Implementing the HIPAA Security Rule](https://csrc.nist.gov/publications/detail/sp/800-66/rev-2/final).
+- [NIST SP 800-66 Rev. 2 — Implementing the HIPAA Security Rule](https://csrc.nist.gov/pubs/sp/800/66/r2/final).
 - [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/publications/detail/sp/800-207/final).
 - [HHS, "Cybersecurity Performance Goals" for healthcare](https://www.hhs.gov/sites/default/files/cybersecurity-performance-goals.pdf).
 - [Joint Commission, healthcare-specific standards](https://www.jointcommission.org/).
 
 ## Related reading on this blog
 
-- [HIPAA-Compliant VPN in 2026](/blog/hipaa-compliant-vpn-2026)
-- [What Is ZTNA?](/blog/what-is-ztna)
-- [Device Posture Checks That Actually Work](/blog/device-posture-checks)
-- [WireGuard Mesh Network](/blog/wireguard-mesh-network)
+- [HIPAA-Compliant VPN in 2026](/blog/hipaa-compliant-vpn-2026/)
+- [What Is ZTNA?](/blog/what-is-ztna/)
+- [Device Posture Checks That Actually Work](/blog/device-posture-checks/)
+- [WireGuard Mesh Network](/blog/wireguard-mesh-network/)
 
 ## Try QuickZTNA
 
-QuickZTNA includes healthcare-relevant features on every plan: mesh architecture for distributed clinics, graded posture policy for clinical workstations, and HIPAA-aligned audit logging. [Contact sales](mailto:sales@quickztna.com) for a BAA, enclave-gateway options for legacy medical devices, and a healthcare evaluation brief.
+QuickZTNA includes healthcare-relevant features on every plan: mesh architecture for distributed clinics, graded posture policy for clinical workstations, and HIPAA-aligned audit logging. [Contact sales](mailto:sales@quickztna.com) for a BAA, enclave-gateway options for legacy medical devices, and a healthcare evaluation brief. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -251,6 +250,6 @@ fact_check:
   reviewer: compliance@quickztna.com
   sources:
     - https://www.hhs.gov/hipaa/
-    - https://csrc.nist.gov/publications/detail/sp/800-66/rev-2/final
+    - https://csrc.nist.gov/pubs/sp/800/66/r2/final
     - https://csrc.nist.gov/publications/detail/sp/800-207/final
 -->

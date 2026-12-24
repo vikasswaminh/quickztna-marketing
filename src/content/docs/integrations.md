@@ -1,9 +1,10 @@
 ﻿---
 title: "SSO integrations: OIDC, Google, GitHub, Microsoft, and more"
+seoTitle: "SSO Integrations: OIDC, Google, GitHub, Entra | QuickZTNA"
 description: "Set up QuickZTNA SSO with any identity provider. Configure Google Workspace, Microsoft Entra, GitHub, Okta, Authentik, plus OIDC, SAML, and SCIM."
 section: "integrations"
 order: 6
-updatedAt: 2026-05-16
+updatedAt: 2026-12-24
 primaryKeyword: "QuickZTNA SSO integration"
 faq:
   - q: "Can I use more than one identity provider at the same time?"
@@ -110,7 +111,7 @@ GitHub OAuth is a common choice for engineering-heavy teams. The OIDC support is
 
 1. **GitHub → Your organizations → Settings → Developer settings → OAuth Apps → New OAuth App.**
 2. Application name: QuickZTNA.
-3. Homepage URL: `https://quickztna.com`.
+3. Homepage URL: `https://www.quickztna.com/`.
 4. Authorization callback URL: `https://login.quickztna.com/api/sso-auth/callback`.
 5. Save. Copy the Client ID. Generate a new client secret and copy it.
 

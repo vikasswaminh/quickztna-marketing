@@ -1,9 +1,10 @@
 ﻿---
 title: "Concepts: Zero Trust networking with QuickZTNA"
-description: "The mental model behind QuickZTNA: how Zero Trust replaces the VPN perimeter, why a WireGuard mesh beats hub-and-spoke, and how identity-based access works."
+seoTitle: "Zero Trust Networking Concepts | QuickZTNA"
+description: "The ideas behind QuickZTNA: how Zero Trust replaces the VPN perimeter, why a WireGuard mesh beats hub-and-spoke and how identity-based access works."
 section: "concepts"
 order: 2
-updatedAt: 2026-06-15
+updatedAt: 2026-12-24
 primaryKeyword: "Zero Trust network access concepts"
 faq:
   - q: "Is QuickZTNA a VPN?"
@@ -50,7 +51,7 @@ Most traditional VPN products are hub-and-spoke: every client connects to a cent
 
 Mesh networks invert the topology. Every device negotiates direct connections to every device it talks to. There's no central traffic chokepoint; packets flow over the shortest path the network can negotiate.
 
-QuickZTNA is a mesh. The coordination plane — the service that authenticates devices, distributes public keys, holds policy state, and brokers NAT traversal — does not see data-plane traffic. Two devices on the same LAN reach each other over the LAN; two devices on opposite sides of the planet reach each other directly when their networks permit, and over an encrypted relay (DERP) when they don't. The relay, when used, is a literal blind pipe: it forwards encrypted bytes, has no decryption keys, and cannot inspect content. QuickZTNA runs DERP relays in three regions today (Frankfurt, Paris and Bengaluru).
+QuickZTNA is a mesh. The coordination plane — the service that authenticates devices, distributes public keys, holds policy state, and brokers NAT traversal — does not see data-plane traffic. Two devices on the same LAN reach each other over the LAN; two devices on opposite sides of the planet reach each other directly when their networks permit, and over an encrypted relay (DERP) when they don't. The relay, when used, is a literal blind pipe: it forwards encrypted bytes, has no decryption keys, and cannot inspect content. QuickZTNA runs DERP relays in multiple relay regions.
 
 This matters for both performance (no detour) and for the trust model (no central traffic processor with privileged decryption ability). The coordination plane is a brokerage; it does not see your packets.
 

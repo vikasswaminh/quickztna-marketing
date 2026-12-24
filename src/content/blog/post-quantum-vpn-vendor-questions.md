@@ -1,11 +1,10 @@
 ---
 title: "Post-Quantum VPN: 6 Questions to Ask Your Current Vendor"
+seoTitle: "Post-Quantum VPN: 6 Questions to Ask Your Vendor"
 description: "Most VPN vendors claim post-quantum readiness. Six specific questions separate real implementations from marketing — with honest answers from 2026."
 publishedAt: 2026-04-26
 author:
-  name: QuickZTNA Engineering
-  role: Product team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: post-quantum
 tags:
   - post-quantum-vpn
@@ -85,7 +84,7 @@ Red flags:
 - **Classical with PQ "coming soon"** on a tier you are not buying.
 - **Hybrid only in a "premium" tier.** Harvest-now-decrypt-later is not a premium threat. The attack equally affects free-tier and paid-tier sessions.
 
-We describe the hybrid construction in detail in our [hybrid key exchange post](/blog/hybrid-key-exchange-x25519-mlkem).
+We describe the hybrid construction in detail in our [hybrid key exchange post](/blog/hybrid-key-exchange-x25519-mlkem/).
 
 ## 4. Question 3 — How often does the PQ key rotate
 
@@ -121,7 +120,7 @@ Red flags:
 
 The right answer is **on by default**. Harvest-now-decrypt-later works on every session — premium, standard, and free. Opt-in post-quantum is security theatre unless nearly everyone opts in.
 
-A further test: is it on by default on the free tier too? This is a good proxy for whether the vendor's pricing is aligned with security or with premium extraction. Our [harvest now, decrypt later post](/blog/harvest-now-decrypt-later) makes the case that PQ is table-stakes, not a premium feature.
+A further test: is it on by default on the free tier too? This is a good proxy for whether the vendor's pricing is aligned with security or with premium extraction. Our [harvest now, decrypt later post](/blog/harvest-now-decrypt-later/) makes the case that PQ is table-stakes, not a premium feature.
 
 Red flags:
 
@@ -190,7 +189,7 @@ This table reflects what is publicly documented as of April 2026. Always verify 
 | Perimeter 81 / Check Point Harmony SASE | Check current docs | Check current docs | Check current docs | Check current docs |
 | Zscaler Private Access | Check current docs | Check current docs | Check current docs | Check current docs |
 
-We deliberately leave "check current docs" in place for several vendors rather than quote an answer that could be stale by publish date. This table is updated quarterly; the live version lives at [/blog/post-quantum-vpn-vendor-questions](/blog/post-quantum-vpn-vendor-questions). If a vendor has published a clearer post-quantum statement that we missed, [email us](mailto:blog@quickztna.com) and we will update — same-day.
+We deliberately leave "check current docs" in place for several vendors rather than quote an answer that could be stale by publish date. This table is updated quarterly; the live version lives at [/blog/post-quantum-vpn-vendor-questions](/blog/post-quantum-vpn-vendor-questions/). If a vendor has published a clearer post-quantum statement that we missed, [email us](mailto:blog@quickztna.com) and we will update — same-day.
 
 ## 10. How to validate answers
 
@@ -225,14 +224,14 @@ Primary sources verified on the publish date.
 
 ## Related reading on this blog
 
-- [ML-KEM-768 Explained](/blog/ml-kem-768-explained)
-- [Harvest Now, Decrypt Later](/blog/harvest-now-decrypt-later)
-- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem)
-- [NSA CNSA 2.0 Deadlines](/blog/cnsa-2-0-deadlines)
+- [ML-KEM-768 Explained](/blog/ml-kem-768-explained/)
+- [Harvest Now, Decrypt Later](/blog/harvest-now-decrypt-later/)
+- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem/)
+- [NSA CNSA 2.0 Deadlines](/blog/cnsa-2-0-deadlines/)
 
 ## Try QuickZTNA
 
-Apply the same six questions to us and you get a short answer: QuickZTNA does not implement post-quantum key exchange. The data plane is classical WireGuard (X25519 + ChaCha20-Poly1305), and you can confirm it yourself in five minutes — sign up for Free, connect two devices, and run `ztna status -v` to see the key exchange actually in use. We would rather you check than take a badge on trust. [Start free](https://login.quickztna.com/auth).
+Apply the same six questions to us and you get a short answer: QuickZTNA does not implement post-quantum key exchange. The data plane is classical WireGuard (X25519 + ChaCha20-Poly1305), and you can confirm it yourself in five minutes — sign up for Free, connect two devices, and run `ztna status -v` to see the key exchange actually in use. We would rather you check than take a badge on trust. [Start free](https://login.quickztna.com/auth). See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

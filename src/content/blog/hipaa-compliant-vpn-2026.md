@@ -1,11 +1,10 @@
 ﻿---
 title: "HIPAA-Compliant VPN in 2026: What the Rule Actually Says About Encryption"
+seoTitle: "HIPAA-Compliant VPN in 2026: What the Rule Says"
 description: "HIPAA encryption is 'addressable', not optional. The Security Rule technical safeguards for remote access, and what a HIPAA-aligned VPN looks like in 2026."
 publishedAt: 2026-05-02
 author:
-  name: QuickZTNA Engineering
-  role: Compliance team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - hipaa
@@ -152,7 +151,7 @@ HHS guidance defines what "encryption" means for the purposes of the Breach Noti
 
 This is a significant motivation for strong encryption: it does not only reduce risk of compromise, it reduces legal and financial consequence if a compromise occurs.
 
-**Post-quantum note.** Current HHS guidance does not require post-quantum encryption. The general principle of "encryption sufficient to render ePHI indecipherable" implies that when classical encryption is broken — by a quantum attacker in the 2030s or later — the safe-harbor analysis would need revision. Entities with long-lived ePHI retention requirements (typical for healthcare) should factor post-quantum readiness into long-term risk planning. See our [Harvest Now, Decrypt Later post](/blog/harvest-now-decrypt-later) for the threat model.
+**Post-quantum note.** Current HHS guidance does not require post-quantum encryption. The general principle of "encryption sufficient to render ePHI indecipherable" implies that when classical encryption is broken — by a quantum attacker in the 2030s or later — the safe-harbor analysis would need revision. Entities with long-lived ePHI retention requirements (typical for healthcare) should factor post-quantum readiness into long-term risk planning. See our [Harvest Now, Decrypt Later post](/blog/harvest-now-decrypt-later/) for the threat model.
 
 ## 7. The Breach Notification Rule timeline
 
@@ -197,7 +196,7 @@ A reference architecture for a 2026 HIPAA-aligned VPN or ZTNA deployment.
 **Transport layer.**
 - Modern encrypted protocol (WireGuard, TLS 1.3, IKEv2) with strong cipher suites.
 - Encryption consistent with NIST SP 800-52 for transit and SP 800-111 for at rest.
-- Post-quantum hybrid key exchange where feasible — [ML-KEM-768 hybrid](/blog/ml-kem-768-explained) is the common choice.
+- Post-quantum hybrid key exchange where feasible — [ML-KEM-768 hybrid](/blog/ml-kem-768-explained/) is the common choice.
 
 **Policy layer.**
 - Least-privilege ACLs. ePHI-access roles scoped narrowly.
@@ -228,14 +227,14 @@ Primary sources. All links verified on the publish date.
 
 ## Related reading on this blog
 
-- [SOC 2 Controls for Remote Access: 11 You'll Get Audited On](/blog/soc-2-remote-access-controls)
-- [Harvest Now, Decrypt Later](/blog/harvest-now-decrypt-later)
-- [Device Posture Checks That Actually Catch Unmanaged Laptops](/blog/device-posture-checks)
-- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions)
+- [SOC 2 Controls for Remote Access: 11 You'll Get Audited On](/blog/soc-2-remote-access-controls/)
+- [Harvest Now, Decrypt Later](/blog/harvest-now-decrypt-later/)
+- [Device Posture Checks That Actually Catch Unmanaged Laptops](/blog/device-posture-checks/)
+- [Post-Quantum VPN: 6 Questions to Ask Your Vendor](/blog/post-quantum-vpn-vendor-questions/)
 
 ## Try QuickZTNA
 
-QuickZTNA includes HIPAA-aligned features on every plan: per-session audit log export, TOTP MFA, device posture, JIT access with approvals, and WireGuard encryption (X25519 + ChaCha20-Poly1305) on every tunnel. Note that it does not implement post-quantum cryptography. [Contact sales](mailto:sales@quickztna.com) for a BAA and the HIPAA evaluation brief.
+QuickZTNA includes HIPAA-aligned features on every plan: per-session audit log export, TOTP MFA, device posture, JIT access with approvals, and WireGuard encryption (X25519 + ChaCha20-Poly1305) on every tunnel. Note that it does not implement post-quantum cryptography. [Contact sales](mailto:sales@quickztna.com) for a BAA and the HIPAA evaluation brief. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:

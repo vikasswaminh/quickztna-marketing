@@ -1,11 +1,10 @@
 ---
 title: "Device Posture Checks That Actually Catch Unmanaged Laptops"
+seoTitle: "Device Posture Checks That Catch Unmanaged Laptops"
 description: "Most device-posture checks are checkbox exercises. Twelve signals that actually catch unmanaged laptops, how to enforce continuously, what auditors expect."
 publishedAt: 2026-05-03
 author:
-  name: QuickZTNA Engineering
-  role: Security team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: technical
 tags:
   - device-posture
@@ -27,7 +26,7 @@ faq:
   - q: "How often should posture be re-evaluated?"
     a: "Continuously, ideally. At tunnel establishment is the minimum. Best practice is to re-check on a regular interval during the session (every few minutes) and to re-check whenever a posture-relevant state change is detected (screen locks, antivirus disables, new software installs). One-time-at-login posture is no longer adequate for mature ZTNA deployments."
   - q: "What is NIST SP 800-46 and does it apply to posture?"
-    a: "NIST SP 800-46 Rev. 3, 'Guide to Enterprise Telework, Remote Access, and Bring Your Own Device (BYOD) Security', covers remote-access security broadly including device security expectations for telework. It is a practical reference for the baseline an organisation should expect from remote-access devices. Posture checking is part of implementing the SP 800-46 guidance in practice."
+    a: "NIST SP 800-46 Rev. 2, 'Guide to Enterprise Telework, Remote Access, and Bring Your Own Device (BYOD) Security', covers remote-access security broadly including device security expectations for telework. It is a practical reference for the baseline an organisation should expect from remote-access devices. Posture checking is part of implementing the SP 800-46 guidance in practice."
 ---
 
 ## TL;DR
@@ -243,7 +242,7 @@ If the device says "I am encrypted", the ZTNA should cross-check with MDM or wit
 
 ## 10. What auditors ask about posture
 
-Practical questions that come up in SOC 2, ISO 27001, and HIPAA audits ([HIPAA details here](/blog/hipaa-compliant-vpn-2026)).
+Practical questions that come up in SOC 2, ISO 27001, and HIPAA audits ([HIPAA details here](/blog/hipaa-compliant-vpn-2026/)).
 
 1. **What posture signals are required for access to which resources?** Expect a written policy.
 2. **How is posture verified?** Agent, MDM, EDR, combination.
@@ -260,20 +259,20 @@ A mature deployment answers all ten with documented artefacts. A new deployment 
 
 ## Further reading
 
-- [NIST SP 800-46 Rev. 3 — Guide to Enterprise Telework, Remote Access, and BYOD Security](https://csrc.nist.gov/publications/detail/sp/800-46/rev-3/final).
+- [NIST SP 800-46 Rev. 2 — Guide to Enterprise Telework, Remote Access, and BYOD Security](https://csrc.nist.gov/pubs/sp/800/46/r2/final).
 - [NIST SP 800-207 — Zero Trust Architecture](https://csrc.nist.gov/publications/detail/sp/800-207/final).
 - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) for OS baseline configurations.
 
 ## Related reading on this blog
 
-- [SOC 2 Controls for Remote Access](/blog/soc-2-remote-access-controls)
-- [HIPAA-Compliant VPN in 2026](/blog/hipaa-compliant-vpn-2026)
-- [NIS2 Remote Access Requirements](/blog/nis2-remote-access-requirements)
-- [Open-Source vs Managed ZTNA](/blog/open-source-vs-managed-ztna)
+- [SOC 2 Controls for Remote Access](/blog/soc-2-remote-access-controls/)
+- [HIPAA-Compliant VPN in 2026](/blog/hipaa-compliant-vpn-2026/)
+- [NIS2 Remote Access Requirements](/blog/nis2-remote-access-requirements/)
+- [Open-Source vs Managed ZTNA](/blog/open-source-vs-managed-ztna/)
 
 ## Try QuickZTNA
 
-QuickZTNA ships continuous device posture (disk encryption, OS version, EDR, firewall, screen lock, MDM, certificate presence) and integrates with major MDM and EDR vendors. Policy modes support observe, remediate, and fail-closed per resource. [Start on Free](https://login.quickztna.com/auth) to evaluate — posture rules are available on every tier.
+QuickZTNA ships continuous device posture (disk encryption, OS version, EDR, firewall, screen lock, MDM, certificate presence) and integrates with major MDM and EDR vendors. Policy modes support observe, remediate, and fail-closed per resource. [Start on Free](https://login.quickztna.com/auth) to evaluate — posture rules are available on every tier. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -288,7 +287,7 @@ fact_check:
   last_reviewed: 2026-05-03
   reviewer: security@quickztna.com
   sources:
-    - https://csrc.nist.gov/publications/detail/sp/800-46/rev-3/final
+    - https://csrc.nist.gov/pubs/sp/800/46/r2/final
     - https://csrc.nist.gov/publications/detail/sp/800-207/final
     - https://www.cisecurity.org/cis-benchmarks
 -->

@@ -1,6 +1,6 @@
 ---
 title: "REST API overview"
-description: "QuickZTNA's REST API as it ships: API keys and scopes, the endpoints for keys, machines, policies and audit, unattended client install, and the OpenAPI spec."
+description: "The QuickZTNA REST API as it ships: API keys and scopes, endpoints for keys, machines, policies and audit, unattended client install and the OpenAPI spec."
 section: "api"
 order: 4
 updatedAt: 2026-09-07

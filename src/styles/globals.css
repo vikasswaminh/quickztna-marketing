@@ -2,10 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap");
+@font-face {
+  font-family: "Work Sans";
+  src: url("/fonts/work-sans-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+/* Stand-in until Work Sans loads, scaled to its width so text does not shift. */
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Arial"), local("Roboto");
+  font-weight: 300 500;
+  size-adjust: 110%;
+  ascent-override: 84.6%;
+  descent-override: 21.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+  font-weight: 600 700;
+  size-adjust: 103%;
+  ascent-override: 90.3%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
 
+/* Every colour on the site is one of these variables: :root is the light theme,
+   .dark (set on <html> by the header toggle) redefines them. */
 :root {
+  color-scheme: light;
   --radius: 0.75rem;
+  --header-height: 4.5rem;
 
   --background: oklch(0.995 0.003 250);
   --foreground: oklch(0.18 0.03 260);
@@ -49,6 +83,64 @@
   --chart-3: oklch(0.7 0.16 162);
   --chart-4: oklch(0.78 0.15 75);
   --chart-5: oklch(0.65 0.22 330);
+
+  --shadow: oklch(0.2 0.04 260);
+  --hero-glow: oklch(0.92 0.06 258 / 0.55);
+  --hero-from: oklch(0.99 0.005 250);
+  --hero-to: oklch(0.97 0.01 250);
+  --gradient-to: oklch(0.6 0.18 200);
+  --scene-ink: oklch(0.32 0.14 265);
+  --scene-flash: oklch(1 0 0);
+
+  /* The blue closing slab looks the same in both themes */
+  --brand: oklch(0.55 0.21 262);
+  --on-brand: oklch(0.99 0.003 250);
+  --on-brand-ink: oklch(0.22 0.03 260);
+}
+
+/* Dark values are the QuickZTNA dashboard's own (login.quickztna.com). */
+.dark {
+  color-scheme: dark;
+
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(0 0% 100%);
+
+  --surface: hsl(0 0% 5%);
+  --surface-elevated: hsl(0 0% 5%);
+
+  --card: hsl(0 0% 5%);
+  --card-foreground: hsl(0 0% 100%);
+  --popover: hsl(0 0% 5%);
+  --popover-foreground: hsl(0 0% 100%);
+
+  --primary: hsl(217 91% 58%);
+  --primary-foreground: hsl(0 0% 0%); /* dashboard uses white: under 4.5:1 at button size */
+
+  --secondary: hsl(0 0% 15%);
+  --secondary-foreground: hsl(0 0% 100%);
+
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 65%);
+
+  --accent: hsl(0 0% 15%);
+  --accent-foreground: hsl(0 0% 100%);
+
+  --success: hsl(142 71% 40%);
+  --success-foreground: hsl(0 0% 100%);
+  --warning: hsl(38 92% 45%);
+  --warning-foreground: hsl(0 0% 100%);
+
+  --border: hsl(0 0% 20%);
+  --input: hsl(0 0% 20%);
+  --ring: hsl(217 91% 58%);
+  --grid-line: hsl(0 0% 20%);
+
+  --shadow: hsl(0 0% 0%);
+  --hero-glow: hsl(217 91% 58% / 0.18);
+  --hero-from: var(--background);
+  --hero-to: var(--surface);
+  --gradient-to: var(--chart-2);
+  --scene-ink: var(--foreground);
 }
 
 @layer base {
@@ -57,15 +149,18 @@
   }
 
   html {
-    font-family: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Work Sans", "Work Sans Fallback", ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Links to a section stop below the sticky header, not behind it. */
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-feature-settings: "ss01" on, "cv11" on;
+    overflow-wrap: break-word; /* long URLs wrap rather than widen the page */
   }
 
   code,
@@ -79,38 +174,40 @@
   h3,
   h4 {
     letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
 @layer utilities {
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
-  }
-
   .bg-hero {
     background:
       radial-gradient(
         ellipse 1200px 600px at 50% -10%,
-        oklch(0.92 0.06 258 / 0.55),
+        var(--hero-glow),
         transparent 60%
       ),
-      linear-gradient(180deg, oklch(0.99 0.005 250) 0%, oklch(0.97 0.01 250) 100%);
+      linear-gradient(180deg, var(--hero-from) 0%, var(--hero-to) 100%);
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, oklch(0.55 0.21 262), oklch(0.6 0.18 200));
+    background: linear-gradient(135deg, var(--primary), var(--gradient-to));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-  }
-
-  .bg-gradient-primary {
-    background: linear-gradient(135deg, oklch(0.62 0.19 258), oklch(0.55 0.21 270));
   }
 }
 
@@ -129,8 +226,190 @@
 .prose pre code span {
   background-color: transparent;
 }
+/* github-dark comments are 3:1 on its background; lift them to AA */
+.prose pre code span[style*="#6A737D"] { color: #9aa4b2 !important; }
 .prose pre code {
   padding: 0;
   border-radius: 0;
   font-weight: inherit;
 }
+
+/* Phones and tablets: wide article tables scroll sideways in place */
+@media (max-width: 1023px) {
+  .prose table { display: block; overflow-x: auto; }
+}
+
+/* The whole page changes theme at once, instead of buttons fading in late */
+.theme-switching * { transition: none !important; }
+
+/* Article text: the typography plugin's own greys are for light pages only */
+.dark .prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Motion system.
+   One small script (SiteLayout) writes --p, 0 → 1, on every [data-scrub] as it
+   travels through the viewport. Everything below is plain CSS reading --p, so
+   there is no animation library and nothing runs while the page is still.
+   --p defaults to 1 (the finished state): with JavaScript off, or with reduced
+   motion on, every scene is simply already complete.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  --p: 1;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--at, 0)) * var(--rate, 1.6), 1));
+}
+.appear {
+  opacity: clamp(0, (var(--p) - var(--at, 0)) * 6, 1);
+}
+.rise {
+  opacity: clamp(0.15, var(--p) * 1.8, 1);
+  transform: translateY(calc((1 - var(--p)) * 2.5rem));
+}
+
+/* Line-art strokes shared by every illustration */
+.art { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.art text { font: 500 10px "JetBrains Mono", ui-monospace, monospace; stroke: none; fill: var(--muted-foreground); }
+.art .m { stroke: var(--primary); }
+.art .a { stroke: var(--warning); }
+.art .d { stroke: color-mix(in oklab, var(--muted-foreground) 45%, transparent); }
+.art .fm { fill: var(--primary); stroke: none; }
+.art .fa { fill: var(--warning); stroke: none; }
+.art .bg { fill: var(--surface-elevated); }
+
+/* A slab: the one raised object in the system. */
+.slab {
+  border: 1px solid var(--input);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+  box-shadow: 0 2px 4px color-mix(in oklab, var(--shadow) 6%, transparent), 0 2rem 4rem -1.5rem color-mix(in oklab, var(--shadow) 22%, transparent);
+}
+
+/* Governance: one slab, two faces, turned by the scroll */
+.turn-face + .turn-face { margin-top: 1.25rem; }
+.motion .turn { height: 260vh; }
+.motion .turn-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; align-content: center; perspective: 1600px; overflow: hidden;
+}
+.motion .turn-body {
+  --t: clamp(0, (var(--p) - 0.3) * 2.6, 1);
+  display: grid; transform-style: preserve-3d;
+  transform:
+    rotateX(calc((1 - clamp(0, var(--p) * 5, 1)) * 24deg + 3deg))
+    rotateY(calc(var(--t) * -180deg));
+}
+.motion .turn-face {
+  grid-area: 1 / 1; margin: 0; backface-visibility: hidden; transform: translateZ(13px);
+}
+.motion .turn-face + .turn-face { margin: 0; transform: rotateY(180deg) translateZ(13px); }
+/* Short screens: tighten the scene so both faces fit under the heading */
+@media (max-height: 800px) {
+  .motion .turn-stage h2 { font-size: clamp(1.75rem, 4.4vw, 2.75rem); }
+  .motion .turn-stage > div:first-child { margin-bottom: 1.25rem; }
+  .motion .turn-face { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem); }
+  .motion .turn-face dl { row-gap: 1.25rem; }
+  .motion .turn-face dt { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+}
+.turn-edge { display: none; }
+.motion .turn-edge {
+  display: block; backface-visibility: hidden; position: absolute; top: 1.4rem; bottom: 1.4rem; width: 26px;
+  background: linear-gradient(180deg, var(--primary), var(--chart-2));
+}
+.motion .turn-edge.l { left: -13px; transform: rotateY(-90deg); }
+.motion .turn-edge.r { right: -13px; transform: rotateY(90deg); }
+
+/* The spine: a tunnel that grows down the page and lights each stop */
+.spine { position: relative; }
+.spine-line {
+  position: absolute; top: 0; bottom: 0; left: 0.6875rem; width: 2px; background: var(--border);
+}
+.spine-line::after {
+  content: ""; position: absolute; inset: 0; background: var(--primary);
+  transform: scaleY(var(--p)); transform-origin: top;
+}
+.spine-dot {
+  position: absolute; left: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--primary) 35%, var(--background)); background: var(--background);
+}
+.spine-dot::after {
+  content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--primary);
+  transform: scale(clamp(0, (var(--p) - 0.55) * 5, 1));
+}
+@media (min-width: 1024px) {
+  .spine-line { left: calc(50% - 1px); }
+  .spine-dot { left: calc(50% - 0.75rem); }
+}
+
+/* Setup tiles straighten one after another as the previous one connects */
+.tiles { perspective: 1200px; }
+.tile {
+  --k: clamp(0, (var(--p) - var(--at)) * 3.2, 1);
+  transform: rotateX(calc((1 - var(--k)) * 26deg)) rotateY(calc((1 - var(--k)) * var(--ry, 0deg)));
+}
+
+/* The closing slab carries the brand gradient; its contents flip to light-on-blue */
+.slab-brand {
+  --foreground: var(--on-brand);
+  --muted-foreground: color-mix(in oklab, var(--on-brand) 92%, transparent);
+  --primary: var(--on-brand);
+  --primary-foreground: var(--on-brand-ink);
+  --input: color-mix(in oklab, var(--on-brand) 50%, transparent);
+  --accent: color-mix(in oklab, var(--on-brand) 16%, transparent);
+  --accent-foreground: var(--on-brand);
+  --ring: var(--on-brand);
+  color: var(--foreground);
+  border: 0;
+  background: linear-gradient(135deg, var(--brand) 30%, var(--chart-2) 135%);
+}
+
+/* Closing slab lifts from lying flat */
+.lift-stage { perspective: 1400px; }
+.lift {
+  transform: rotateX(calc((1 - var(--p)) * 38deg)) scale(calc(0.9 + var(--p) * 0.1));
+  transform-origin: 50% 100%;
+}
+
+/* Inner-page opening: strands from both sides close on the headline, once */
+@keyframes strand { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.motion .strands path { stroke-dasharray: 1; animation: strand 1.6s var(--out) both; animation-delay: var(--dl, 0s); }
+
+/* Questions */
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { transition: transform 0.25s var(--out); }
+.faq details[open] summary svg { transform: rotate(45deg); }
+
+/* Header: links sit in a floating pill, the bar behind them dissolves */
+.site-header { background: linear-gradient(180deg, var(--background) 65%, transparent); view-transition-name: site-header; }
+.nav-pill {
+  padding: 0.25rem; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-elevated); box-shadow: 0 0.75rem 1.75rem -1rem color-mix(in oklab, var(--shadow) 25%, transparent);
+}
+
+/* Page transitions, done by the browser itself: the old page fades out, the new one
+   rises in, the header stays put. Browsers without support just navigate as usual. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: page-out 0.15s ease-in both; }
+  ::view-transition-new(root) { animation: page-in 0.35s var(--out) 0.08s both; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(0.75rem); } }

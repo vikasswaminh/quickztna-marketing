@@ -1,0 +1,258 @@
+---
+// The homepage's signature moment, drawn on one 2D canvas from code: no model
+// file, no library, no WebGL. A laptop and a server rack each send strands
+// toward the middle as the visitor scrolls. Amber (not permitted yet) turns
+// cyan the moment they meet. The parent [data-scrub="pin"] supplies progress.
+---
+<canvas id="tunnel" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+
+<script>
+  type P3 = [number, number, number];
+  type Line = P3[];
+
+  const cv = document.getElementById("tunnel") as HTMLCanvasElement | null;
+  const host = cv?.closest<HTMLElement>("[data-scrub]");
+  const out = cv?.getContext("2d");
+  // The laptop and rack are drawn once each, then only scaled. Scrolling redraws the
+  // strands; between scrolls a frame is one image copy plus a few moving dots.
+  const base = document.createElement("canvas"), g = base.getContext("2d");
+
+  if (cv && host && out && g) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const root = document.documentElement;
+    // Colours come from the stylesheet, so the drawing follows the theme.
+    const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+    const token = (name: string) => {
+      probe.fillStyle = getComputedStyle(root).getPropertyValue(name);
+      probe.fillRect(0, 0, 1, 1);
+      return [...probe.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+    };
+    let BLUE: number[], AMBER: number[], CYAN: number[], INK: number[], halos: HTMLCanvasElement[];
+
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const jit = (k: number) => (rnd() - 0.5) * k;
+    const clamp = (x: number) => Math.min(1, Math.max(0, x));
+    const ease = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+    // A line broken into slightly wandering steps, so the wireframe looks spun, not ruled.
+    const wire = (a: P3, b: P3, n = 6, k = 0.018): Line =>
+      Array.from({ length: n + 1 }, (_, i) => a.map((v, d) => v + (b[d] - v) * (i / n) + (i && i < n ? jit(k) : 0)) as P3);
+    const rect = (x0: number, y0: number, x1: number, y1: number, at: (u: number, v: number) => P3, n = 5) => [
+      wire(at(x0, y0), at(x1, y0), n), wire(at(x1, y0), at(x1, y1), n), wire(at(x1, y1), at(x0, y1), n), wire(at(x0, y1), at(x0, y0), n),
+    ];
+
+    // Laptop: a deck with keys, and a screen leaning back
+    const laptop: Line[] = [];
+    const deck = (u: number, v: number): P3 => [u, 0.62, v];
+    const under = (u: number, v: number): P3 => [u, 0.7, v];
+    const lean = (u: number, v: number): P3 => [u, 0.6 - v * 1.3, -0.72 - v * 0.34];
+    const back = (u: number, v: number): P3 => [u, 0.6 - v * 1.3, -0.79 - v * 0.34];
+    laptop.push(...rect(-1.08, -0.72, 1.08, 0.74, deck, 9), ...rect(-1.08, -0.72, 1.08, 0.74, under, 9));
+    laptop.push(...rect(-1.08, 0, 1.08, 1, lean, 9), ...rect(-1.08, 0, 1.08, 1, back, 9), ...rect(-0.98, 0.07, 0.98, 0.93, lean, 9));
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 11; c++) {
+      const x = -0.93 + c * 0.17, z = -0.55 + r * 0.17;
+      laptop.push(...rect(x, z, x + 0.13, z + 0.12, deck, 1));
+    }
+    laptop.push(...rect(-0.3, 0.22, 0.3, 0.62, deck, 3));
+    for (let i = 0; i < 11; i++) {
+      const v = 0.16 + i * 0.068, l = 0.35 + rnd() * 1.25;
+      laptop.push(wire(lean(-0.86, v), lean(-0.86 + l, v), 7, 0.012));
+    }
+
+    // Rack: a cabinet of nine units with vents
+    const rack: Line[] = [];
+    const front = (u: number, v: number): P3 => [u, v, 0.62];
+    const rear = (u: number, v: number): P3 => [u, v, -0.62];
+    rack.push(...rect(-0.68, -1.25, 0.68, 1.25, front, 10), ...rect(-0.68, -1.25, 0.68, 1.25, rear, 10));
+    for (const x of [-0.68, 0.68]) for (const y of [-1.25, 1.25]) rack.push(wire([x, y, 0.62], [x, y, -0.62], 6));
+    const leds: P3[] = [];
+    for (let i = 0; i < 9; i++) {
+      const y = -1.17 + i * 0.262;
+      rack.push(...rect(-0.6, y, 0.6, y + 0.215, front, 6));
+      for (let k = 0; k < 9; k++) rack.push(wire(front(-0.18 + k * 0.08, y + 0.05), front(-0.18 + k * 0.08, y + 0.165), 1));
+      leds.push(front(-0.5, y + 0.11), front(-0.4, y + 0.11));
+      rack.push(wire([-0.68, y + 0.1, 0.55], [-0.68, y + 0.1, -0.55], 7, 0.02), wire([0.68, y + 0.1, 0.55], [0.68, y + 0.1, -0.55], 7, 0.02));
+    }
+
+    // Strand shapes: fixed per strand so they never flicker
+    const N = 30, STEPS = 14;
+    const strands = Array.from({ length: N }, () => ({
+      u: rnd() * 2 - 1, v: rnd() * 2 - 1, reach: 0.82 + rnd() * 0.18, at: rnd(), sp: 0.16 + rnd() * 0.2,
+      w: Array.from({ length: STEPS + 1 }, () => [jit(1), jit(1)]),
+    }));
+    const net = Array.from({ length: 46 }, () => ({ x: rnd(), y: rnd(), d: 0.4 + rnd() * 0.6 }));
+
+    let W = 0, H = 0, tall = false, s = 0, quality = 1;
+    let art: HTMLCanvasElement[] = [];
+    const LRY = 0.55, LRX = -0.36, RRY = -0.78, RRX = -0.2, BOX = 4.4, ZOOM = 1.16;
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5) * quality;
+      W = cv.clientWidth; H = cv.clientHeight; tall = W < 760;
+      s = tall ? Math.min(W * 0.27, H * 0.14) : Math.min(W * 0.135, H * 0.23);
+      cv.width = base.width = W * dpr; cv.height = base.height = H * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); out.setTransform(dpr, 0, 0, dpr, 0, 0);
+      art = [sprite(laptop, LRY, LRX, BLUE, 0, dpr), sprite(rack, RRY, RRX, AMBER, 1, dpr), sprite(rack, RRY, RRX, CYAN, 3, dpr)];
+    };
+
+    const project = (p: P3, ry: number, rx: number, cx: number, cy: number, s: number) => {
+      const x = p[0] * Math.cos(ry) + p[2] * Math.sin(ry), z0 = p[2] * Math.cos(ry) - p[0] * Math.sin(ry);
+      const y = p[1] * Math.cos(rx) - z0 * Math.sin(rx), z = z0 * Math.cos(rx) + p[1] * Math.sin(rx);
+      const k = 4.6 / (4.6 - z);
+      return [cx + x * s * k, cy + y * s * k] as const;
+    };
+    const layer = (w: number) => { const c = document.createElement("canvas"); c.width = c.height = Math.ceil(w); return [c, c.getContext("2d")!] as const; };
+    const rgba = (c: number[], a: number) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+    const halo = (c: number[]) => {
+      const [k, x] = layer(128), f = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      f.addColorStop(0, rgba(c, 1)); f.addColorStop(0.45, rgba(c, 0.32)); f.addColorStop(1, rgba(c, 0));
+      x.fillStyle = f; x.fillRect(0, 0, 128, 128);
+      return k;
+    };
+    const paint = () => {
+      [BLUE, AMBER, CYAN, INK] = ["--primary", "--warning", "--chart-2", "--scene-ink"].map(token);
+      halos = [BLUE, AMBER, token("--scene-flash"), CYAN].map(halo);
+    };
+    const bloom = (x: number, y: number, r: number, which: number, a: number, to = g) => {
+      if (a < 0.005) return;
+      to.globalAlpha = Math.min(1, a); to.drawImage(halos[which], x - r, y - r, r * 2, r * 2); to.globalAlpha = 1;
+    };
+
+    // One wireframe object with its glow baked in
+    const sprite = (lines: Line[], ry: number, rx: number, col: number[], glow: number, dpr: number) => {
+      const w = BOX * s * ZOOM * dpr, [c, x] = layer(w), [small, sx] = layer(w / 6);
+      x.strokeStyle = rgba(col, 0.72); x.lineWidth = dpr;
+      for (const l of lines) {
+        x.beginPath();
+        l.forEach((q, i) => { const [a, b] = project(q, ry, rx, w / 2, w / 2, w / BOX); i ? x.lineTo(a, b) : x.moveTo(a, b); });
+        x.stroke();
+      }
+      sx.drawImage(c, 0, 0, small.width, small.height);
+      x.drawImage(small, 0, 0, w, w); bloom(w / 2, w / 2, w / 2, glow, 0.12, x);
+      return c;
+    };
+
+    // Stroke in short batches: one enormous path is far slower to rasterise.
+    const stroke = (lines: (readonly [number, number])[][], width: number, colour: string) => {
+      g.lineWidth = width; g.strokeStyle = colour;
+      for (let i = 0; i < lines.length; i += 24) {
+        g.beginPath();
+        for (const l of lines.slice(i, i + 24)) l.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.stroke();
+      }
+    };
+
+    // Filled by render(), read by tick()
+    let packets: { at: (k: number) => number[]; end: number; sp: number; o: number }[] = [];
+    let lamps: (readonly [number, number])[] = [], lamp = "", lit = false, dots = "";
+
+    const render = () => {
+      const p = still ? 0 : Number(host.dataset.v ?? 0);
+      const act = ease(0, 0.12, p), met = ease(0.52, 0.6, p), after = ease(0.6, 0.76, p);
+      const reach = 0.4 + 0.22 * act + 0.38 * ease(0.1, 0.54, p);
+      const server = AMBER.map((v, i) => v + (CYAN[i] - v) * met);
+      const zoom = 1 + (ZOOM - 1) * ease(0, 0.6, p);
+      const lum = (0.34 + 0.66 * act) * (1 - 0.72 * after);
+
+      g.clearRect(0, 0, W, H);
+      g.lineJoin = "round";
+
+      // Far field: other devices, barely there
+      g.strokeStyle = rgba(BLUE, 0.13 * (1 - after * 0.5)); g.lineWidth = 1; g.beginPath();
+      net.forEach((n, i) => {
+        const x = n.x * W + i % 5, y = n.y * H - p * 90 * n.d;
+        const m = net[(i + 7) % net.length], mx = m.x * W + (i + 7) % 5, my = m.y * H - p * 90 * m.d;
+        if (Math.hypot(mx - x, my - y) < W * 0.24) { g.moveTo(x, y); g.lineTo(mx, my); }
+        g.rect(x - 1, y - 1, 2, 2);
+      });
+      g.stroke();
+
+      const gap = [W * 0.5, H * (tall ? 0.5 : 0.52)];
+      const lc = tall ? [W * 0.3, H * 0.8] : [W * 0.2, H * 0.62];
+      const rc = tall ? [W * 0.73, H * 0.2] : [W * 0.825, H * 0.38];
+      for (const c of [lc, rc]) { c[0] = gap[0] + (c[0] - gap[0]) * zoom; c[1] = gap[1] + (c[1] - gap[1]) * zoom; }
+      const size3 = s * zoom;
+      packets = []; lit = met > 0; dots = rgba(INK, 0.9 * act * lum); lamp = rgba(server, lum);
+
+      const sides = [
+        { rack: false, c: lc, col: BLUE, ry: LRY, rx: LRX, o: (q: typeof strands[0]): P3 => lean(q.u * 0.85, 0.5 + q.v * 0.36) },
+        { rack: true, c: rc, col: server, ry: RRY, rx: RRX, o: (q: typeof strands[0]): P3 => front(q.u * 0.55, q.v * 0.95) },
+      ];
+
+      for (const side of sides) {
+        const put = (q: P3) => project(q, side.ry, side.rx, side.c[0], side.c[1], size3);
+        const w = BOX * size3, place = (c: HTMLCanvasElement, a: number) => {
+          if (a > 0.005) { g.globalAlpha = a; g.drawImage(c, side.c[0] - w / 2, side.c[1] - w / 2, w, w); g.globalAlpha = 1; }
+        };
+        if (side.rack) { place(art[1], lum * (1 - met)); place(art[2], lum * met); } else place(art[0], lum);
+
+        // Strands: wide at the object, a tight cable by the time they arrive
+        const dir = Math.sign(gap[0] - side.c[0]);
+        stroke(strands.map((q) => {
+          const [ox, oy] = put(side.o(q)), end = Math.min(1, reach * (met ? 1 : q.reach));
+          const at = (k: number) => {
+            const i = Math.min(STEPS - 1, Math.floor(k * STEPS)), f = k * STEPS - i;
+            const wob = (1 - k) * k * 4 * size3 * 0.16, tight = k * k * (3 - 2 * k);
+            const wx = q.w[i][0] + (q.w[i + 1][0] - q.w[i][0]) * f, wy = q.w[i][1] + (q.w[i + 1][1] - q.w[i][1]) * f;
+            return [
+              ox + (gap[0] - ox) * k + wx * wob,
+              oy + (gap[1] + q.v * 7 - oy) * (k * 0.35 + tight * 0.65) + wy * wob,
+            ];
+          };
+          if (act > 0.02) packets.push({ at, end, sp: q.sp, o: q.at });
+          return Array.from({ length: STEPS + 1 }, (_, i) => at((i / STEPS) * end) as [number, number]);
+        }), 1.1, rgba(side.col, 0.75 * lum));
+        bloom(gap[0] - dir * (1 - reach) * Math.abs(gap[0] - side.c[0]), gap[1] + (side.c[1] - gap[1]) * (1 - reach) * 0.6, size3 * 0.7, side.rack ? (met ? 3 : 1) : 0, 0.34 * act * (1 - after));
+
+        if (side.rack) lamps = leds.map(put);
+      }
+
+      // Contact: a short burst of light, gone before the terminal needs reading
+      const hit = ease(0.5, 0.57, p) * (1 - ease(0.58, 0.72, p));
+      if (hit > 0.01) {
+        bloom(gap[0], gap[1], Math.max(W, H) * 0.65 * (0.35 + hit * 0.65), 0, 0.5 * hit);
+        bloom(gap[0], gap[1], size3 * 0.9, 2, hit);
+      }
+    };
+
+    // Traffic along the strands, and the rack's lamps
+    const tick = (now: number) => {
+      const t = now / 1000;
+      out.clearRect(0, 0, W, H);
+      out.drawImage(base, 0, 0, W, H);
+      out.fillStyle = dots;
+      for (const q of packets) { const [x, y] = q.at(((t * q.sp + q.o) % 1) * q.end); out.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
+      out.fillStyle = lamp;
+      lamps.forEach(([x, y], i) => { if (lit || (t * 1.4 + i * 0.37) % 1 > 0.35) out.fillRect(x - 1.5, y - 1.5, 3, 3); });
+    };
+
+    // Runs only while the scene is on screen: every frame while scrolling, 24 a second at rest.
+    let raf = 0, last = 0, slow = 0, seen = "";
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop);
+      const v = host.dataset.v ?? "";
+      if (v === seen && now - last < 41) return;
+      if (v !== seen) {
+        // A device that can't keep up gets a softer picture rather than a slow scroll.
+        slow = seen && now - last > 45 && now - last < 400 ? slow + 1 : 0;
+        if (slow > 5 && quality === 1) { quality = 0.6; size(); }
+        render();
+      }
+      last = now; seen = v; tick(now);
+    };
+    const reset = () => { size(); render(); tick(0); };
+    paint();
+    reset();
+    let dark = root.classList.contains("dark");
+    new MutationObserver(() => {
+      if (dark === (dark = root.classList.contains("dark"))) return;
+      paint();
+      reset();
+    }).observe(root, { attributeFilter: ["class"] });
+    addEventListener("resize", () => { if (cv.clientWidth !== W || cv.clientHeight !== H) reset(); });
+    if (!still) new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting) raf = requestAnimationFrame(loop);
+    }).observe(cv);
+  }
+</script>

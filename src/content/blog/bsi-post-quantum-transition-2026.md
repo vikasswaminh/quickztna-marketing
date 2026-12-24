@@ -1,11 +1,11 @@
 ﻿---
 title: "BSI TR-02102-1 and Post-Quantum: Germany's 2026 Crypto Baseline"
+seoTitle: "BSI TR-02102-1 and Post-Quantum: 2026 Crypto Baseline"
 description: "Germany's BSI TR-02102-1 sets the cryptographic baseline for federal and regulated entities. Current recommendations, PQ transition, and what it means."
 publishedAt: 2026-04-27
+updatedAt: 2026-12-24
 author:
-  name: QuickZTNA Engineering
-  role: Cryptography team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: compliance
 tags:
   - bsi
@@ -107,8 +107,9 @@ Summary of the general baseline from the current TR-02102-1 (verify against the 
 Chronologically, the BSI has been consistent in warning about harvest-now-decrypt-later since at least 2020. The key milestones:
 
 - **2020**: Initial position papers flagging the quantum threat to long-term confidentiality.
-- **2021–2022**: Active participation in EU-level discussions; co-authored [joint position paper on QKD](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum/Position-Paper-Quantum-Key-Distribution.html) advising caution about QKD-only solutions without post-quantum backing.
+- **2021–2022**: Active participation in EU-level discussions.
 - **2023**: Public preference for hybrid deployments over pure post-quantum during the transition.
+- **January 2024**: Co-authored a [joint position paper on QKD](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.html) with the French (ANSSI), Dutch (NLNCSA), and Swedish (NCSA) agencies, advising caution about QKD-only solutions without post-quantum backing.
 - **2024**: Release of "Migration zu Post-Quanten-Kryptografie" migration guidance. Explicit recommendation that any system with long-lived confidentiality requirements should begin migration now.
 - **2024–2025**: TR-02102-1 editions incrementally formalise the post-quantum recommendations as FIPS 203, 204, and 205 are published and cross-referenced.
 
@@ -123,7 +124,7 @@ The current guidance describes hybrid key exchange as the preferred deployment m
 3. **Transcript binding** to prevent downgrade and rewrite attacks.
 4. **Domain separation** in the KDF output.
 
-This aligns exactly with the construction we described in [Hybrid Key Exchange X25519 + ML-KEM-768: The Complete Guide](/blog/hybrid-key-exchange-x25519-mlkem). A hybrid X25519 + ML-KEM-768 deployment implemented with HKDF-SHA256, an explicit transcript hash as salt, and a versioned domain-separation info string meets the letter of the guidance.
+This aligns exactly with the construction we described in [Hybrid Key Exchange X25519 + ML-KEM-768: The Complete Guide](/blog/hybrid-key-exchange-x25519-mlkem/). A hybrid X25519 + ML-KEM-768 deployment implemented with HKDF-SHA256, an explicit transcript hash as salt, and a versioned domain-separation info string meets the letter of the guidance.
 
 ## 6. How TR-02102-1 interacts with NIS2 in Germany
 
@@ -133,7 +134,7 @@ In practice, the way German entities demonstrate compliance with the cryptograph
 
 For foreign vendors selling into Germany under NIS2-adjacent contracts, TR-02102 alignment is often a specific contractual clause, more prescriptive than the directive-level "appropriate" language.
 
-See our [NIS2 Remote Access post](/blog/nis2-remote-access-requirements) for the full Article 21 breakdown.
+See our [NIS2 Remote Access post](/blog/nis2-remote-access-requirements/) for the full Article 21 breakdown.
 
 ## 7. KRITIS and the sector-specific layer
 
@@ -214,21 +215,21 @@ Primary sources. All links verified on the publish date.
 
 - [BSI TR-02102-1 Cryptographic Mechanisms: Recommendations and Key Lengths](https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html). The document, current edition.
 - [BSI TR-02102-2 Use of Transport Layer Security](https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html). TLS-specific guidance.
-- [BSI, "Migration zu Post-Quanten-Kryptografie"](https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Quantentechnologien-und-Post-Quanten-Kryptografie/Kryptografie-auf-dem-Weg-in-die-Zukunft/kryptografie-auf-dem-weg-in-die-zukunft_node.html). Position on PQC migration.
-- [BSI-ANSSI joint position on QKD](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum/Position-Paper-Quantum-Key-Distribution.html). Cautionary view on quantum key distribution.
+- [BSI, "Migration zu Post-Quanten-Kryptografie"](https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Post-Quanten-Kryptografie.html). Position on PQC migration.
+- [BSI-ANSSI joint position on QKD](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.html). Cautionary view on quantum key distribution.
 - [NIST FIPS 203 — ML-KEM](https://csrc.nist.gov/pubs/fips/203/final). The standard cited by TR-02102-1.
 - [EU Coordinated Implementation Roadmap for PQC](https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography).
 
 ## Related reading on this blog
 
-- [ANSSI PQC Transition Plan: France's Deadlines for Public Sector Networks](/blog/anssi-pqc-transition-plan)
-- [NIS2 Directive Remote Access Requirements](/blog/nis2-remote-access-requirements)
-- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem)
-- [ML-KEM-768 Explained](/blog/ml-kem-768-explained)
+- [ANSSI PQC Transition Plan: France's Deadlines for Public Sector Networks](/blog/anssi-pqc-transition-plan/)
+- [NIS2 Directive Remote Access Requirements](/blog/nis2-remote-access-requirements/)
+- [Hybrid Key Exchange X25519 + ML-KEM-768](/blog/hybrid-key-exchange-x25519-mlkem/)
+- [ML-KEM-768 Explained](/blog/ml-kem-768-explained/)
 
 ## Try QuickZTNA
 
-QuickZTNA does not implement post-quantum key exchange and does not have it planned; tunnels are classical WireGuard. That means we do **not** meet TR-02102-1's hybrid-preference guidance, and a German federal or KRITIS deployment with a hard PQ requirement should evaluate a vendor that does. What we do offer is the rest of the Zero Trust stack — mesh, ABAC policy, device posture, JIT access and signed audit evidence. [Start free](https://login.quickztna.com/auth) to evaluate that on its own merits.
+QuickZTNA does not implement post-quantum key exchange and does not have it planned; tunnels are classical WireGuard. That means we do **not** meet TR-02102-1's hybrid-preference guidance, and a German federal or KRITIS deployment with a hard PQ requirement should evaluate a vendor that does. What we do offer is the rest of the Zero Trust stack — mesh, ABAC policy, device posture, JIT access and signed audit evidence. [Start free](https://login.quickztna.com/auth) to evaluate that on its own merits. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).
 
 <!--
 scorecard:
@@ -246,8 +247,8 @@ fact_check:
   reviewer: compliance@quickztna.com
   sources:
     - https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html
-    - https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Quantentechnologien-und-Post-Quanten-Kryptografie/Kryptografie-auf-dem-Weg-in-die-Zukunft/kryptografie-auf-dem-weg-in-die-zukunft_node.html
-    - https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum/Position-Paper-Quantum-Key-Distribution.html
+    - https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Post-Quanten-Kryptografie.html
+    - https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.html
     - https://csrc.nist.gov/pubs/fips/203/final
     - https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography
 -->

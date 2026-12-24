@@ -1,6 +1,6 @@
 ﻿---
 title: "Device posture & compliance"
-description: "Require a device security baseline — disk encryption, firewall, antivirus, patch age — in enforce, monitor, or disabled mode, with auto-quarantine of failing devices."
+description: "Require a device security baseline: disk encryption, firewall, antivirus and patch age. Run it in enforce, monitor or disabled mode with auto-quarantine."
 section: "admin"
 order: 4
 updatedAt: 2026-06-16

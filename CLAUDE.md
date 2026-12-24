@@ -32,13 +32,17 @@ fails and the post silently does NOT go live** (the existing site stays up, so n
 breaks — your post just never appears). Check these before saving:
 
 - `title` — required, **max 90 characters**
-- `description` — required, **must be between 140 and 170 characters.** This is the
+- `description` — required, **must be between 140 and 155 characters.** This is the
   single most common failure. Count them.
 - `publishedAt` — required, `YYYY-MM-DD`
 - `author` — required, an object with `name` (and optional `role`, `url`)
 - `category` — required, **exactly one of**: `post-quantum`, `compliance`,
   `comparison`, `fundamentals`, `technical`, `industry`
 - `primaryKeyword` — required, the search phrase the post targets
+- `seoTitle` — optional, **max 60 characters**. Set it when `title` is longer than 48, because
+  Google shows `title | QuickZTNA`; `seoTitle` replaces that whole line
+- `heroImage` / `heroAlt` — the featured image, 1200x630 PNG or WebP, saved in `src/assets/blog/`
+  and written as `../../assets/blog/<slug>.png`. `heroAlt` is required with it
 - `tags` — a list, optional
 - `faq` — a list of `q`/`a` pairs, optional but expected (generates FAQ rich-results)
 - `draft: true` — set this to park a post **without publishing it**. Remove it to go live.
@@ -48,12 +52,10 @@ breaks — your post just never appears). Check these before saving:
 ```markdown
 ---
 title: "A headline of 90 characters or fewer"
-description: "Between 140 and 170 characters. This is the sentence shown in Google results and on the blog index, so make it specific and useful to a searcher."
+description: "Between 140 and 155 characters. This is the sentence shown in Google results and on the blog index, so make it specific and useful to a searcher."
 publishedAt: 2026-07-17
 author:
-  name: QuickZTNA Engineering
-  role: Product team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: comparison
 tags:
   - ztna

@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  body: string;
+}
+const { title, body } = Astro.props;
+---
+<!-- Closing invitation: the slab lifts as it enters. Buttons go in the slot. -->
+<section class="lift-stage overflow-hidden px-4 pb-28 pt-8 sm:px-6 lg:px-8" data-scrub>
+  <div class="slab slab-brand lift mx-auto max-w-5xl px-6 py-16 text-center sm:px-12 lg:py-24">
+    <h2 class="mx-auto max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-5xl">{title}</h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{body}</p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"><slot /></div>
+    <slot name="after" />
+  </div>
+</section>

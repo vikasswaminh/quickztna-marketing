@@ -1,11 +1,10 @@
 ---
 title: "Top 10 Zero Trust Strategies for MSPs and IT Providers in 2026"
-description: "MSPs managing dozens of client environments need zero trust that scales across tenants. Compare 10 strategies and tools purpose-built for the MSP zero trust model."
+seoTitle: "Top 10 MSP Zero Trust Strategies in 2026"
+description: "MSPs that run dozens of client environments need zero trust that scales across tenants. Compare 10 strategies and tools suited to the MSP zero trust model."
 publishedAt: 2026-05-16
 author:
-  name: QuickZTNA Engineering
-  role: Security team
-  url: https://github.com/quickztna
+  name: QuickZTNA Team
 category: industry
 tags:
   - msp
@@ -203,10 +202,10 @@ The zero trust requirements for MSPs follow directly from this threat model:
 
 ## Related reading
 
-- [What Is ZTNA? A Plain-English Guide to Zero Trust Network Access](/blog/what-is-ztna)
-- [ZTNA vs VPN: 8 Real Differences](/blog/ztna-vs-vpn)
-- [JIT Access Frameworks for Zero Trust Teams](/blog/top-10-jit-access-frameworks)
+- [What Is ZTNA? A Plain-English Guide to Zero Trust Network Access](/blog/what-is-ztna/)
+- [ZTNA vs VPN: 8 Real Differences](/blog/ztna-vs-vpn/)
+- [JIT Access Frameworks for Zero Trust Teams](/blog/top-10-jit-access-frameworks/)
 
 ## QuickZTNA for MSPs
 
-QuickZTNA provides MSP-tier multi-tenant ZTNA with per-client policy isolation, centralised technician identity, white-label client portal, and volume pricing. [Contact our MSP partnerships team](mailto:partners@quickztna.com) to discuss the programme.
+QuickZTNA provides MSP-tier multi-tenant ZTNA with per-client policy isolation, centralised technician identity, white-label client portal, and volume pricing. [Contact our MSP partnerships team](mailto:partners@quickztna.com) to discuss the programme. See [every feature](/features/) or follow the [quickstart](/guide/quickstart/).

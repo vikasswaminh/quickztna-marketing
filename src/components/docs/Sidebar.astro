@@ -29,9 +29,9 @@ const cur = norm(currentPath);
 
   {groups.map((g) => (
     <div class="mb-5">
-      <h4 class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground">
+      <p class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground">
         {g.title}
-      </h4>
+      </p>
       <ul class="space-y-1 border-l border-border/60 pl-3">
         {g.items.map((it) => {
           const active = norm(it.href) === cur;

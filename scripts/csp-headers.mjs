@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Postbuild (QZ-002): add a Content-Security-Policy to dist/_headers.
 //
-// The site has no forms, no third-party scripts and no external fonts; Astro inlines a
+// The site has no forms, no external fonts and one third-party script (Cloudflare Web
+// Analytics, cookieless); Astro inlines a
 // few small module scripts (e.g. the mobile-nav toggle). Each inline script is allowed
 // by its SHA-256 hash, computed here from the built pages, so the policy can never
 // drift from the code: change a script and the next build carries its new hash.
@@ -14,7 +15,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = 'dist';
-const SCRIPT_ORIGINS = []; // e.g. 'https://analytics.example.com' when analytics returns
+const SCRIPT_ORIGINS = ['https://static.cloudflareinsights.com']; // Cloudflare Web Analytics
 const NON_SCRIPT_TYPES = /^(application\/(ld\+)?json|text\/template)$/i;
 
 function htmlFiles(dir) {
@@ -52,7 +53,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'", // inline style attributes in the built pages
   "img-src 'self' data: https:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com", // where the analytics script reports
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
